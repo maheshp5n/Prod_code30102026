@@ -3838,3 +3838,104 @@ body.app .card-body input[type="text"]:not(.form-control) {
   padding: 3px 8px !important;
 }
 
+/* Sidebar icon & module label spacing across all modules */
+body.app:not(.sidebar-minimized) .sidebar .nav-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 4px 10px !important;
+  padding: 9px 12px !important;
+}
+
+body.app:not(.sidebar-minimized) .sidebar .nav-link.nav-dropdown-toggle {
+  padding-right: 28px !important;
+}
+
+body.app:not(.sidebar-minimized) .sidebar .nav-dropdown-items .nav-link {
+  padding-left: 18px !important;
+}
+
+body.app .sidebar .nav-link i,
+body.app .sidebar .nav-link .nav-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 20px !important;
+  min-width: 20px !important;
+  margin: 0 !important;
+  font-size: 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+body.app:not(.sidebar-minimized) .sidebar .nav-link span {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+/* Global .card-header readability (labels, checkboxes, Download Template links across all modules) */
+body.app .card-header,
+body.app .card-header div,
+body.app .card-header span,
+body.app .card-header p,
+body.app .card-header label,
+body.app .card-header small,
+body.app .card-header strong,
+body.app .card-header td {
+  color: #1f2937 !important;
+}
+
+body.app .card-header a,
+body.app .card-header a i,
+body.app .card-header a em {
+  color: #0b5ed7 !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+}
+
+body.app .card-header a:hover,
+body.app .card-header a:hover i,
+body.app .card-header a:hover em {
+  color: #084298 !important;
+  background-color: transparent !important;
+  text-decoration: underline;
+}
+
+body.app .card-header small a {
+  display: inline-block;
+  margin-top: 6px;
+}
+
+body.app .card-header .btn-primary,
+body.app .card-header .btn-primary *,
+body.app .card-header .btn-info,
+body.app .card-header .btn-info *,
+body.app .card-header .btn-success,
+body.app .card-header .btn-success *,
+body.app .card-header .btn-danger,
+body.app .card-header .btn-danger *,
+body.app .card-header .btn-dark,
+body.app .card-header .btn-dark *,
+body.app .card-header span.badge,
+body.app .card-header .badge {
+  color: #ffffff !important;
+}
+
+body.app .card-header .btn-outline-info,
+body.app .card-header .btn-outline-info * {
+  color: #17a2b8 !important;
+}
+
+body.app .card-header .btn-outline-primary,
+body.app .card-header .btn-outline-primary * {
+  color: #20a8d8 !important;
+}
+
+body.app .card-header .dropdown-menu,
+body.app .card-header .dropdown-menu *,
+body.app .card-header .dropdown-item {
+  color: #1f2937 !important;
+}
+
+
