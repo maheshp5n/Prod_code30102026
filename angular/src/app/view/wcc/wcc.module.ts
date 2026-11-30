@@ -27,7 +27,7 @@ import { WCCService } from '../../services/wcc.services';
     NgxSpinnerModule,
     PopupSuccessModule,
     createWCCModule,
-    OrderModule, PopoverModule.forRoot()
+    OrderModule, PopoverModule
   ],
   declarations: [WccComponent,SearchfiltPipe],
   exports: [SearchfiltPipe],

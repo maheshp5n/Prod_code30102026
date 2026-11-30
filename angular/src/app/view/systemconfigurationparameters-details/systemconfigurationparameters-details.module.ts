@@ -14,7 +14,7 @@ import { CreateSystemconfigurationparameterModule } from '../../DirectivesView/c
     FormsModule,
     SystemconfigurationparametersDetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateSystemconfigurationparameterModule
 ],
   declarations: [ SystemconfigurationparametersDetailsComponent ],

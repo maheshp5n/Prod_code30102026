@@ -10,8 +10,8 @@ import { ManageInventoryService } from '../../services/manageinventory.services'
   styleUrls: ['./batteryinventoryconsumption.component.scss']
 })
 export class BatteryinventoryconsumptionComponent implements OnInit {
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   searchitem: string = '';
   recentlyView: boolean = false;

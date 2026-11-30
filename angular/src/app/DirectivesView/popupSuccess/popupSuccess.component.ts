@@ -7,7 +7,7 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
   styleUrls: ['./popupSuccess.component.css']
 })
 export class PopupSuccessComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   _message: string;
 
 

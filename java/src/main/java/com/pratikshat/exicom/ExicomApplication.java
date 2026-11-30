@@ -21,9 +21,7 @@ import org.springframework.web.socket.config.annotation.EnableWebSocket;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.entity.LoginUserRoles;
-
 import com.pratikshat.exicom.repository.AccountsOwnerDetailsRepository;
-
 import com.pratikshat.exicom.repository.LoginUserRepository;
 
 import springfox.documentation.swagger2.annotations.EnableSwagger2;

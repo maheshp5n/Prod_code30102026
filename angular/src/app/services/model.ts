@@ -99,30 +99,30 @@ export class AccountCreate {
 
 
 export class Sort {
-  sorted: boolean;
-  unsorted: boolean;
-  empty: boolean;
+  sorted: boolean = false;
+  unsorted: boolean = true;
+  empty: boolean = true;
 }
 export class Pageable {
-  sort: Sort;
-  offset: number;
-  pageSize: number;
-  pageNumber: number;
-  unpaged: boolean;
-  paged: boolean;
+  sort: Sort = new Sort();
+  offset: number = 0;
+  pageSize: number = 20;
+  pageNumber: number = 0;
+  unpaged: boolean = false;
+  paged: boolean = true;
 }
 export class Page<T> {
-  content: Array<T>;
-  pageable: Pageable;
-  last: boolean;
-  totalPages: number;
-  totalElements: number;
-  size: number;
-  number: number;
-  sort: Sort;
-  numberOfElements: number;
-  first: boolean;
-  empty: boolean;
+  content: Array<T> = [];
+  pageable: Pageable = new Pageable();
+  last: boolean = false;
+  totalPages: number = 0;
+  totalElements: number = 0;
+  size: number = 0;
+  number: number = 0;
+  sort: Sort = new Sort();
+  numberOfElements: number = 0;
+  first: boolean = false;
+  empty: boolean = true;
 }
 export class Contacts {
   contactid: number;
@@ -1144,6 +1144,7 @@ export class CaseResponse {
   caseOwnerFirstName: string;
   caseOwnerMiddleName: string;
   caseOwnerLastName: string;
+  circle: string;
   inputFromEng: string;
   internalRemark: string;
   isAssignByAssignmentRule: boolean = true;

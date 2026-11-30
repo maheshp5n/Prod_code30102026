@@ -15,7 +15,7 @@ import { CreateSubProductInventoryModule } from '../../DirectivesView/create-sub
     FormsModule,
     SubproductinventorydetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(), 
+    ModalModule, 
     CreateSubProductInventoryModule   
 ],
   declarations: [ SubproductinventorydetailsComponent ],

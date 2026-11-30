@@ -15,8 +15,8 @@ import { BtItemRequest, BTMslCreateRequest, BtProductList } from '../../bt_model
   styleUrls: ['./bt-create-mslrequest.component.css']
 })
 export class BtCreateMslrequestComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('MSLItemModel') MSLItemModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('MSLItemModel', { static: false }) MSLItemModel: ModalDirective;
   loc: LocationResponse = new LocationResponse();
   isEditMode: boolean = false;
   @Input()

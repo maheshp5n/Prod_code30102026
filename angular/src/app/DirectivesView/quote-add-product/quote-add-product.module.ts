@@ -19,7 +19,7 @@ import { RouterModule } from '@angular/router';
     BsDropdownModule,
     NgxSpinnerModule,
     PopupSuccessModule,
-    TypeaheadModule.forRoot(),
+    TypeaheadModule,
     RouterModule
   ],
   declarations: [QuoteAddProductComponent, SearchfiltPipe],

@@ -18,10 +18,10 @@ import { RouterModule } from '@angular/router';
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    TypeaheadModule.forRoot(),
-    BsDatepickerModule.forRoot(),
+    TypeaheadModule,
+    BsDatepickerModule,
     PopupSuccessModule,
-    TimepickerModule.forRoot(),
+    TimepickerModule,
     RouterModule
   ],
   declarations: [CreateNewdeliverychallanComponent],

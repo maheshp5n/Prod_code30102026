@@ -20,15 +20,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pratikshat.exicom.annotation.CurrentUser;
-
 import com.pratikshat.exicom.entity.CircleDetails;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-
 import com.pratikshat.exicom.model.response.CircleDetailsResponse;
 import com.pratikshat.exicom.model.response.SSAResponse;
-
 import com.pratikshat.exicom.repository.CircleDetailsRepository;
 import com.pratikshat.exicom.repository.SSARepository;
 import com.pratikshat.exicom.repository.UserProfileRepository;

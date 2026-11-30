@@ -14,8 +14,8 @@ import { ServiceResourceService } from '../../services/serviceresource.services'
 })
 export class CreateMslrequestComponent implements OnInit {
   
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('MSLItemModel') MSLItemModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('MSLItemModel', { static: false }) MSLItemModel: ModalDirective;
   loc:LocationResponse=new LocationResponse();
   isEditMode:boolean=false;
   @Input()

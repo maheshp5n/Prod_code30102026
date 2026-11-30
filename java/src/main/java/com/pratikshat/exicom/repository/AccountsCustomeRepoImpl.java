@@ -18,16 +18,16 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.pratikshat.exicom.entity.Accounts;
+import com.pratikshat.exicom.entity.AccountsType;
+import com.pratikshat.exicom.entity.AddressInformation;
+import com.pratikshat.exicom.entity.BusinessDomain;
+import com.pratikshat.exicom.entity.CustomerDeatils;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.GlobalSearchIndex;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.entity.StateProvinceDetails;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-import com.pratikshat.exicom.entity.AccountsType;
-import com.pratikshat.exicom.entity.AddressInformation;
-import com.pratikshat.exicom.entity.BusinessDomain;
-import com.pratikshat.exicom.entity.CustomerDeatils;
 import com.pratikshat.exicom.model.request.AccountCreate;
 import com.pratikshat.exicom.model.response.CaseResponse;
 

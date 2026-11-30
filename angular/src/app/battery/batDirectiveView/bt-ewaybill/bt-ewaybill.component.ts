@@ -104,4 +104,7 @@ export class BtEwaybillComponent implements OnInit {
     }
   });
 }
+  cancel() {
+    this.onCancel.emit();
+  }
 }

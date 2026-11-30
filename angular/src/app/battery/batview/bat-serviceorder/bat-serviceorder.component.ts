@@ -104,10 +104,10 @@ export class BatServiceorderComponent implements OnInit {
     returnso:false
   };
 
-  @ViewChild('serviceOrderModal') serviceOrderModal: ModalDirective;
-  @ViewChild('receiveModal') receiveModal: ModalDirective;
-  @ViewChild('assignModel') assignModel:ModalDirective;
-  @ViewChild('soReturn')soReturn:ModalDirective;
+  @ViewChild('serviceOrderModal', { static: false }) serviceOrderModal: ModalDirective;
+  @ViewChild('receiveModal', { static: false }) receiveModal: ModalDirective;
+  @ViewChild('assignModel',{static:false}) assignModel:ModalDirective;
+  @ViewChild('soReturn',{static:false})soReturn:ModalDirective;
 
   _cFlag: string;
   constructor(

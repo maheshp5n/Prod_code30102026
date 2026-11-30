@@ -15,7 +15,7 @@ import { ModalModule } from 'ngx-bootstrap/modal';
     FormsModule,
     AnnexureLineItemdetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateAnnexureLineItemModule,
     BsDropdownModule,
     CreateAnnexureModule

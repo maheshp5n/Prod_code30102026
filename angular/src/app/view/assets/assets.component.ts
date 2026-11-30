@@ -7,7 +7,7 @@ import { Loginservices } from '../../services/login.services';
 import { ActivatedRoute } from '@angular/router';
 import { PagefilterService } from '../../services/pagefilterservice';
 import * as fileSaver from 'file-saver';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-assets',
@@ -16,9 +16,9 @@ import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
   
 })
 export class AssetsComponent implements OnInit {
-  @ViewChild('createAssetModel') createAssetModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('choosenFiles') choosenFiles: ModalDirective;
+  @ViewChild('createAssetModel', { static: false }) createAssetModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('choosenFiles', { static: false }) choosenFiles: ModalDirective;
   assetRequest: AssetsRequest = new AssetsRequest();
   assetResponse: AssetsResponse = new AssetsResponse();
   assetList: Page<AssetsResponse> = new Page<AssetsResponse>();
@@ -28,7 +28,7 @@ export class AssetsComponent implements OnInit {
   fileList:any=[];
   fileToUpload: File;
   formData = new FormData();
-  uploadForm: UntypedFormGroup;
+  uploadForm: FormGroup;
   related: boolean = false;
   all: boolean = true;
   message: string;
@@ -144,7 +144,7 @@ export class AssetsComponent implements OnInit {
     //done
 
   constructor(private pagefilterservice:PagefilterService,private spinner: NgxSpinnerService,private _activatedRoute: ActivatedRoute,
-    private formBuilder: UntypedFormBuilder, private _assetsService: AssetsService,private loginService: Loginservices) {
+    private formBuilder: FormBuilder, private _assetsService: AssetsService,private loginService: Loginservices) {
     this._activatedRoute.queryParams.subscribe(param => {
       this._cFlag = param['_c'];
       if (param['sqId'] != undefined && param['sqId'] != null) {

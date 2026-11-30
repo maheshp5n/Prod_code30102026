@@ -42,7 +42,7 @@ export class ServiceorderReleatedviewComponent implements OnInit {
 
   }
 
-  @ViewChild('assignToEng') assignToEng: ModalDirective;
+  @ViewChild('assignToEng', { static: false }) assignToEng: ModalDirective;
  objectId:any;
   constructor(private _serviceOrderService: ServiceOrderService,
     private _ngx: NgxSpinnerService, private _global: GlobalserviceService,

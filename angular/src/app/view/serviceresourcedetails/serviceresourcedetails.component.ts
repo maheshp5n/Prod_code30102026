@@ -17,9 +17,9 @@ import { Loginservices } from '../../services/login.services';
 
 export class ServiceresourcedetailsComponent implements OnInit {
 
-  @ViewChild('createServiceResourceModel') createServiceResourceModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createserviceAppointmentModel') createserviceAppointmentModel: ModalDirective;
+  @ViewChild('createServiceResourceModel', { static: false }) createServiceResourceModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createserviceAppointmentModel', { static: false }) createserviceAppointmentModel: ModalDirective;
 
   @Output()
   onAccountCreated: EventEmitter<ServiceResourseResponse> = new EventEmitter<ServiceResourseResponse>();

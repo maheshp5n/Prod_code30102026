@@ -16,8 +16,8 @@ import { BtChangeCaseTypeCommerComponent } from './bt-change-case-type-commer.co
       CommonModule,
       FormsModule,
       ModalModule,
-      NgxSpinnerModule, BsDatepickerModule.forRoot(),
-      TimepickerModule.forRoot(),
+      NgxSpinnerModule, BsDatepickerModule,
+      TimepickerModule,
       RouterModule,NgSelectModule
   
     ],

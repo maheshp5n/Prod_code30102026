@@ -11,7 +11,7 @@ import { Loginservices } from '../../services/login.services';
 })
 export class CreateIssuedcomponentComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   _isEditMode: boolean
   assetResponse: AssetsResponse = new AssetsResponse();

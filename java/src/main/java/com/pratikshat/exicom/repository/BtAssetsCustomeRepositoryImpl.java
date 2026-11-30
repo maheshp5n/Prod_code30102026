@@ -2,6 +2,10 @@
 package com.pratikshat.exicom.repository;
 
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+
 import com.pratikshat.exicom.entity.BtAssetAmcUpdateLog;
 import com.pratikshat.exicom.entity.BtAssets;
 import com.pratikshat.exicom.entity.BtAssetsAmcdetails;
@@ -10,10 +14,6 @@ import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.model.request.AmcUpdateRequest;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
 
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;

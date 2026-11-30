@@ -12,7 +12,7 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./work-order-for-quete.component.scss']
 })
 export class WorkOrderForQueteComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
   QueteId:number;
   _isEditMode: boolean;
   @Output()

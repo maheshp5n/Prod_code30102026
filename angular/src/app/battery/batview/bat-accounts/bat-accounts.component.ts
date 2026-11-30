@@ -19,9 +19,9 @@ import { angularEditorConfig } from '@kolkov/angular-editor/lib/config';
   styleUrls: ['./bat-accounts.component.css']
 })
 export class BatAccountsComponent implements OnInit {
-  @ViewChild('datatable') datatable: ElementRef;
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('datatable', { static: false }) datatable: ElementRef;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   pagenumber: any = null;
   //filter
   dropdownsList = [{

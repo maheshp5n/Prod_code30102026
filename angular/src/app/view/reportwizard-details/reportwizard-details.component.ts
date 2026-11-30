@@ -14,7 +14,7 @@ import { ReportwizardService } from '../../services/reportwizard.service';
 })
 export class ReportwizardDetailsComponent implements OnInit {
   
-  @ViewChild('reportWizard') reportWizard: ModalDirective;
+  @ViewChild('reportWizard', { static: false }) reportWizard: ModalDirective;
    wizards:any;
   execList=[];
   reportid:any;

@@ -39,8 +39,8 @@ export class BatJobCardDetailComponent implements OnInit {
   reAssignJobCard: BtJobCardResponse = new BtJobCardResponse();
   reAssingJobCardModelShow: boolean = false;
   loginData;
-  @ViewChild('editJobCardModel') editJobCardModel: ModalDirective;
-  @ViewChild('reAssingJobCardModel') reAssingJobCardModel: ModalDirective;
+  @ViewChild('editJobCardModel', { static: false }) editJobCardModel: ModalDirective;
+  @ViewChild('reAssingJobCardModel', { static: false }) reAssingJobCardModel: ModalDirective;
   displayButtons = { info: { visibal: true, icon: 'fa fa-angle-down' }, engRemarks: { visibal: true, icon: 'fa fa-angle-down' }, sysInfo: { visibal: true, icon: 'fa fa-angle-down' } };
   constructor(private _activatedRoute: ActivatedRoute, private _spinner: NgxSpinnerService, private _btJobCardService: BtJobCardServiceService,
     private _global: GlobalserviceService,private _loginService: Loginservices) {

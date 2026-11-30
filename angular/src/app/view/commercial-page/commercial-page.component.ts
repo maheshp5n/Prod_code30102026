@@ -8,7 +8,7 @@ import { caseService } from '../../services/caseService.service';
 import { OrderPipe } from 'ngx-order-pipe';
 import * as fileSaver from 'file-saver';
 import { CommercialService } from '../../services/commercial.services';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { PagefilterService } from '../../services/pagefilterservice';
 import { GlobalserviceService } from '../../globalservice.service';
 import { DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker';
@@ -19,8 +19,8 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./commercial-page.component.scss']
 })
 export class CommercialPageComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('choosenFiles') choosenFiles:ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
+  @ViewChild('choosenFiles',{static:false}) choosenFiles:ModalDirective;
   AllCase: Page<CaseResponse> = new Page<CaseResponse>()
   searchitem: string = '';
   datainput: boolean = false
@@ -66,7 +66,7 @@ export class CommercialPageComponent implements OnInit {
   popupNgClass: string = 'alert alert-danger center center-block';
   caseId:any;
   pindtselection = false;
-  uploadForm:UntypedFormGroup;
+  uploadForm:FormGroup;
   fileList: any[] = [];
   getFile
   filyType: string;
@@ -231,7 +231,7 @@ export class CommercialPageComponent implements OnInit {
   
     //done
     _cFlag:string;
-  constructor(private pagefilterservice:PagefilterService,private formBuilder: UntypedFormBuilder,
+  constructor(private pagefilterservice:PagefilterService,private formBuilder: FormBuilder,
     private _global:GlobalserviceService,private commercialService:CommercialService, private datePipe:DatePipe,
     private orderPipe: OrderPipe,private case_service: caseService,private loginservice:Loginservices,private spinner: NgxSpinnerService, private _activatedRoute: ActivatedRoute
    ) { 
@@ -455,7 +455,27 @@ pinFilter() {
       this.formData.append('files', this.fileList[i]);
     }
 
-    if (this.filyType === 'getFile') {
+    if (this.filyType === 'poBulkFile') {
+      this.commercialService.poBulkUploadFiles(this.fileToUpload).subscribe(data => {
+        this.spinner.hide();
+        this.choosenFiles.hide();
+        this.downloadFile(data);
+        this.popupNgClass = 'alert alert-success center center-block';
+        this.fileList = [];
+        
+    (<HTMLInputElement>document.getElementById('poBulkFile')).value=null
+        this.message = 'Updated Successfully';
+        this.popupSuccessModel.show();
+      }, error => {
+        this.spinner.hide();
+        this.message = error.message;
+        this._global.alert({type:'alert',message:this.message});
+      });
+      this.formData = new FormData();
+      this.getFile = '';
+    }
+
+    else if (this.filyType === 'getFile') {
       this.commercialService.uploadFiles(this.fileToUpload).subscribe(data => {
         this.spinner.hide();
         this.choosenFiles.hide();
@@ -474,7 +494,7 @@ pinFilter() {
       this.formData = new FormData();
       this.getFile = '';
     }
-    if(this.filyType === 'docrecievedFile'){
+    else if(this.filyType === 'docrecievedFile'){
       // get Doc Recieved bul upload
       this.commercialService.uploadDocRecievdFiles(this.fileToUpload).subscribe(data => {
         this.spinner.hide();
@@ -530,6 +550,22 @@ pinFilter() {
     this.fileList = [];
     this.getFile = '';
   }
+
+  getPOBulkTemplateExcel(){
+    this.spinner.show();
+    this.commercialService.getPurchaseOrderExcelTemplate().subscribe(data=>{
+      this.spinner.hide();
+      var file = new Blob([data], { 
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' 
+    });
+    fileSaver.saveAs(file,"PurchaseOrder"+".xlsx");
+    },error=>{
+      this.spinner.hide();
+      this.message=error.message;
+      this.popupSuccessModel.show();
+    })
+  }
+
   getTemplateExcel(){
     this.spinner.show();
     this.commercialService.getExcelTemplate().subscribe(data=>{

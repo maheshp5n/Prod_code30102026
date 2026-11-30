@@ -15,7 +15,7 @@ import { ServiceAppointmentService } from '../../services/serviceappointment.ser
   styleUrls: ['./create-annexureLineItem.component.scss']
 })
 export class CreateAnnexureLineItemComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   _isEditMode: boolean;
   annexureLineItemRequest: AnnexureLineItemRequest = new AnnexureLineItemRequest();

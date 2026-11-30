@@ -27,8 +27,8 @@ import { PreRegCaseService } from '../../services/preregcaseservice.services';
     CommonModule,
     FormsModule,ReactiveFormsModule,
     ModalModule, TypeaheadModule, CreateLegalEntityModule, CreateassetModule, ContactcreateModule,
-    NgxSpinnerModule, BsDatepickerModule.forRoot(), CreateSiteModule,
-    TimepickerModule.forRoot(),
+    NgxSpinnerModule, BsDatepickerModule, CreateSiteModule,
+    TimepickerModule,
     RouterModule,NgSelectModule
 
   ],

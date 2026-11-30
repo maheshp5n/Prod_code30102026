@@ -30,7 +30,6 @@ import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.Location;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.entity.ServiceRecource;
-
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.model.response.BtPacking;
@@ -48,8 +47,6 @@ import com.pratikshat.exicom.services.BtProductTransferService;
 
 @Service
 public class BtProductTransferServiceImpl implements BtProductTransferService {
-
-
 
 	
 	@Autowired
@@ -419,7 +416,5 @@ public class BtProductTransferServiceImpl implements BtProductTransferService {
 		
 		return packing;
 	}
-
-	
 	
 }

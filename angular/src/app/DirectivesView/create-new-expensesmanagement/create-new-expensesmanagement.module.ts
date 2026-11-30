@@ -14,6 +14,7 @@ import { NgxSpinnerService, NgxSpinnerModule } from 'ngx-spinner';
 import { ligalEntityService } from '../../services/ligalentity.services';
 import { ExpenseManagementService } from '../../services/expenses-management.service';
 import { CreateNewexpensesmanagementComponent } from './create-new-expensesmanagement.component';
+
 import { ServiceAppointmentService } from '../../services/serviceappointment.services';
 import { RouterModule } from '@angular/router';
 
@@ -24,9 +25,9 @@ import { RouterModule } from '@angular/router';
     ModalModule,
     NgxSpinnerModule,
     ContactcreateModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
-    PopoverModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
+    PopoverModule,
     RouterModule,
     NgSelectModule
   ],

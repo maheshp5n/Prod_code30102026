@@ -19,7 +19,7 @@ import { BtsiteserviceService } from '../../bat_services/btsiteservice.service';
     CommonModule,
     FormsModule,
     ModalModule,BatSiteRouting,NgxSpinnerModule,BtCreateSitemodule,
-    BsDropdownModule,OrderModule, PopoverModule.forRoot()
+    BsDropdownModule,OrderModule, PopoverModule
    
   ],
   declarations: [BatSiteComponent],

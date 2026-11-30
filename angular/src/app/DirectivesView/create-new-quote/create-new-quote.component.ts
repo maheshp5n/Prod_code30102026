@@ -112,7 +112,7 @@ get BillingcountryID():string{
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   quoteRequest: QuoteRequest = new QuoteRequest();
   quoteResponse: QuoteResponse = new QuoteResponse();

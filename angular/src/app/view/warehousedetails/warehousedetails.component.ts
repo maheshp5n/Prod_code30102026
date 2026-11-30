@@ -39,8 +39,8 @@ export class WarehousedetailsComponent implements OnInit {
   i: number;
   message: string;
 
-  @ViewChild('createWarehouseModel') createWarehouseModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createWarehouseModel', { static: false }) createWarehouseModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   constructor(private spinner: NgxSpinnerService, private _activatedRoute: ActivatedRoute, private _warehouseervice: WarehouseService, private ligalentitservice: ligalEntityService) {
     this._activatedRoute.params.subscribe(pram => {

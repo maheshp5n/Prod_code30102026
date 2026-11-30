@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ActionHistoryComponent } from './action-history.component';
 
@@ -6,7 +6,7 @@ describe('ActionHistoryComponent', () => {
   let component: ActionHistoryComponent;
   let fixture: ComponentFixture<ActionHistoryComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ ActionHistoryComponent ]
     })

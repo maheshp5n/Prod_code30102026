@@ -35,7 +35,7 @@ export class BatBoardingdetailsComponent implements OnInit {
   _cFlag: string;
 
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createBoardingModel') createBoardingModel: ModalDirective;
+  @ViewChild('createBoardingModel', { static: false }) createBoardingModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',

@@ -48,6 +48,11 @@
         </div>
         <div class="col-md-4 text-right">
           <div class="btn-group">
+            <input  type="file" name="profile" (change)="onFileSelect($event)" id="poBulkFile"
+            style="display:none" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+          <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('poBulkFile').click()"
+            type='submit'><i class="fa fa-upload"></i>&nbsp;PO Bulk Upload</button>&nbsp;&nbsp;
+            &nbsp; &nbsp;
             <input  type="file" name="profile" (change)="onFileSelect($event)" id="getFile"
             style="display:none" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
           <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('getFile').click()"
@@ -66,15 +71,19 @@
 
           </div>
           <div class="btn-group">
-            <div class="col-md-4 col-sm-4"><small>
+            <div class="col-md-3 col-sm-3"><small>
+              <a [routerLink]="[]" (click)="getPOBulkTemplateExcel()" style=" text-align: center;"><i
+                  class="fa fa-download"></i>&nbsp;Download Template</a></small>
+            </div>
+            <div class="col-md-3 col-sm-3"><small>
               <a [routerLink]="[]" (click)="getTemplateExcel()" style=" text-align: center;"><i
                   class="fa fa-download"></i>&nbsp;Download Template</a></small>
             </div>
-            <div class="col-md-4 col-sm-4" ><small>
+            <div class="col-md-3 col-sm-3" ><small>
               <a [routerLink]="[]" (click)="getTemplateExcelforcaseTypechang()" style=" text-align: center;"><i
                   class="fa fa-download"></i>&nbsp;Download Template</a></small>
             </div>
-            <div class="col-md-4 col-sm-4" ><small>
+            <div class="col-md-3 col-sm-3" ><small>
               <a [routerLink]="[]" (click)="getTemplateExcelforducRecieve()" style=" text-align: left;"><i
                   class="fa fa-download"></i>&nbsp;Download Template</a></small>
             </div>

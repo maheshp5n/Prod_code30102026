@@ -23,8 +23,8 @@ import { BAT_BoardingLoadingService } from '../../bat_services/bt-boadigLoadging
     BsDropdownModule,
     NgxSpinnerModule,
     ReactiveFormsModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
     OrderModule,BTBodingLodginDACreateModule,
     BtCreateAssetModule
    

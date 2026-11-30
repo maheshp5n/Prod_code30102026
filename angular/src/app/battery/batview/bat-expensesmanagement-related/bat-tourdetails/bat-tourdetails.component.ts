@@ -49,7 +49,7 @@ export class BatTourdetailsComponent implements OnInit {
   };
 
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createTourExpenseModel') createTourExpenseModel: ModalDirective;
+  @ViewChild('createTourExpenseModel', { static: false }) createTourExpenseModel: ModalDirective;
 
   actionHistoryObjectAndId: ActionHistoryObjectAndId = new ActionHistoryObjectAndId();
   constructor(private spinner: NgxSpinnerService,private datePipe: DatePipe, private _activatedRoute: ActivatedRoute,

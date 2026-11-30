@@ -188,6 +188,12 @@ public class BtTobeApprovedServiceImpl implements BtTobeApprovedService {
 		System.out.println(role+" role");
 		return db.getApprovalOnIdAndName(objectId,objectName,"%ROLE:"+role+"%","%USER:"+user.getUsername()+"%");
 	}
+
+	@Override
+	public Map<String, Object> updateMultipleObjects(List<Long> ids, String actionType, String remark, LoginUser user) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 //	String getRoleLike(LoginUser user) {
 //		Iterator<LoginUserRoles> ite = (Iterator<LoginUserRoles>) user.getAuthorities().iterator();
@@ -201,6 +207,4 @@ public class BtTobeApprovedServiceImpl implements BtTobeApprovedService {
 //		return "%USER:"+user.getUsername()+"%";
 //	}
 
-	
-	}
-
+}

@@ -7,12 +7,12 @@ import java.util.Map;
 import org.springframework.data.domain.Page;
 import org.springframework.web.multipart.MultipartFile;
 
- import com.pratikshat.exicom.entity.BtCustomerWcc;
+import com.pratikshat.exicom.entity.BtCustomerWcc;
 import com.pratikshat.exicom.entity.BtCustomerWccReject;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
- import com.pratikshat.exicom.model.request.PodRequest;
+import com.pratikshat.exicom.model.request.PodRequest;
 
 
 public interface BtWccCustomerService extends GenricService{

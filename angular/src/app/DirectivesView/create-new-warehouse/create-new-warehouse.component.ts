@@ -7,8 +7,8 @@ import {
   EventEmitter,
   Input
 } from "@angular/core";
-import { ModalDirective } from 'ngx-bootstrap/modal';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from "ngx-spinner";
 import { WarehouseService } from "../../services/warehouse.service";
 import { FieldValidation } from "../../services/validation.services";
@@ -39,7 +39,7 @@ export class CreateNewWarehouseComponent implements OnInit {
   newLegalEntity = new ServiceCenterForList();
   popupNgClass: string = "alert alert-danger center center-block";
 
-  @ViewChild("createLegalEntityModel")
+  @ViewChild("createLegalEntityModel", { static: false })
   createLegalEntityModel: ModalDirective;
 
   @Input()
@@ -74,7 +74,7 @@ export class CreateNewWarehouseComponent implements OnInit {
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();
 
-  @ViewChild("popupSuccessModel")
+  @ViewChild("popupSuccessModel", { static: false })
   popupSuccessModel: ModalDirective;
 
   constructor(

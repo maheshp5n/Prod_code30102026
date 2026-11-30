@@ -12,12 +12,12 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./manageinventorydetails.component.scss']
 })
 export class ManageinventorydetailsComponent implements OnInit {
-  @ViewChild('ManageInventoryModel') ManageInventoryModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('AssignToEngModel') AssignToEngModel: ModalDirective;
-  @ViewChild('ReceivFromEngModel') ReceivFromEngModel: ModalDirective;
-  @ViewChild('DispatchCustomerModel') DispatchCustomerModel: ModalDirective;
-  @ViewChild('ProductConsumedModel') ProductConsumedModel: ModalDirective;
+  @ViewChild('ManageInventoryModel', { static: false }) ManageInventoryModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('AssignToEngModel', { static: false }) AssignToEngModel: ModalDirective;
+  @ViewChild('ReceivFromEngModel', { static: false }) ReceivFromEngModel: ModalDirective;
+  @ViewChild('DispatchCustomerModel', { static: false }) DispatchCustomerModel: ModalDirective;
+  @ViewChild('ProductConsumedModel', { static: false }) ProductConsumedModel: ModalDirective;
 
   ngClassDetails: string = 'active';
   ngClassReleated: string = '';

@@ -14,8 +14,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
     CommonModule,
     FormsModule,
     ModalModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),   
+    BsDatepickerModule,
+    TimepickerModule,   
     NgxSpinnerModule,
     NgSelectModule
     

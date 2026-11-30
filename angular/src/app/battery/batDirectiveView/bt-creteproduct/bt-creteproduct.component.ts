@@ -56,8 +56,8 @@ export class BtCreteproductComponent  implements OnInit {
   public _isEditMode: boolean;
   popupNgClass: string = 'alert alert-danger center center-block';
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
 
   @Output()
   onProductCreated: EventEmitter<Product> = new EventEmitter<Product>();

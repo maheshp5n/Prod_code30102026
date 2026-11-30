@@ -12,8 +12,8 @@ import { GlobalserviceService } from '../../globalservice.service';
 })
 export class SubproductinventoryComponent implements OnInit {
   public message: string = '';
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel : ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel : ModalDirective;
 
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

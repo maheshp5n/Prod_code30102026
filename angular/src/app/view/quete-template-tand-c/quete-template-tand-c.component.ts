@@ -12,8 +12,8 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./quete-template-tand-c.component.scss']
 })
 export class QueteTemplateTandCComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('quotePDFTemplateModel') quotePDFTemplateModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('quotePDFTemplateModel', { static: false }) quotePDFTemplateModel: ModalDirective;
 
   quoteTemplateList: Page<QuotePdfHeaderAndFooterResponse> = new Page<QuotePdfHeaderAndFooterResponse>();
   quotePdfHeaderAndFooterResponse: QuotePdfHeaderAndFooterResponse = new QuotePdfHeaderAndFooterResponse();

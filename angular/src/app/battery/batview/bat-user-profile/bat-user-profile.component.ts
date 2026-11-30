@@ -21,7 +21,7 @@ export class BatUserProfileComponent implements OnInit {
     type:'danger',
     message:''
   };
-  @ViewChild('createprofile')createprofile:ModalDirective;
+  @ViewChild('createprofile',{static:false})createprofile:ModalDirective;
   operationMode:boolean;
   openModalDetails={profile:false}
 

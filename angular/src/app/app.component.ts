@@ -2,7 +2,8 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 import { GlobalserviceService } from './globalservice.service';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
-import { SwUpdate } from '@angular/service-worker';
+import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
+import { filter } from 'rxjs/operators';
 
 
 @Component({
@@ -23,16 +24,14 @@ export class AppComponent implements OnInit, OnDestroy {
     show:false,
   }
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   constructor(private router: Router, private _global: GlobalserviceService,
     private swUpdate:SwUpdate
     ) {
     if (this.swUpdate.isEnabled) {
-      this.swUpdate.versionUpdates.subscribe(evt => {
-        if (evt.type === 'VERSION_READY') {
-          this.swUpdate.activateUpdate().then(() => document.location.reload());
-        }
-      });
+      this.swUpdate.versionUpdates
+        .pipe(filter((evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'))
+        .subscribe(() => document.location.reload());
     }
   }
 

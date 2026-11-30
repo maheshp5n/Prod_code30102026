@@ -18,7 +18,6 @@ import com.pratikshat.exicom.entity.BtAssets;
 import com.pratikshat.exicom.entity.BtCase;
 import com.pratikshat.exicom.entity.BtCoolingMethod;
 import com.pratikshat.exicom.entity.BtFaultyAssetParameters;
-
 import com.pratikshat.exicom.entity.BtFsr;
 import com.pratikshat.exicom.entity.BtPendingReasonCustomerBucket;
 import com.pratikshat.exicom.entity.BtPowerPlantMake;
@@ -677,82 +676,40 @@ public class BtServiceFSRServiceImpl implements BtServiceFSRService {
 					throw new BadRequestException("Equipment type is blank");
 				assetMasterUpdate.setEquipmentType(am.getEquipmentType());
 
-//				BtAssets btAssets = dbAssetsRepo.getWithId(am.getBtAsset());
-//
-//				if (am.getBtAsset() == 0 && String.valueOf(am.getBtAsset()).equalsIgnoreCase(""))
-//					throw new BadRequestException("Product not found");
-//				assetMasterUpdate.setBtAssets(btAssets);
-//
-//				if (am.getEquipmentSrNo() == null && am.getEquipmentSrNo().equalsIgnoreCase(""))
-//					throw new BadRequestException("Equipment Sr No. is blank");
-//				assetMasterUpdate.setEquipmentSrNo(am.getEquipmentSrNo());
-//
-//				if (am.getSoftwareVersion().equalsIgnoreCase("0") && String.valueOf(am.getSoftwareVersion()).equalsIgnoreCase(""))
-//					throw new BadRequestException("Software version is blank");
-//				assetMasterUpdate.setSoftwareVersion(am.getSoftwareVersion());
-//
-////			if (am.getWarrantyStatus() == null && am.getWarrantyStatus().equalsIgnoreCase(""))
-////					throw new BadRequestException("Warranty status is blank");
-////				assetMasterUpdate.setWarrantyStatus(am.getWarrantyStatus());
-////				List<Integer> status= new ArrayList<>();
-////				status.add(0);//ok
-////				status.add(1);//faulty
-////			    assetMasterUpdate.setInstallationDate(btProducts);
-//
-//				if (am.getCurrentCondition() == null || am.getCurrentCondition().equalsIgnoreCase(""))
-//					throw new BadRequestException("Current condition is blank");
-//				if (am.getCurrentCondition().contains("0")) {
-//					assetMasterUpdate.setCurrentCondition("Ok");
-//				} else {
-//					assetMasterUpdate.setCurrentCondition("Faulty");
-//				}
-//
-//				dbAssetMasterUpdateRepo.saveDetails(assetMasterUpdate, user);
-				
-				String equipmentType = am.getEquipmentType();
-				boolean isCbmsNA = "CBMS".equalsIgnoreCase(equipmentType) 
-				&& "NA".equalsIgnoreCase(am.getEquipmentSrNo()) ;
-
-				if(isCbmsNA){
-				assetMasterUpdate.setBtAssets(null);
-				assetMasterUpdate.setSoftwareVersion("NA");
-				assetMasterUpdate.setEquipmentSrNo("NA");
-				
-				if(am.getCurrentCondition() != null && am.getCurrentCondition().contains("0"))
-					assetMasterUpdate.setCurrentCondition("Ok");
-				else
-					assetMasterUpdate.setCurrentCondition("Faulty");
-
-				}
-
-				else {
 				BtAssets btAssets = dbAssetsRepo.getWithId(am.getBtAsset());
 
-								if (am.getBtAsset() == 0 && String.valueOf(am.getBtAsset()).equalsIgnoreCase(""))
-									throw new BadRequestException("Product not found");
-								assetMasterUpdate.setBtAssets(btAssets);
+				if (am.getBtAsset() == 0 && String.valueOf(am.getBtAsset()).equalsIgnoreCase(""))
+					throw new BadRequestException("Product not found");
+				assetMasterUpdate.setBtAssets(btAssets);
 
-								if (am.getEquipmentSrNo() == null && am.getEquipmentSrNo().equalsIgnoreCase(""))
-									throw new BadRequestException("Equipment Sr No. is blank");
-								assetMasterUpdate.setEquipmentSrNo(am.getEquipmentSrNo());
+				if (am.getEquipmentSrNo() == null && am.getEquipmentSrNo().equalsIgnoreCase(""))
+					throw new BadRequestException("Equipment Sr No. is blank");
+				assetMasterUpdate.setEquipmentSrNo(am.getEquipmentSrNo());
 
-								if (am.getSoftwareVersion().equalsIgnoreCase("0") && String.valueOf(am.getSoftwareVersion()).equalsIgnoreCase(""))
-									throw new BadRequestException("Software version is blank");
-								assetMasterUpdate.setSoftwareVersion(am.getSoftwareVersion());
-								
-								if (am.getCurrentCondition() == null || am.getCurrentCondition().equalsIgnoreCase(""))
-									throw new BadRequestException("Current condition is blank");
-								if (am.getCurrentCondition().contains("0")) {
-									assetMasterUpdate.setCurrentCondition("Ok");
-								} else {
-									assetMasterUpdate.setCurrentCondition("Faulty");
-								}
+				if (am.getSoftwareVersion().equalsIgnoreCase("0") && String.valueOf(am.getSoftwareVersion()).equalsIgnoreCase(""))
+					throw new BadRequestException("Software version is blank");
+				assetMasterUpdate.setSoftwareVersion(am.getSoftwareVersion());
+
+//				if (am.getWarrantyStatus() == null && am.getWarrantyStatus().equalsIgnoreCase(""))
+//					throw new BadRequestException("Warranty status is blank");
+//				assetMasterUpdate.setWarrantyStatus(am.getWarrantyStatus());
+//				List<Integer> status= new ArrayList<>();
+//				status.add(0);//ok
+//				status.add(1);//faulty
+//			    assetMasterUpdate.setInstallationDate(btProducts);
+
+				if (am.getCurrentCondition() == null || am.getCurrentCondition().equalsIgnoreCase(""))
+					throw new BadRequestException("Current condition is blank");
+				if (am.getCurrentCondition().contains("0")) {
+					assetMasterUpdate.setCurrentCondition("Ok");
+				} else {
+					assetMasterUpdate.setCurrentCondition("Faulty");
 				}
 
 				dbAssetMasterUpdateRepo.saveDetails(assetMasterUpdate, user);
 
 				BtFaultyAssetParameters assets = new BtFaultyAssetParameters();
-				if (!isCbmsNA && am.getCurrentCondition().contains("1")) {
+				if (am.getCurrentCondition().contains("1")) {
 					int count = 0;
 					if (count < 1) {
 

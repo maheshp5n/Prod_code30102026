@@ -399,7 +399,6 @@ if(_rl.equalsIgnoreCase("COMMERCIAL")||_rl.equalsIgnoreCase("FINANCE")||_rl.equa
 				list.add(21);	// Rejected by Zonal Manager from DCT Division
 				list.add(22);	// Rejected by HOD from DCT Division
 				list.add(23);	// Rejected by Finance from DCT Division
-				list.add(25);   // Rejected by CC Head
 				if(!list.contains(statusId)) {
 					response.setMessage("You can't able to delete this record");
 					response.setStatus(HttpServletResponse.SC_BAD_REQUEST);

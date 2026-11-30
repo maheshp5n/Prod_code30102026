@@ -131,8 +131,8 @@ export class BatProductComponent implements OnInit {
   pindtselection = false;
   _cFlag: string;
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
 
   constructor(private pagefilterservice: PagefilterService, private spinner: NgxSpinnerService, private productService: ProductsService, private _activatedRoute: ActivatedRoute,
     private loginService: Loginservices, private btproductService: BtproductService, private _global: GlobalserviceService) {

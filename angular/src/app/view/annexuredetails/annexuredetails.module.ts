@@ -18,7 +18,7 @@ import { ItemapprovalModule } from '../../DirectivesView/itemapproval/itemapprov
     FormsModule,
     AnnexuredetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateAnnexureModule,
     BsDropdownModule,
     CreateAnnexureLineItemModule,ItemapprovalModule

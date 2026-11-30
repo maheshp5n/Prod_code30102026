@@ -11,7 +11,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class SapdocdisplayComponent implements OnInit {
 
-  @ViewChild('objectPdfView') objectPdfView: ModalDirective;
+  @ViewChild('objectPdfView', { static: false }) objectPdfView: ModalDirective;
 
   @Input() set crmDocNumber(doc) {
     if (doc) {

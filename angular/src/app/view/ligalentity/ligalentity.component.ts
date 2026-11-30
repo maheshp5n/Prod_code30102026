@@ -16,10 +16,10 @@ import { GlobalserviceService } from '../../globalservice.service';
   styleUrls: ['./ligalentity.component.css']
 })
 export class LigalentityComponent implements OnInit {
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
-  @ViewChild('createLegalENtityModel') createLegalENtityModel: ModalDirective;
-  @ViewChild('changeLegalENtityModel') changeLegalENtityModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
+  @ViewChild('createAcountModel',{static:false}) createAcountModel: ModalDirective;
+  @ViewChild('createLegalENtityModel',{static:false}) createLegalENtityModel: ModalDirective;
+  @ViewChild('changeLegalENtityModel',{static:false}) changeLegalENtityModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
 
   recentlyView: boolean = false;
   isSelected = false;

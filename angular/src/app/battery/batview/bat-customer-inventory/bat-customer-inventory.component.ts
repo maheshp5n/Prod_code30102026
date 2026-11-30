@@ -131,12 +131,12 @@ export class BatCustomerInventoryComponent implements OnInit {
     }
   ];
 
-  @ViewChild('inputfile') inputfile: ElementRef;
-  @ViewChild('outputFile') outputfile: ElementRef;
+  @ViewChild('inputfile', { static: false }) inputfile: ElementRef;
+  @ViewChild('outputFile', { static: false }) outputfile: ElementRef;
 
-  @ViewChild('customerInventoryIn') customerInventoryIn: ModalDirective;
-  @ViewChild('CustomerInventoryOut') CustomerInventoryOut: ModalDirective;
-  @ViewChild('editGRN') editGRN: ModalDirective;
+  @ViewChild('customerInventoryIn', { static: false }) customerInventoryIn: ModalDirective;
+  @ViewChild('CustomerInventoryOut', { static: false }) CustomerInventoryOut: ModalDirective;
+  @ViewChild('editGRN', { static: false }) editGRN: ModalDirective;
   pagedata: Page<any> = new Page<any>();
   openCustomerInventoryIn = { customerInventoryIn: false };
   openCustomerInventoryOut = { CustomerInventoryOut: false }

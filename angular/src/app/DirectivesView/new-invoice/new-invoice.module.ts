@@ -17,8 +17,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
       FormsModule,ReactiveFormsModule,
       ModalModule,
       NgxSpinnerModule,
-      RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-      TimepickerModule.forRoot(),NgSelectModule,
+      RouterModule,NgxSpinnerModule, BsDatepickerModule,
+      TimepickerModule,NgSelectModule,
   
     ],
     declarations: [NewInvoiceComponent],

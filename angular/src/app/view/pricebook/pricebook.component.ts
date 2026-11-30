@@ -15,8 +15,8 @@ import { PagefilterService } from '../../services/pagefilterservice';
 })
 export class PricebookComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createpriceBookModel') createpriceBookModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
+  @ViewChild('createpriceBookModel',{static:false}) createpriceBookModel: ModalDirective;
 
   recentlyView: boolean = true;
   searchitem: string = '';

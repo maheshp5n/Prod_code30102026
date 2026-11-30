@@ -6,11 +6,11 @@ import java.util.Map;
 
 import javax.servlet.http.HttpServletResponse;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-
-import org.springframework.web.multipart.MultipartFile;
 
 public interface BtJobCardQcFileService {
     public void uploadFile(Long id,MultipartFile file,LoginUser user) throws BadRequestException,UnauthoriseException;

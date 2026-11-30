@@ -13,7 +13,7 @@ import {  CaseResponse, ChangecaseTypeRequest, ChangeCase_caseTypeList } from '.
   styleUrls: ['./change-casetype-commer.component.css']
 })
 export class ChangeCasetypeCommerComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
 
   _isEditMode:boolean;
   loginData:any;

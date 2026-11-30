@@ -11,7 +11,7 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 export class MailserverconfComponent implements OnInit {
 
   allMailServers:Array<any>=[];
-  @ViewChild('newmailServerModal')newmailServerModal:ModalDirective;
+  @ViewChild('newmailServerModal',{static:false})newmailServerModal:ModalDirective;
   nServerDetails={
     id:0,
     smtp:'',

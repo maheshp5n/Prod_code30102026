@@ -17,8 +17,8 @@ import { BtserviceresourseService } from '../../bat_services/btserviceresourse.s
 export class BtCreateserviceresourceComponent implements OnInit {
 
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('createLocation') createLocation: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('createLocation', { static: false }) createLocation: ModalDirective;
 
   _isEditMode: boolean;
   newServiceResource: ServiceResourseRequest = new ServiceResourseRequest();

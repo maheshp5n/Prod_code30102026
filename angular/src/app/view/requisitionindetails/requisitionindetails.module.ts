@@ -14,7 +14,7 @@ import { RequisitionService } from '../../services/requisition.services';
     FormsModule,
     RequisitionindetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateRequisitionModule
 ],
   declarations: [ RequisitionindetailsComponent ],

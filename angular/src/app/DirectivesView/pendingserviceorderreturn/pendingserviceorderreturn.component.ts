@@ -21,8 +21,8 @@ export class PendingserviceorderreturnComponent implements OnInit {
     trackingNumber: '',
     items: []
   };
-  @ViewChild('pendingToreturn') pendingToreturn: ModalDirective;
-  @ViewChild('serviceorderdetailstable') serviceorderdetailstable:ElementRef;
+  @ViewChild('pendingToreturn', { static: false }) pendingToreturn: ModalDirective;
+  @ViewChild('serviceorderdetailstable',{static:false}) serviceorderdetailstable:ElementRef;
   constructor(
     private _returnservice: ServiceOrderitemReturnService,
     private _global: GlobalserviceService,

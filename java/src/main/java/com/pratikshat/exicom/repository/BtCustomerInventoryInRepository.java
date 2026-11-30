@@ -3,15 +3,15 @@ package com.pratikshat.exicom.repository;
 import java.util.List;
 import java.util.Map;
 
-import com.pratikshat.exicom.entity.BtCustomerInventoryIn;
-import com.pratikshat.exicom.repository.custom.BtCustomerInventoryInCustomRepository;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import com.pratikshat.exicom.entity.BtCustomerInventoryIn;
+import com.pratikshat.exicom.repository.custom.BtCustomerInventoryInCustomRepository;
 
 @Repository
 public interface BtCustomerInventoryInRepository extends JpaRepository<BtCustomerInventoryIn,Long>,BtCustomerInventoryInCustomRepository{
@@ -1004,7 +1004,7 @@ public interface BtCustomerInventoryInRepository extends JpaRepository<BtCustome
     +"    LEFT JOIN `bt_case` bcs ON bcs.id=rma.case_details_id "
     +" LEFT JOIN `bt_customer_inventory_out` cout ON cout.id=cus.id "
     +"    LEFT JOIN `bt_service_appointment` btsa ON btsa.`service_appointment_id`=rma.service_appointment_service_appointment_id where loc.location_id in :locationIds and (cus.`assets_serial_number` like :search or cus.`manual_id` like :search or cus.`product_partcode` like :search or rma.`manual_id` like :search or bcs.manual_id like :search or btsa.manual_id like :search or loc.location_name like :search)")
-    Page<Map<String,Object>> searchForListPage(@Param("search")String searchKey,List<Long> locationIds,Pageable page);
+    Page<Map<String,Object>> searchForListPage(@Param("search")String searchKey,@Param("locationIds") List<Long> locationIds,Pageable page);
 
     @Query(value="SELECT   "
     +" cus.`id` AS customerInventoryInId,  "
@@ -1213,7 +1213,7 @@ public interface BtCustomerInventoryInRepository extends JpaRepository<BtCustome
     +" LEFT JOIN `bt_service_appointment` btsa ON btsa.`service_appointment_id`=rma.service_appointment_service_appointment_id "
     +" LEFT JOIN `bt_customer_inventory_out` cout ON cout.id=cus.id "
     +" LEFT JOIN `bt_case` bcs ON bcs.id=rma.case_details_id where loc.location_id in :locationIds and (cus.`assets_serial_number` like :search or cus.`manual_id` like :search or cus.`product_partcode` like :search or rma.`manual_id` like :search or bcs.manual_id like :search or btsa.manual_id like :search or loc.location_name like :search)",nativeQuery = true)
-    List<Map<String,Object>> searchForList(@Param("search")String searchKey,List<Long> locationIds);
+    List<Map<String,Object>> searchForList(@Param("search")String searchKey,@Param("locationIds") List<Long> locationIds);
 
     @Query(value = "SELECT "
 	+" cin.id AS brcId, "

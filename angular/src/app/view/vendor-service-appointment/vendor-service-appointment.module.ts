@@ -20,11 +20,11 @@ import { VendorServiceAppointmentComponent } from './vendor-service-appointment.
     VendorServiceAppointmentRouting,
     FormsModule,
     BsDropdownModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateNewServiceAppointmentsModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
     NgxSpinnerModule,
-    OrderModule,BsDatepickerModule.forRoot()
+    OrderModule,BsDatepickerModule
   ],
   providers: [NgxSpinnerService,Loginservices,ServiceAppointmentService,DatePipe],
   declarations: [VendorServiceAppointmentComponent],

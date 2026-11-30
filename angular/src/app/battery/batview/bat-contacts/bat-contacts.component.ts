@@ -193,8 +193,8 @@ export class BatContactsComponent implements OnInit {
 
     //done
   
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('GradeModel') GradeModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('GradeModel', { static: false }) GradeModel: ModalDirective;
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   constructor(private _global: GlobalserviceService,private pagefilterservice:PagefilterService,private spinner: NgxSpinnerService, private _activatedRoute: ActivatedRoute,

@@ -17,12 +17,12 @@ import { GlobalserviceService } from '../../../globalservice.service';
   styleUrls: ['./bat-productdetail.component.css']
 })
 export class BatProductdetailComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
-  @ViewChild('createpriceBookModel') createpriceBookModel: ModalDirective;
-  @ViewChild('createaddProductModel') createaddProductModel: ModalDirective;
-  @ViewChild('createeditProductModel') createeditProductModel: ModalDirective;
-  @ViewChild('creatitmModel') creatitmModel:ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
+  @ViewChild('createpriceBookModel', { static: false }) createpriceBookModel: ModalDirective;
+  @ViewChild('createaddProductModel', { static: false }) createaddProductModel: ModalDirective;
+  @ViewChild('createeditProductModel', { static: false }) createeditProductModel: ModalDirective;
+  @ViewChild('creatitmModel',{static:false}) creatitmModel:ModalDirective;
   iseditProductOpen: boolean;
   isProductOpen: boolean;
   productid: string;

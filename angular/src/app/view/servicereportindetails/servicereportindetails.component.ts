@@ -12,7 +12,7 @@ import { GlobalserviceService } from '../../globalservice.service';
   styleUrls: ['./servicereportindetails.component.scss']
 })
 export class ServicereportindetailsComponent implements OnInit {
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
   // @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel : ModalDirective;
   
   @Output()

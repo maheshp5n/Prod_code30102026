@@ -15,7 +15,7 @@ import { BTCaseResponse } from '../../bt_model';
   styleUrls: ['./bt-change-case-type-commer.component.css']
 })
 export class BtChangeCaseTypeCommerComponent implements OnInit { 
-@ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
+@ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
 
 _isEditMode:boolean;
 loginData:any;

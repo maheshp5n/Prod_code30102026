@@ -19,7 +19,7 @@ import { BtaccountService } from '../../bat_services/btaccount.service';
 })
 export class BtCreateParentAccountComponent implements OnInit {
  // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createCustomerModel') createCustomerModel: ModalDirective;
+  @ViewChild('createCustomerModel', { static: false }) createCustomerModel: ModalDirective;
 
   @Output()
   onAccountCreated: EventEmitter<AccountCreate> = new EventEmitter<AccountCreate>();

@@ -1,17 +1,17 @@
 <app-header [navbarBrandRouterLink]="['/home']" [fixed]="true"
-  [navbarBrandFull]="{src: 'assets/images/logo.png', width: 89, height: 25, alt: 'Exicom'}"
+  [navbarBrandFull]="{src: 'assets/images/point5.png', width: 100, height: 35, alt: 'Exicom'}"
   [navbarBrandMinimized]="{src: 'assets/icons/logo3.png', width: 30, height: 30, alt: 'Exicom'}"
   [sidebarToggler]="'lg'" [asideMenuToggler]="false" [mobileAsideMenuToggler]=false>
   <ul class="nav navbar-nav ml-auto mr-auto">
     <li class="nav-item">
-      <div class="input-group mt-1">
+      <div class="input-group mt-1" style="min-width: 500px;">
         <input type="text" class="form-control" [(ngModel)]="searchKyeString" placeholder="Search Assets,Sites,Accounts"
           aria-label="Recipient's username" (keydown.enter)="adsearchResultShow()" aria-describedby="basic-addon2" autocomplete="off">
         <div class="input-group-append">
           <!-- <button class="btn btn-outline-secondary" (click)="searchDetails()" type="button"><em
               class="fa fa-search"></em></button> -->
         </div>
-        <div class="input-group-append">
+        <div class="input-group-append" style="margin-left: 8px;">
           <button class="btn btn-outline-secondary" (click)="adsearchResultShow()" type="button"><em
               class="fa fa-search"></em>Search</button>
         </div>
@@ -42,13 +42,13 @@
         <img src="assets/img/avatars/6.jpg" class="img-avatar" alt="raushan@pratikshat.com" />
       </a>
       <div class="dropdown-menu dropdown-menu-right" *dropdownMenu aria-labelledby="simple-dropdown">
-        <div class="dropdown-item text-center"><strong>{{loginData.firstName}}&nbsp;{{loginData.lastName}}</strong>
+        <div class="dropdown-item text-center"><strong>Admin</strong>
         </div>
         <div class="dropdown-header text-center"><strong>Vertical</strong></div>
         <a class="dropdown-item" style="cursor: pointer;" (click)="getNavigation(2)"><i class="fa fa-shield"></i>
-          DCT</a>
+          Telecom</a>
           <a class="dropdown-item" style="cursor: pointer;" (click)="getNavigation(1)"><i class="fa fa-shield"></i>
-            ESS</a>
+            EV Vehicle</a>
         <div class="dropdown-header text-center"><strong>Settings</strong></div>
 
         <a class="dropdown-item" style="cursor: pointer;" (click)="changePass.show()"><i class="fa fa-shield"></i>

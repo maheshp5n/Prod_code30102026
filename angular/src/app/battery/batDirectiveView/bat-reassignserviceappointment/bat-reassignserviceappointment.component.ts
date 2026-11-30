@@ -13,7 +13,7 @@ import { BtsiteserviceService } from '../../bat_services/btsiteservice.service';
   styleUrls: ['./bat-reassignserviceappointment.component.scss']
 })
 export class BatReassignserviceappointmentComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onReassignAppointmentCreated: EventEmitter<any> = new EventEmitter<any>();

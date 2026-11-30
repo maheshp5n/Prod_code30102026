@@ -19,7 +19,7 @@ export class CreatepricebookComponent implements OnInit {
   nameTamp:string;
   IdTamp:number;
   popupNgClass: string = 'alert alert-danger center center-block';
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
   @Input()
   set isEditMode(isEditMode: boolean) {
     this._isEditMode = isEditMode;

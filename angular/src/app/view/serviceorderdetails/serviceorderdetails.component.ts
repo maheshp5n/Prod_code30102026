@@ -32,8 +32,8 @@ export class ServiceorderdetailsComponent implements OnInit {
     receive: false
   };
 
-  @ViewChild('receiveModal') receiveModal: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup:ModalDirective;
+  @ViewChild('receiveModal', { static: false }) receiveModal: ModalDirective;
+  @ViewChild('confirmationPopup',{static:false}) confirmationPopup:ModalDirective;
 
   constructor(
     private _serviceOrderService: ServiceOrderService,
@@ -98,8 +98,8 @@ export class ServiceorderdetailsComponent implements OnInit {
     this.serviceOrderId).subscribe(data => {
         const file = new Blob([data], { type: 'application/pdf' });
 
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-          window.navigator.msSaveOrOpenBlob(file);
+        if (window.navigator && (window.navigator as any).msSaveOrOpenBlob) {
+          (window.navigator as any).msSaveOrOpenBlob(file);
         } else {
           const fileURL = URL.createObjectURL(file);
           window.open(fileURL);

@@ -18,7 +18,7 @@ import { CreateLegalEntityModule } from '../createlegalentity/createlegalentity.
 @NgModule({
   imports: [
     CommonModule,
-    FormsModule, TypeaheadModule.forRoot(),
+    FormsModule, TypeaheadModule,
     ModalModule,
     NgxSpinnerModule,NgSelectModule,
     RouterModule,CreateLegalEntityModule

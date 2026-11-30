@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ActivatedRoute } from '@angular/router';
@@ -7,31 +7,31 @@ import { ServiceAppointmentService } from '../../services/serviceappointment.ser
 import { ServiceResourceService } from '../../services/serviceresource.services';
 import { BatrryFSRService } from '../../services/BattryFSRservice.services';
 import { Loginservices } from '../../services/login.services';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import * as fileSaver from 'file-saver';
 import { DatePipe } from '@angular/common';
 import { FileDeleteService } from '../../services/filedeletService.services';
 import { GlobalserviceService } from '../../globalservice.service';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-serviceappointmentindetails',
   templateUrl: './serviceappointmentindetails.component.html',
   styleUrls: ['./serviceappointmentindetails.component.scss']
 })
-export class ServiceappointmentindetailsComponent implements OnInit, OnDestroy {
+export class ServiceappointmentindetailsComponent implements OnInit {
 
-  @ViewChild('createServiceAppointmentModel') public createServiceAppointmentModel: ModalDirective;
-  @ViewChild('productConsumedModel') public productConsumedModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createServiceResourceModel') createServiceResourceModel: ModalDirective;
-  @ViewChild('createBFSRModel') createBFSRModel: ModalDirective;
-  @ViewChild('reAssingServiceAppointmentModel') reAssingServiceAppointmentModel: ModalDirective;
-  @ViewChild('popupRequestforSA') popupRequestforSA: ModalDirective;
-  @ViewChild('fileUploadModel') fileUploadModel: ModalDirective;
-  @ViewChild('filePreviewModel') filePreviewModel: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup:ModalDirective;
+  @ViewChild('createServiceAppointmentModel', { static: false }) public createServiceAppointmentModel: ModalDirective;
+  @ViewChild('productConsumedModel', { static: false }) public productConsumedModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createServiceResourceModel', { static: false }) createServiceResourceModel: ModalDirective;
+  @ViewChild('createBFSRModel', { static: false }) createBFSRModel: ModalDirective;
+  @ViewChild('reAssingServiceAppointmentModel', { static: false }) reAssingServiceAppointmentModel: ModalDirective;
+  @ViewChild('popupRequestforSA', { static: false }) popupRequestforSA: ModalDirective;
+  @ViewChild('fileUploadModel', { static: false }) fileUploadModel: ModalDirective;
+  @ViewChild('filePreviewModel', { static: false }) filePreviewModel: ModalDirective;
+  @ViewChild('confirmationPopup',{static:false}) confirmationPopup:ModalDirective;
   // @ViewChild('imgeid',{static:false}) imgeid;
   public message: string = '';
   ngClassDetails: string = 'active';
@@ -94,16 +94,12 @@ export class ServiceappointmentindetailsComponent implements OnInit, OnDestroy {
 
   objectName = 'ServiceAppointment';
   fileUploadList: Array<FileUploadResponse> = [];
-  uploadForm: UntypedFormGroup;
+  uploadForm: FormGroup;
   fileList: string[] = [];
   uploadFilesLength: number;
   formData: FormData = new FormData()
   fileName: string;
   imageUrl: string;
-  safePreviewUrl: SafeResourceUrl | null = null;
-  previewBlob: Blob | null = null;
-  private previewObjectUrl: string | null = null;
-  isPdfPreview = false;
   LogedEmailId:string;
 
   addressDisplay = {
@@ -145,7 +141,7 @@ export class ServiceappointmentindetailsComponent implements OnInit, OnDestroy {
   actionHistoryObjectAndId: ActionHistoryObjectAndId = new ActionHistoryObjectAndId();
   constructor(private datePipe: DatePipe,private spinner: NgxSpinnerService, private _activatedRoute: ActivatedRoute, private BFSRservice: BatrryFSRService,
     private _serviceAppointmentService: ServiceAppointmentService, private loginService: Loginservices
-    , private formBuilder: UntypedFormBuilder, private _http: HttpClient,
+    , private formBuilder: FormBuilder, private _http: HttpClient,
     private loginservice:Loginservices,private deleteservice:FileDeleteService,
     private _global:GlobalserviceService,private sanitizer: DomSanitizer) {
     this._activatedRoute.params.subscribe(pram => {
@@ -173,11 +169,6 @@ export class ServiceappointmentindetailsComponent implements OnInit, OnDestroy {
     });
     
   }
-
-  ngOnDestroy(): void {
-    this.releasePreviewObjectUrl();
-  }
-
   canMapview:boolean=false;
   getServiceAppointmentById(sapId: number) {
     this.spinner.show();
@@ -736,18 +727,11 @@ export class ServiceappointmentindetailsComponent implements OnInit, OnDestroy {
   }
 
   // show preview file and save file
-  filePreview(fileName: string) {
-    this.releasePreviewObjectUrl();
+  filePreview(url, fileName) {
     this.fileName = fileName;
-    this.isPdfPreview = fileName.toLowerCase().endsWith('.pdf');
+    this.imageUrl = url;
     this.spinner.show();
     this._serviceAppointmentService.getDownloadFile(fileName).subscribe(data => {
-      this.previewBlob = data;
-      this.previewObjectUrl = URL.createObjectURL(data);
-      this.imageUrl = this.previewObjectUrl;
-      if (this.isPdfPreview) {
-        this.safePreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.previewObjectUrl);
-      }
       this.spinner.hide();
       this.filePreviewModel.show();
     }, err => {
@@ -757,28 +741,10 @@ export class ServiceappointmentindetailsComponent implements OnInit, OnDestroy {
       this.popupSuccessModel.show();
     });
   }
-
-  closeFilePreview() {
-    this.filePreviewModel.hide();
-    this.releasePreviewObjectUrl();
-  }
-
-  private releasePreviewObjectUrl() {
-    if (this.previewObjectUrl) {
-      URL.revokeObjectURL(this.previewObjectUrl);
-      this.previewObjectUrl = null;
-    }
-    this.previewBlob = null;
-    this.imageUrl = '';
-    this.safePreviewUrl = null;
-  }
-
   saveFile() {
-    if (this.previewBlob) {
-      fileSaver.saveAs(this.previewBlob, this.fileName);
-      this.spinner.hide();
-      this.closeFilePreview();
-    }
+    fileSaver.saveAs(this.imageUrl, this.fileName);
+    this.spinner.hide();
+    this.filePreviewModel.hide();
   }
   // close file
 // delete product consumed by shagufta
@@ -850,8 +816,8 @@ createPDF() {
   this.sapId).subscribe(data => {
       const file = new Blob([data], { type: 'application/pdf' });
 
-      if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-        window.navigator.msSaveOrOpenBlob(file);
+      if (window.navigator && (window.navigator as any).msSaveOrOpenBlob) {
+        (window.navigator as any).msSaveOrOpenBlob(file);
       } else {
         const fileURL = URL.createObjectURL(file);
         window.open(fileURL);

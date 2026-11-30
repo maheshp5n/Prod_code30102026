@@ -11,7 +11,7 @@ import { DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker';
   styleUrls: ['./dispatch-customer.component.scss']
 })
 export class DispatchCustomerComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onDispatchCustomerCreated: EventEmitter<BRCRepairInventoryDispatchRequest> = new EventEmitter<BRCRepairInventoryDispatchRequest>();

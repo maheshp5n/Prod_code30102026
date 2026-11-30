@@ -40,7 +40,7 @@ export class BatOtherChargesdetailsComponent implements OnInit {
   otherChargesExpenseResponse: BtOtherChargesExpenseResponse = new BtOtherChargesExpenseResponse();
   _cFlag: string;
 
-  @ViewChild('createOtherChargesModel') createOtherChargesModel: ModalDirective;
+  @ViewChild('createOtherChargesModel', { static: false }) createOtherChargesModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',

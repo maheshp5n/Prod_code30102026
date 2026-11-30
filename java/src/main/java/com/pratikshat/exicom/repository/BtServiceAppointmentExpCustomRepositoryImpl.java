@@ -82,7 +82,6 @@ public class BtServiceAppointmentExpCustomRepositoryImpl implements BtServiceApp
 			list.add(21);	// Rejected by Zonal Manager from DCT Division
 			list.add(22);	// Rejected by HOD from DCT Division
 			list.add(23);	// Rejected by Finance from DCT Division
-			list.add(25);   // Rejected By CC Head
 			if(!list.contains(statusId)) {
 				throw new BadRequestException("You can't able to edit this record");
 			}
@@ -199,7 +198,6 @@ public class BtServiceAppointmentExpCustomRepositoryImpl implements BtServiceApp
 				list.add(21);	// Rejected by Zonal Manager from DCT Division
 				list.add(22);	// Rejected by HOD from DCT Division
 				list.add(23);	// Rejected by Finance from DCT Division
-				list.add(25);   // Rejected By CC Head
 				if(!list.contains(statusId)) {
 					throw new BadRequestException("You can't able to edit this record");
 				}
@@ -599,7 +597,6 @@ System.out.println("asaa");
 				list.add(21);	// Rejected by Zonal Manager from DCT Division
 				list.add(22);	// Rejected by HOD from DCT Division
 				list.add(23);	// Rejected by Finance from DCT Division
-				list.add(25);   // Rejected By CC Head
 				if(!list.contains(statusId)) {
 					throw new BadRequestException("You can't able to delete this record");
 				}

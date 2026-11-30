@@ -3,16 +3,16 @@ package com.pratikshat.exicom.repository;
 import java.util.List;
 import java.util.Map;
 
-import com.pratikshat.exicom.entity.BtProductItem;
-import com.pratikshat.exicom.entity.BtProducts;
-import com.pratikshat.exicom.entity.Location;
-import com.pratikshat.exicom.repository.custom.BtProductItemRepositoryCustom;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+
+import com.pratikshat.exicom.entity.BtProductItem;
+import com.pratikshat.exicom.entity.BtProducts;
+import com.pratikshat.exicom.entity.Location;
+import com.pratikshat.exicom.repository.custom.BtProductItemRepositoryCustom;
 
 public interface BtProductItemRepository extends JpaRepository<BtProductItem,Long>,BtProductItemRepositoryCustom{
     BtProductItem findByProductAndWarehouse(BtProducts btProduct,Location location);
@@ -117,7 +117,7 @@ public interface BtProductItemRepository extends JpaRepository<BtProductItem,Lon
 	+" FROM `bt_product_item` item "
 	+" JOIN `location` loc ON item.`warehouse_location_id`=loc.location_id"
 	+" JOIN `bt_products` btp ON btp.id=item.`product_id`  where item.id=:btProductItemId and loc.location_id in :locationIds",nativeQuery = true)
-    Map<String,Object> getStockSingle(@Param("btProductItemId")Long btProductItemId,List<Long>locationIds);
+    Map<String,Object> getStockSingle(@Param("btProductItemId")Long btProductItemId, @Param("locationIds") List<Long> locationIds);
 
 	@Query(value="SELECT item.`customer_total_ber_quantity` AS customerTotalBerQuantity, "
 	+" item.`customer_total_faulty_quantity` AS customerTotalFaultyQuantity," 

@@ -11,7 +11,7 @@ import { PagefilterService } from '../../services/pagefilterservice';
 import { DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker';
 import { DatePipe } from '@angular/common';
 import * as fileSaver from 'file-saver';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-invoice',
@@ -20,9 +20,9 @@ import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 })
 export class InvoiceComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createInvoiceModel') createInvoiceModel: ModalDirective
-  @ViewChild('choosenFiles') choosenFiles: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createInvoiceModel', { static: false }) createInvoiceModel: ModalDirective
+  @ViewChild('choosenFiles', { static: false }) choosenFiles: ModalDirective;
   message: string = '';
   // @ViewChild('agGrid') agGrid: AgGridAngular;
   popupNgClass: string = 'alert alert-danger center center-block';
@@ -74,7 +74,7 @@ export class InvoiceComponent implements OnInit {
   fileList:any=[];
   fileToUpload: File;
   formData = new FormData();
-  uploadForm: UntypedFormGroup;
+  uploadForm: FormGroup;
   //filter
   dropdownsList = [{
     sqId: 1,
@@ -169,7 +169,7 @@ export class InvoiceComponent implements OnInit {
   //done
 
   constructor(
-    private formBuilder: UntypedFormBuilder,
+    private formBuilder: FormBuilder,
     private pagefilterservice: PagefilterService, private spinner: NgxSpinnerService, private _activatedRoute: ActivatedRoute, private loginservice: Loginservices, private orderPipe: OrderPipe, private vendorinvoiceservice: VendorInvoiceService,
     private _globa: GlobalserviceService,private datepipe:DatePipe) {
 

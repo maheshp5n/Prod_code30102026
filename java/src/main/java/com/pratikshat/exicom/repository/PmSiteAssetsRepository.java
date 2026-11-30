@@ -3,15 +3,15 @@ package com.pratikshat.exicom.repository;
 import java.util.List;
 import java.util.Map;
 
-import com.pratikshat.exicom.entity.Assets;
-import com.pratikshat.exicom.entity.PmSiteAssets;
-import com.pratikshat.exicom.entity.SiteDetails;
-import com.pratikshat.exicom.repository.custom.PmSiteAssetsRepositoryCustom;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import com.pratikshat.exicom.entity.Assets;
+import com.pratikshat.exicom.entity.PmSiteAssets;
+import com.pratikshat.exicom.entity.SiteDetails;
+import com.pratikshat.exicom.repository.custom.PmSiteAssetsRepositoryCustom;
 
 @Repository
 public interface PmSiteAssetsRepository extends JpaRepository<PmSiteAssets,Long>,PmSiteAssetsRepositoryCustom {

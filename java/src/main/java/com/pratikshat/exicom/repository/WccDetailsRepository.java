@@ -117,73 +117,96 @@ public interface WccDetailsRepository extends JpaRepository<WccDetails, Long>, W
 					"		", nativeQuery = true)
 	Page<Map<String, Object>> getAllWccByUserId(@Param("userEmailId") String userEmailId, Pageable page);
 
-	@Query(value = "SELECT 	w.`manual_id` AS manulId,\r\n" +
-			"	w.`id` AS id,\r\n" +
-			"	w.invoiced as invoiced,\r\n" +
-			" 	w.wcc_amount as wccAmount,\r\n" +
-			"   w.wcc_tax_amount as wccTaxAmount,\r\n" +
-			"	w.wcc_total_amount as wccTotalAmount,\r\n" +
-			"	act.`name` AS vendorName,\r\n" +
-			"	act.`sap_customer_number` AS vendorSapNumber,\r\n" +
-			"	cod.`first_name` AS vendorUserFirstName,\r\n" +
-			"	cod.`last_name` AS vendorUserLastName,\r\n" +
-			"	cod.`middle_name` AS vendorUserMiddleName,\r\n" +
-			"	cod.`employee_code` AS vendorUserCode,\r\n" +
-			"	cod.`contact_id` as vendorContactId,\r\n" +
-			"	w.`circle_circle_name` AS circleName,\r\n" +
-			"	lg.`legal_entity_name` AS serviceCenter,\r\n" +
-			"	wt.`wcc_type_name` AS wccType,\r\n" +
-			"	ct.`case_types_name` AS caseType,\r\n" +
-			"	cr.`case_reason_details_name` AS caseReasonDetails,\r\n" +
-			"	ws.`name` AS wccStatus,\r\n" +
-			"	w.`created_date` AS createdDate,\r\n" +
-			"	w.`last_modified_by_email_id` AS lastModifiedByEmailId,\r\n" +
-			"	w.`last_modified_date` AS lastModifiedDate,\r\n" +
-			"	crd.`first_name` AS createdByFirstName,\r\n" +
-			"			 	crd.`last_name` AS createdByLastname,\r\n" +
-			"			 	crd.`middle_name` AS createdbyMiddleName,\r\n" +
-			"			 	mrd.`first_name` AS modifiedByFirstName,\r\n" +
-			"			 	mrd.`last_name` AS modifiedByLastName,\r\n" +
-			"			 	mrd.`middle_name` AS modifiedByMiddleName,\r\n" +
-			"			 	crd.`email_id` AS createdByEmailId,\r\n" +
-			"			 	mrd.`email_id` AS modifiedByEmailId,\r\n" +
-			"	w.from_date as fromDate,\r\n" +
-			"	w.to_date as toDate,\r\n" +
-			" 	w.wcc_type_id as wccTypeId,\r\n" +
-			"	tobe.remark AS approvalRemark,\r\n" +
-			"	tobe.approved_date AS approvalDate,\r\n" +
-			"(SELECT approved_date FROM to_be_approved WHERE `object_name`='WccDetails' AND `object_id`=w.`id` ORDER BY id DESC LIMIT 1) AS lastActionDate\r\n"
-			+
-			"	\r\n" +
-			"	FROM `wcc_details` w\r\n" +
-			"		JOIN `wcc_status` ws ON ws.`id`=w.`wcc_status_id`\r\n" +
-			"		JOIN `wcc_types` wt ON wt.`id`=w.`wcc_type_id`\r\n" +
-			"		JOIN `legal_entity` lg ON w.`service_center_legal_entity_id`=lg.`legal_entity_id`\r\n" +
-			"		left JOIN `case_types` ct ON ct.`case_type_id`=w.`case_type_case_type_id`\r\n" +
-			"		left JOIN `case_reason_details` cr ON cr.`reason_id`=w.`case_reason_reason_id`\r\n" +
-			"		JOIN `service_recource` sr ON sr.`user_email_id`=w.`owner_email_id`\r\n" +
-			"		JOIN `contact_details` cod ON sr.`contact_contact_id`=cod.`contact_id`\r\n" +
-			"		JOIN `accounts` act ON cod.`account_id`=act.`sap_customer_number`\r\n" +
-			"		JOIN `employee_details` crd ON w.`created_by_email_id`=crd.`email_id`\r\n" +
-			"		JOIN `employee_details` mrd ON w.`last_modified_by_email_id`=mrd.`email_id`" +
-			"	LEFT JOIN `to_be_approved` tobe ON tobe.`object_name`='WccDetails' AND tobe.`object_id`=w.`id` AND (tobe.`action`='Approved' AND tobe.`action`='Rejected') AND tobe.`status`=1\r\n"
-			+
-			"		", countQuery = "SELECT 	COUNT(*)\r\n" +
-					"	FROM `wcc_details` w\r\n" +
-					"		JOIN `wcc_status` ws ON ws.`id`=w.`wcc_status_id`\r\n" +
-					"		JOIN `wcc_types` wt ON wt.`id`=w.`wcc_type_id`\r\n" +
-					"		JOIN `legal_entity` lg ON w.`service_center_legal_entity_id`=lg.`legal_entity_id`\r\n" +
-					"		left JOIN `case_types` ct ON ct.`case_type_id`=w.`case_type_case_type_id`\r\n" +
-					"		left JOIN `case_reason_details` cr ON cr.`reason_id`=w.`case_reason_reason_id`\r\n" +
-					"		JOIN `service_recource` sr ON sr.`user_email_id`=w.`owner_email_id`\r\n" +
-					"		JOIN `contact_details` cod ON sr.`contact_contact_id`=cod.`contact_id`\r\n" +
-					"		JOIN `accounts` act ON cod.`account_id`=act.`sap_customer_number`\r\n" +
-					"		JOIN `employee_details` crd ON w.`created_by_email_id`=crd.`email_id`\r\n" +
-					"		JOIN `employee_details` mrd ON w.`last_modified_by_email_id`=mrd.`email_id`" +
-					"	LEFT JOIN `to_be_approved` tobe ON tobe.`object_name`='WccDetails' AND tobe.`object_id`=w.`id` AND (tobe.`action`='Approved' AND tobe.`action`='Rejected') AND tobe.`status`=1\r\n"
-					+
-					"		", nativeQuery = true)
-	Page<Map<String, Object>> getAll(Pageable page);
+	@Query(
+			value =
+			"SELECT " +
+			" w.manual_id AS manulId, " +
+			" w.id AS id, " +
+			" w.invoiced AS invoiced, " +
+			" w.wcc_amount AS wccAmount, " +
+			" w.wcc_tax_amount AS wccTaxAmount, " +
+			" w.wcc_total_amount AS wccTotalAmount, " +
+
+			" act.name AS vendorName, " +
+			" act.sap_customer_number AS vendorSapNumber, " +
+
+			" cod.first_name AS vendorUserFirstName, " +
+			" cod.last_name AS vendorUserLastName, " +
+			" cod.middle_name AS vendorUserMiddleName, " +
+			" cod.employee_code AS vendorUserCode, " +
+			" cod.contact_id AS vendorContactId, " +
+
+			" w.circle_circle_name AS circleName, " +
+			" lg.legal_entity_name AS serviceCenter, " +
+			" wt.wcc_type_name AS wccType, " +
+			" ct.case_types_name AS caseType, " +
+			" cr.case_reason_details_name AS caseReasonDetails, " +
+			" ws.name AS wccStatus, " +
+
+			" w.created_date AS createdDate, " +
+			" w.last_modified_by_email_id AS lastModifiedByEmailId, " +
+			" w.last_modified_date AS lastModifiedDate, " +
+
+			" crd.first_name AS createdByFirstName, " +
+			" crd.last_name AS createdByLastname, " +
+			" crd.middle_name AS createdbyMiddleName, " +
+
+			" mrd.first_name AS modifiedByFirstName, " +
+			" mrd.last_name AS modifiedByLastName, " +
+			" mrd.middle_name AS modifiedByMiddleName, " +
+
+			" crd.email_id AS createdByEmailId, " +
+			" mrd.email_id AS modifiedByEmailId, " +
+
+			" w.from_date AS fromDate, " +
+			" w.to_date AS toDate, " +
+			" w.wcc_type_id AS wccTypeId, " +
+
+			" tobe.remark AS approvalRemark, " +
+			" tobe.approved_date AS approvalDate, " +
+			" tobe.approved_date AS lastActionDate " +
+
+			"FROM wcc_details w " +
+
+			"JOIN wcc_status ws ON ws.id = w.wcc_status_id " +
+			"JOIN wcc_types wt ON wt.id = w.wcc_type_id " +
+			"JOIN legal_entity lg ON lg.legal_entity_id = w.service_center_legal_entity_id " +
+
+			"LEFT JOIN case_types ct ON ct.case_type_id = w.case_type_case_type_id " +
+			"LEFT JOIN case_reason_details cr ON cr.reason_id = w.case_reason_reason_id " +
+
+			"JOIN service_recource sr ON sr.user_email_id = w.owner_email_id " +
+			"JOIN contact_details cod ON cod.contact_id = sr.contact_contact_id " +
+			"JOIN accounts act ON act.sap_customer_number = cod.account_id " +
+
+			"JOIN employee_details crd ON crd.email_id = w.created_by_email_id " +
+			"JOIN employee_details mrd ON mrd.email_id = w.last_modified_by_email_id " +
+
+			"LEFT JOIN to_be_approved tobe " +
+			"  ON tobe.object_id = w.id " +
+			" AND tobe.object_name = 'WccDetails' " +
+			" AND tobe.status = 1 " +
+			" AND tobe.action IN ('Approved','Rejected') " +
+			" AND tobe.id = ( " +
+			"     SELECT MAX(t2.id) " +
+			"     FROM to_be_approved t2 " +
+			"     WHERE t2.object_id = w.id " +
+			"       AND t2.object_name = 'WccDetails' " +
+			"       AND t2.status = 1 " +
+			"       AND t2.action IN ('Approved','Rejected') " +
+			" ) ",
+
+			countQuery =
+			"SELECT COUNT(*) " +
+			"FROM wcc_details w " +
+			"JOIN wcc_status ws ON ws.id = w.wcc_status_id " +
+			"JOIN wcc_types wt ON wt.id = w.wcc_type_id " +
+			"JOIN legal_entity lg ON lg.legal_entity_id = w.service_center_legal_entity_id ",
+
+			nativeQuery = true
+			)
+			Page<Map<String, Object>> getAll(Pageable page);
+
 
 	@Query(value = "SELECT 	w.`manual_id` AS manulId,\r\n" +
 			"	w.`id` AS id,\r\n" +

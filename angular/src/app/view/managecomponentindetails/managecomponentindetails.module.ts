@@ -15,7 +15,7 @@ import { GlobalserviceService } from '../../globalservice.service';
     FormsModule,
     ManagecomponentindetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateManagecomponentModule
 ],
   declarations: [ ManagecomponentindetailsComponent ],

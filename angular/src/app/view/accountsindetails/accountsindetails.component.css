@@ -80,3 +80,84 @@ a:hover {
 .table-header{
   cursor: pointer;
 }
+
+:host .card,
+:host .card-body,
+:host .card-header,
+:host .card div,
+:host .card span,
+:host .card label,
+:host .card td,
+:host .card th,
+:host .card li,
+:host .panel-body,
+:host .panel-body div,
+:host .panel-body span,
+:host .panel-body td,
+:host .panel-body th {
+  color: #0f172a !important;
+}
+
+:host .card {
+  background: #ffffff !important;
+  border: 1px solid #d7dde8 !important;
+}
+
+:host .card-header {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #d7dde8 !important;
+}
+
+:host .menue > li > a,
+:host ul.menue a {
+  color: #475569 !important;
+  font-weight: 600;
+}
+
+:host .menue > li > a.active,
+:host .menue > li > a:hover,
+:host ul.menue a.active,
+:host ul.menue a:hover {
+  color: #111827 !important;
+}
+
+:host td.wrappable,
+:host .card .table tbody td,
+:host .card .table-sm tbody td,
+:host .card-body .table tbody td,
+:host .card-body .table-sm tbody td {
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+:host td.wrappable small,
+:host .card small,
+:host .card .table td small,
+:host .card .table-sm td small,
+:host .card-body small {
+  color: #334155 !important;
+  font-weight: 500 !important;
+}
+
+:host .card a,
+:host .card .table a,
+:host .card-body a,
+:host .panel-body a {
+  color: #0b5ed7 !important;
+  font-weight: 500;
+}
+
+:host .card-body button.btn-default,
+:host .card-body button.btn-block.btn-default,
+:host button.btn-block.text-left,
+:host .card-body .btn.btn-sm.btn-default.btn-block {
+  background-color: #eef2ff !important;
+  border: 1px solid #8b96c5 !important;
+  color: #0f172a !important;
+}
+
+:host .card-body button.btn-default i,
+:host .card-body button.btn-block.btn-default i,
+:host button.btn-block.text-left i {
+  color: #0f172a !important;
+}

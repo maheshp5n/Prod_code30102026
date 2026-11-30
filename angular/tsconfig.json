@@ -1,14 +1,40 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "ngx-bootstrap": [
+        "src/ngx-bootstrap-shim"
+      ],
+      "ngx-bootstrap/*": [
+        "src/ngx-bootstrap-shim"
+      ],
+      "angular-google-charts": [
+        "src/angular-google-charts-shim"
+      ],
+      "angular-google-charts/*": [
+        "src/angular-google-charts-shim"
+      ],
+      "ngx-order-pipe": [
+        "src/app/shared/ngx-order-pipe-shim"
+      ],
+      "ngx-order-pipe/*": [
+        "src/app/shared/ngx-order-pipe-shim"
+      ],
+      "@agm/core": [
+        "src/agm-core-shim"
+      ],
+      "@agm/core/*": [
+        "src/agm-core-shim"
+      ]
+    },
     "importHelpers": true,
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,
     "moduleResolution": "node",
-    "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "module": "es2020",
+    "module": "esnext",
     "target": "ES2022",
     "typeRoots": [
       "node_modules/@types"
@@ -18,15 +44,6 @@
       "dom"
     ],
     "skipLibCheck": true,
-    "useDefineForClassFields": false,
-    "baseUrl": "./",
-    "paths": {
-      "ngx-order-pipe": [
-        "src/app/shared/order-pipe/index.ts"
-      ],
-      "@agm/core": [
-        "node_modules/ng-agm-core-lib"
-      ]
-    }
+    "useDefineForClassFields": false
   }
 }

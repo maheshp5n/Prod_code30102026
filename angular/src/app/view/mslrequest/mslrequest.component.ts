@@ -15,7 +15,7 @@ import { GlobalserviceService } from '../../globalservice.service';
 })
 export class MslrequestComponent implements OnInit {
 
-  @ViewChild('createRequestModel') createRequestModel: ModalDirective;
+  @ViewChild('createRequestModel', { static: false }) createRequestModel: ModalDirective;
 
   message: string = ""
   recentlyView: boolean = false;

@@ -12,7 +12,7 @@ import { TypeaheadConfig, TypeaheadMatch } from 'ngx-bootstrap/typeahead';
   styleUrls: ['./create-new-work-order.component.css']
 })
 export class CreateNewWorkOrderComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onAccountCreated: EventEmitter<AccountCreate> = new EventEmitter<AccountCreate>();

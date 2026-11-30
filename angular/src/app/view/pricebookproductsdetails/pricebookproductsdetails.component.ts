@@ -13,10 +13,10 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
   styleUrls: ['./pricebookproductsdetails.component.scss']
 })
 export class PricebookproductsdetailsComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createpriceBookModel') createpriceBookModel: ModalDirective;
-  @ViewChild('productListModel') productListModel:ModalDirective;
-  @ViewChild('selectedItemModel') selectedItemModel:ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
+  @ViewChild('createpriceBookModel',{static:false}) createpriceBookModel: ModalDirective;
+  @ViewChild('productListModel',{static:false}) productListModel:ModalDirective;
+  @ViewChild('selectedItemModel',{static:false}) selectedItemModel:ModalDirective;
   id:number;
   partCode:string
   ngClassDetails:string='active';

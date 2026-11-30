@@ -125,6 +125,7 @@ public class MiscellaneousUtils {
 //        } 
 //        return password; 
 //    }
+	
 	public static char[] randomToken(int len) {
 	    if (len < 4) throw new IllegalArgumentException("Length must be at least 4");
 
@@ -161,7 +162,6 @@ public class MiscellaneousUtils {
 	    System.out.println("Password ---> " + new String(password));
 	    return password;
 	}
-
 	public static String genOtp(int len) {
 		 
 	        String numbers = "QWERTYUIOPLKJHGFDSAZXCVBNM0123456789";

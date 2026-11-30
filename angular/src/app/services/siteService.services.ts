@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { HttpClient, HttpErrorResponse } from "@angular/common/http";
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from "@angular/common/http";
 import { SiteDetailsReq, AccountsForList, CirclesForList, Zonedetails, ServiceResourseForList, ServiceCenterForList, SiteDetailsResponse, Page, CaseResponse, ServiceAppointmentResponse, AssetsResponse, SiteDetailsForList, CircleZoneForList } from "./model";
 import { Observable } from "rxjs";
 import { catchError } from "rxjs/operators";
@@ -59,6 +59,9 @@ export class siteService{
     public getCircleList():Observable<Array<CircleZoneForList>>{
         return this.http.get<Array<CircleZoneForList>>('api/circle/circle/forlist');
         
+    }
+    public searchCustomerPo(requestBody: any): Observable<Array<any>>{
+        return this.http.post<Array<any>>('api/customerpo/search', requestBody);
     }
     public getZoneforList():Observable<Array<Zonedetails>>{
          return this.http.get<Array<Zonedetails>>('api/zone/forlist')

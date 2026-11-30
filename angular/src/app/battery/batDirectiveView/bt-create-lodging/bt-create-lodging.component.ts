@@ -102,13 +102,13 @@ get TouramntToDisbursed():number{
 
   // @ViewChild('popupSuccessModel', { static: false })
   // popupSuccessModel: ModalDirective;
-  @ViewChild('createContactModel')
+  @ViewChild('createContactModel', { static: false })
   createContactModel: ModalDirective;
-  @ViewChild('timedisplay')
+  @ViewChild('timedisplay', { static: false })
   timedisplay: ModalDirective;
-  @ViewChild('createCityModel')
+  @ViewChild('createCityModel', { static: false })
   createCityModel: ModalDirective;
-  @ViewChild('borloddtailModel')
+  @ViewChild('borloddtailModel',{static:false})
   borloddtailModel:ModalDirective;
 
   public _isEditMode: boolean = false;

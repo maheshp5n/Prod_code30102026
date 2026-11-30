@@ -10,7 +10,7 @@ import { GlobalserviceService } from '../../../globalservice.service';
 })
 export class BatSapDocumentDirectiveComponent implements OnInit, OnDestroy, OnChanges {
 
-  @ViewChild('objectPdfView') objectPdfView: ModalDirective;
+  @ViewChild('objectPdfView', { static: false }) objectPdfView: ModalDirective;
 
   @Input() set crmDocNumber(doc) {
     if (doc) {

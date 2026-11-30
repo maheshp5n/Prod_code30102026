@@ -13,7 +13,7 @@ import { GlobalserviceService } from '../../globalservice.service';
 })
 export class JobwarrantydetailsComponent implements OnInit {
 
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
   
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

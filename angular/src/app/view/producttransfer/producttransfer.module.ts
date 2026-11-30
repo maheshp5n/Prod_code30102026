@@ -19,7 +19,7 @@ import { GlobalSearchPipeModule } from '../../pipe/global-search-pipe.module';
     AlertModule,
     FormsModule,
     NgxSpinnerModule,
-    BsDropdownModule,GlobalSearchPipeModule,BsDatepickerModule.forRoot()
+    BsDropdownModule,GlobalSearchPipeModule,BsDatepickerModule
   ],
   providers:[NgxSpinnerService,DatePipe]
 })

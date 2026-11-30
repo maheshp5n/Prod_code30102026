@@ -13,8 +13,8 @@ import { Router } from '@angular/router';
 })
 export class DashboardreportComponent implements OnInit {
 
-  @ViewChild('reportsWindows') reportsWindows: ModalDirective;
-  @ViewChild('reportParam') reportParam: ModalDirective;
+  @ViewChild('reportsWindows', { static: false }) reportsWindows: ModalDirective;
+  @ViewChild('reportParam', { static: false }) reportParam: ModalDirective;
 
   objKeys = [];
   objectValues = [];

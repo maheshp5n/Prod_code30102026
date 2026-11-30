@@ -13,8 +13,8 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
   styleUrls: ['./create-location.component.scss']
 })
 export class CreateLocationComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createLegalENtityModel') createLegalENtityModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createLegalENtityModel', { static: false }) createLegalENtityModel: ModalDirective;
   public _isEditMode: boolean;
   istrue: boolean;
   loginData: any;

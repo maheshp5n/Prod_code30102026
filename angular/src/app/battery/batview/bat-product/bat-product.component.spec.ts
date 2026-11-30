@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BatProductComponent } from './bat-product.component';
 
@@ -6,7 +6,7 @@ describe('BatProductComponent', () => {
   let component: BatProductComponent;
   let fixture: ComponentFixture<BatProductComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BatProductComponent ]
     })

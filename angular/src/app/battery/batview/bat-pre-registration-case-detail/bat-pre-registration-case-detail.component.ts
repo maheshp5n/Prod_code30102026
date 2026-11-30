@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -17,10 +17,10 @@ import { BTPrcActionRequest, BtPreRegCaseRequest, BtPreRegCaseResponse, BTServic
 })
 export class BatPreRegistrationCaseDetailComponent implements OnInit {
 
-  @ViewChild('createpreregiCaseModel') createpreregiCaseModel: ModalDirective;
+  @ViewChild('createpreregiCaseModel', { static: false }) createpreregiCaseModel: ModalDirective;
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createServiceAppointmentModel') createServiceAppointmentModel: ModalDirective;
-  @ViewChild('createPD') createPD:ModalDirective;
+  @ViewChild('createServiceAppointmentModel', { static: false }) createServiceAppointmentModel: ModalDirective;
+  @ViewChild('createPD',{static:false}) createPD:ModalDirective;
   res: BtPreRegCaseResponse = new BtPreRegCaseResponse();
   req: BtPreRegCaseRequest = new BtPreRegCaseRequest();
   caseres: BtPreRegCaseResponse = new BtPreRegCaseResponse()
@@ -91,7 +91,7 @@ export class BatPreRegistrationCaseDetailComponent implements OnInit {
   imgsrc: any
   imageToShow: any;
   isImageLoading: any;
-  uploadForm: UntypedFormGroup;
+  uploadForm: FormGroup;
   formData = new FormData();
   buisnessDomainId: number;
   caseNumber: string;
@@ -102,11 +102,11 @@ export class BatPreRegistrationCaseDetailComponent implements OnInit {
   serviceCenterId:number;
   casemanId: string;
   // popupNgClass: string = 'alert alert-danger center center-block';
-  @ViewChild('createNewOpportunity') createNewOpportunity: ModalDirective;
-  @ViewChild('choosenFiles') choosenFiles:ModalDirective;
-  @ViewChild('choosenFilesShow') choosenFilesShow:ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup:ModalDirective;
-  @ViewChild('IgnorModel') IgnorModel :ModalDirective;
+  @ViewChild('createNewOpportunity', { static: false }) createNewOpportunity: ModalDirective;
+  @ViewChild('choosenFiles',{static:false}) choosenFiles:ModalDirective;
+  @ViewChild('choosenFilesShow',{static:false}) choosenFilesShow:ModalDirective;
+  @ViewChild('confirmationPopup',{static:false}) confirmationPopup:ModalDirective;
+  @ViewChild('IgnorModel',{static:false}) IgnorModel :ModalDirective;
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',
     open: true
@@ -155,7 +155,7 @@ export class BatPreRegistrationCaseDetailComponent implements OnInit {
   
   actionHistoryObjectAndId: ActionHistoryObjectAndId = new ActionHistoryObjectAndId();
 
-  constructor( private formBuilder: UntypedFormBuilder,private loginservice: Loginservices,  private _activatedRoute: ActivatedRoute, private spinner: NgxSpinnerService, private oportunityServic: OpportunityService
+  constructor( private formBuilder: FormBuilder,private loginservice: Loginservices,  private _activatedRoute: ActivatedRoute, private spinner: NgxSpinnerService, private oportunityServic: OpportunityService
     ,private preregservice:BtPreRegistrationCaseService,private _global: GlobalserviceService) {
     this._activatedRoute.params.subscribe(pram => {
       this.caseid = pram['id'];

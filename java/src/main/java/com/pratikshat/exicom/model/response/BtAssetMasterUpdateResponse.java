@@ -4,7 +4,6 @@ import java.util.Calendar;
 import java.util.Date;
 
 import com.pratikshat.exicom.entity.BtAssetMasterUpdate;
-import com.pratikshat.exicom.entity.BtAssets;
 import com.pratikshat.exicom.entity.BtAssetsWarrantyDetails;
 import com.pratikshat.exicom.entity.BtCommissioningAssetMasterUpdate;
 
@@ -64,26 +63,11 @@ public class BtAssetMasterUpdateResponse {
 	public BtAssetMasterUpdateResponse(BtAssetMasterUpdate assetMasterUpdate,
 			BtAssetsWarrantyDetails assetsWarrantyDetails) {
 		if (assetMasterUpdate != null) {
-			BtAssets btAssets = assetMasterUpdate.getBtAssets();
-			if(btAssets != null) {
-				this.assetId = btAssets.getId();
-				this.productPartCode =  btAssets.getProducts().getManualId();
-				this.productDescription =  btAssets.getProducts().getProductDescription();
-				if (assetMasterUpdate.getCurrentCondition().toString().toLowerCase().equalsIgnoreCase("ok")) {
-					this.currentConditionId = 0;
-					this.currentCondition = assetMasterUpdate.getCurrentCondition();
-				}
-				if (assetMasterUpdate.getCurrentCondition().toString().toLowerCase().equalsIgnoreCase("faulty")) {
-
-					this.currentConditionId = 1;
-					this.currentCondition = assetMasterUpdate.getCurrentCondition();
-				}
-			}
-//			this.assetId = assetMasterUpdate.getBtAssets().getId();
+			this.assetId = assetMasterUpdate.getBtAssets().getId();
 			this.srNo = assetMasterUpdate.getSrNo();
 			this.equipmentType = assetMasterUpdate.getEquipmentType();
-//			this.productPartCode = assetMasterUpdate.getBtAssets().getProducts().getManualId();
-//			this.productDescription = assetMasterUpdate.getBtAssets().getProducts().getProductDescription();
+			this.productPartCode = assetMasterUpdate.getBtAssets().getProducts().getManualId();
+			this.productDescription = assetMasterUpdate.getBtAssets().getProducts().getProductDescription();
 			this.equipmentSrNo = assetMasterUpdate.getEquipmentSrNo();
 			this.softwareVersion = assetMasterUpdate.getSoftwareVersion();
 			if (assetsWarrantyDetails != null) {
@@ -102,15 +86,15 @@ public class BtAssetMasterUpdateResponse {
 			if(assetsWarrantyDetails.getInstallDate()!=null)
 			this.installationDate = assetsWarrantyDetails.getInstallDate();
 			}
-//			if (assetMasterUpdate.getCurrentCondition().toString().toLowerCase().equalsIgnoreCase("ok")) {
-//				this.currentConditionId = 0;
-//				this.currentCondition = assetMasterUpdate.getCurrentCondition();
-//			}
-//			if (assetMasterUpdate.getCurrentCondition().toString().toLowerCase().equalsIgnoreCase("faulty")) {
-//
-//				this.currentConditionId = 1;
-//				this.currentCondition = assetMasterUpdate.getCurrentCondition();
-//			}
+			if (assetMasterUpdate.getCurrentCondition().toString().toLowerCase().equalsIgnoreCase("ok")) {
+				this.currentConditionId = 0;
+				this.currentCondition = assetMasterUpdate.getCurrentCondition();
+			}
+			if (assetMasterUpdate.getCurrentCondition().toString().toLowerCase().equalsIgnoreCase("faulty")) {
+
+				this.currentConditionId = 1;
+				this.currentCondition = assetMasterUpdate.getCurrentCondition();
+			}
 
 		}
 	}

@@ -60,8 +60,8 @@ export class CreateProductEditToPriceBookComponent implements OnInit {
   popupNgClass: string = 'alert alert-danger center center-block';
   flag: boolean;
 
-  @ViewChild('editPriceItems') editPriceItems: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('editPriceItems', { static: false }) editPriceItems: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   _onEditProCancle: EventEmitter<string> = new EventEmitter<string>();

@@ -20,11 +20,11 @@ import { ServiceAppointmentService } from '../../services/serviceappointment.ser
     ServiceappointmentRouting,
     FormsModule,
     BsDropdownModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateNewServiceAppointmentsModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
     NgxSpinnerModule,
-    OrderModule,BsDatepickerModule.forRoot()
+    OrderModule,BsDatepickerModule
   ],
   providers: [NgxSpinnerService,Loginservices,ServiceAppointmentService,DatePipe],
   declarations: [ServiceappointmentComponent, SearchfiltPipe],

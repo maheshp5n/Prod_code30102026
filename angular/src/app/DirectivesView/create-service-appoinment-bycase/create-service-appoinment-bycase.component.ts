@@ -12,7 +12,7 @@ import { ServiceResourceService } from '../../services/serviceresource.services'
   styleUrls: ['./create-service-appoinment-bycase.component.scss']
 })
 export class CreateServiceAppoinmentBycaseComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onSecondServiceAppointmentCreated: EventEmitter<any> = new EventEmitter<any>();

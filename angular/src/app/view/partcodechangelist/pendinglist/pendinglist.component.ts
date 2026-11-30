@@ -23,9 +23,9 @@ export class PendinglistComponent implements OnInit {
     refid:''
   };
 
-  @ViewChild('modrateApprovalWindow')modrateApprovalWindow:ModalDirective;
+  @ViewChild('modrateApprovalWindow',{static:false})modrateApprovalWindow:ModalDirective;
 
-  @ViewChild('newpartcodechangeWindow')newpartcodechangeWindow:ModalDirective;
+  @ViewChild('newpartcodechangeWindow',{static:false})newpartcodechangeWindow:ModalDirective;
 
   openWindow={
     modratewindow:false,

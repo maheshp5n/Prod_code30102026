@@ -22,7 +22,7 @@ import { Helpguiderotuing } from "./helpguide.routing";
     ModalModule,
     FormsModule,
     NgxSpinnerModule,
-    OrderModule,
+    OrderModule
   ],
   declarations: [HelpguideComponent],
   providers: [cityService, NgxSpinnerService, FieldValidation,Loginservices,PagefilterService]

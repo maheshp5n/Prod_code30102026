@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+
 import com.pratikshat.exicom.entity.ApplicationNotificationDetails;
 import com.pratikshat.exicom.entity.AssetsStatus;
 import com.pratikshat.exicom.entity.BtAnotherServiceAppointment;
@@ -62,7 +63,6 @@ import com.pratikshat.exicom.entity.ToBeApproved;
 import com.pratikshat.exicom.entity.UserProfile;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-//import com.pratikshat.exicom.model.response.BtSchOnlyResponse;
 import com.pratikshat.exicom.model.response.BtSchOnlyResponseCopy;
 import com.pratikshat.exicom.model.response.BtServiceAppointmentResponse;
 import com.pratikshat.exicom.repository.ApplicationNotificationDetailsRepository;

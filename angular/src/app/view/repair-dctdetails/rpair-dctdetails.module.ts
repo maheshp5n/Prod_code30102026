@@ -26,7 +26,7 @@ import { ActionhistoryModule } from '../../DirectivesView/action-history/action-
       HttpClientModule,
       BsDropdownModule,
       NgxSpinnerModule,
-      PopoverModule.forRoot(),
+      PopoverModule,
       createRpairModule,
       ActionhistoryModule
     ],

@@ -24,8 +24,8 @@ pricENtriesreq:PriceBookEntriesRequest=new PriceBookEntriesRequest();
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();
 
-  @ViewChild('selectedItemModel') selectedItemModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('selectedItemModel', { static: false }) selectedItemModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   @Input()
   set editEntityData(priceEntrieResponsen: PriceBookEntriesResponse) {
     this.priceEntrieResponse = priceEntrieResponsen;

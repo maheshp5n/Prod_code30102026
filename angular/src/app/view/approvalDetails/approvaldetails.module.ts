@@ -19,7 +19,7 @@ import { ActionhistoryModule } from '../../DirectivesView/action-history/action-
     FormsModule,
     ApprovaldetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     // CreateApprovalModule,
     QuoteAddProductModule,
     BsDropdownModule,

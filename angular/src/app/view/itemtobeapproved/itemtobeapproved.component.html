@@ -40,6 +40,7 @@
                     <option value="SERVICE APPOINTMENT">SERVICE APPOINTMENT</option>
                     <option value="VENDOR INVOICE DETAILS">VENDOR INVOICE DETAILS</option>
                     <option value="WCC DETAILS">WCC DETAILS</option>
+                    <option value="WCC CUSTOMER">WCC CUSTOMER</option>
                 </select>
                 <!-- <input type="text" placeholder="Type" [(ngModel)]="advanceSearch.type_name" class="form-control"> -->
             </div>
@@ -128,8 +129,7 @@
                             {{item.assignedDate|date:'dd-MM-yyyy HH:mm:ss'}}
                         </td>
                         <td>
-                            {{item.initiator.firstName}} {{item.initiator.middleName}} {{item.initiator.lastName}}
-                        </td>
+                            {{item?.initiator?.firstName}} {{item?.initiator?.middleName}} {{item?.initiator?.lastName}}                        </td>
                         <td style="text-align: center;">
                            
                             <button *ngIf="!item.status"  class="btn btn-sm btn-info" (click)="onShow(item.id)">Approve/Reject</button>

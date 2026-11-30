@@ -48,8 +48,8 @@ export class TourdetailsComponent implements OnInit {
     open: true
   };
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createTourExpenseModel') createTourExpenseModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createTourExpenseModel', { static: false }) createTourExpenseModel: ModalDirective;
 
   actionHistoryObjectAndId: ActionHistoryObjectAndId = new ActionHistoryObjectAndId();
   constructor(private spinner: NgxSpinnerService,private datePipe: DatePipe, private _activatedRoute: ActivatedRoute,

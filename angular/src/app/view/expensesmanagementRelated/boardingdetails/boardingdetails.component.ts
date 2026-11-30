@@ -33,8 +33,8 @@ export class BoardingdetailsComponent implements OnInit {
   isBoardingOpen: boolean;
   _cFlag: string;
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createBoardingModel') createBoardingModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createBoardingModel', { static: false }) createBoardingModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',

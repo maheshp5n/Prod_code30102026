@@ -12,7 +12,7 @@ import { GlobalserviceService } from '../../globalservice.service';
   styleUrls: ['./commercial-vendor-invoice.component.scss']
 })
 export class CommercialVendorInvoiceComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   comreq: VendorCommRequest = new VendorCommRequest();
   id: number;

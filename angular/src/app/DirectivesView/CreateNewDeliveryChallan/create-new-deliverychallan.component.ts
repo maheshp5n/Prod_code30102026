@@ -46,7 +46,7 @@ export class CreateNewdeliverychallanComponent implements OnInit {
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   constructor(private _legalEntityService: ligalEntityService, private spinner: NgxSpinnerService, private _deliverychallanService: deliverychallanService) { }
 

@@ -12,8 +12,8 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 export class SmsserverconfComponent implements OnInit {
 
   smsSettings:Array<any>=[];
-  @ViewChild('smsServerSetting')smsServerSetting:ModalDirective;
-  @ViewChild('alertModal')alertModal:ModalDirective;
+  @ViewChild('smsServerSetting',{static:false})smsServerSetting:ModalDirective;
+  @ViewChild('alertModal',{static:false})alertModal:ModalDirective;
 
   nsmsSetting={
     url:'',

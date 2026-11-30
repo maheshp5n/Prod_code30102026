@@ -460,18 +460,30 @@
       </div>
     </div>
   </div> -->
-  <div class="panel-heading" *ngIf="installationTrue">
+  <div class="panel-heading">
     <span class="text-center" style="font-weight: bold">Customer PO Details</span>
   </div>
-  <div class="panel-body" *ngIf="installationTrue">
+  <div class="panel-body">
     <div class="row">
-      <div class="col-md-6 col-sm-6 form-group required">
+      <div class="col-md-6 col-sm-6 form-group">
         <div class="control-label">
           PO Number
         </div>
-        <input type="text" class="form-control" [(ngModel)]="res.ponumber">
+        <ng-select [items]="customerPoList" (search)="customerPoSearch($event)"
+          [(ngModel)]="res.ponumber" (change)="handlePoSelect($event)"
+          bindLabel="poNumber" bindValue="poNumber"
+            placeholder="Search Customer PO No...">
+            <ng-template ng-label-tmp let-item="item">
+                <img height="15" alt="" width="15" src='/assets/images/product_120.png'
+                    style="background-color: rgb(49,121,146);" /> {{item.poNumber}}
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item" let-index="index" let-search="searchTerm">
+                <img height="15" alt="" width="15" src='/assets/images/product_120.png'
+                    style="background-color: rgb(49,121,146);" /> {{item.poNumber}}
+            </ng-template>
+        </ng-select>
       </div>
-      <div class="col-md-6 col-sm-6 form-group required">
+      <div class="col-md-6 col-sm-6 form-group">
         <div class="control-label">
           PO Date
         </div>

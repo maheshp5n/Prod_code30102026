@@ -16,6 +16,12 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.pratikshat.exicom.entity.Accounts;
+import com.pratikshat.exicom.entity.AddressInformation;
+import com.pratikshat.exicom.entity.BoardingLoadingDetails;
+import com.pratikshat.exicom.entity.BusinessDomain;
+import com.pratikshat.exicom.entity.ContactDesignation;
+import com.pratikshat.exicom.entity.ContactDetails;
+import com.pratikshat.exicom.entity.ContactType;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.ExpenseManagementBusinessPlace;
 import com.pratikshat.exicom.entity.GlobalSearchIndex;
@@ -23,12 +29,6 @@ import com.pratikshat.exicom.entity.LegalEntity;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-import com.pratikshat.exicom.entity.AddressInformation;
-import com.pratikshat.exicom.entity.BoardingLoadingDetails;
-import com.pratikshat.exicom.entity.BusinessDomain;
-import com.pratikshat.exicom.entity.ContactDesignation;
-import com.pratikshat.exicom.entity.ContactDetails;
-import com.pratikshat.exicom.entity.ContactType;
 import com.pratikshat.exicom.model.request.Contacts;
 
 public class ContactDetailsCustomeRepositoryImpl implements ContactDetailsCustomeRepository {

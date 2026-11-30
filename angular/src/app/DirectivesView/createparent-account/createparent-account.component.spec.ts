@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CreateparentAccountComponent } from './createparent-account.component';
 
@@ -6,7 +6,7 @@ describe('CreateparentAccountComponent', () => {
   let component: CreateparentAccountComponent;
   let fixture: ComponentFixture<CreateparentAccountComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ CreateparentAccountComponent ]
     })

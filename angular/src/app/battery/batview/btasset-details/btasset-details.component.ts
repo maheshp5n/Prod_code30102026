@@ -19,9 +19,9 @@ import { BrcListByAssetId, BTassetResp, BTCaseResponse, BtPreRegCaseResponse } f
   styleUrls: ['./btasset-details.component.css']
 })
 export class BTassetDetailsComponent implements OnInit {
-  @ViewChild('createAssetModel') createAssetModel: ModalDirective;
-  @ViewChild('createCaseModel') createCaseModel: ModalDirective;
-  @ViewChild('createPRCModel') createPRCModel :ModalDirective;
+  @ViewChild('createAssetModel', { static: false }) createAssetModel: ModalDirective;
+  @ViewChild('createCaseModel', { static: false }) createCaseModel: ModalDirective;
+  @ViewChild('createPRCModel',{static:false}) createPRCModel :ModalDirective;
   ngClassDetails: string = 'active';
   ngClassReleated: string = '';
   vDetails: boolean = true;

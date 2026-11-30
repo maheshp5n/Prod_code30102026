@@ -2079,6 +2079,234 @@ body::-webkit-scrollbar:hover {
   
 }
 
+/* Dark theme readability polish: keep legacy light controls/tables readable on glass pages. */
+.app .form-control,
+.app input.form-control,
+.app select.form-control,
+.modal .form-control,
+.modal input.form-control,
+.modal select.form-control {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  min-height: 42px;
+  line-height: 1.35 !important;
+}
+
+.app select.form-control,
+.modal select.form-control {
+  height: 42px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.app select.form-control option,
+.modal select.form-control option {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.app .dropdown-menu {
+  background-color: #ffffff !important;
+}
+
+.app .dropdown-menu,
+.app .dropdown-menu li,
+.app .dropdown-menu a,
+.app .dropdown-item {
+  color: #1f2937 !important;
+}
+
+.app .dropdown-menu a:hover,
+.app .dropdown-item:hover {
+  background-color: #e0f2fe !important;
+  color: #0f172a !important;
+}
+
+.app .table-card-title {
+  color: #f8fafc !important;
+  display: block;
+  font-weight: 600 !important;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.app .table-card {
+  background-color: #ffffff !important;
+  border-radius: 4px;
+}
+
+.app .table-card .table,
+.app .table-card .table td,
+.app .table-card .table th {
+  color: #1f2937 !important;
+}
+
+.app .table-card thead,
+.app .table-card thead th {
+  background-color: #4d5f76 !important;
+  color: #ffffff !important;
+}
+
+.app .wrap table.head th {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.app .wrap tr td {
+  background-color: #ffffff;
+  color: #1f2937;
+  border-color: #dbe4ef;
+}
+
+/* Ensure custom white panel cards with .m-card always show dark text */
+.m-card,
+.m-card .m-card-title,
+.m-card .m-card-menue,
+.m-card .warehouselabel,
+.m-card .m-pills,
+.m-card .m-pills-selected,
+.m-card .table,
+.m-card .table td,
+.m-card .table th,
+.m-card .table a,
+.m-card .table span,
+.m-card .table p,
+.m-card input,
+.m-card select,
+.m-card textarea,
+.m-card .form-control {
+  color: #1f2937 !important;
+}
+
+.m-card .m-card-title {
+  background-color: #f3f3f3 !important;
+}
+
+.m-card .table thead th {
+  color: #1f2937 !important;
+}
+
+.app .card-body p,
+.app .card-body .row {
+  color: #f8fafc;
+}
+
+/* Softer light CRM workspace theme. */
+html,
+body,
+.app {
+  background: #eef3fb !important;
+  color: #1f2937 !important;
+}
+
+.main,
+.app-body {
+  background: #eef3fb !important;
+}
+
+.app .card,
+.app .brand-card {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border: 1px solid #d8e2f0 !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+}
+
+.app .card:hover,
+.app .brand-card:hover {
+  transform: none !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12) !important;
+}
+
+.app .card-header {
+  background: #f4f7fb !important;
+  color: #1f2937 !important;
+  border-bottom: 1px solid #d8e2f0 !important;
+}
+
+.app .card-header,
+.app .card-header td,
+.app .card-header span,
+.app .card-body,
+.app .card-body .row,
+.app .card-body p {
+  color: #1f2937 !important;
+}
+
+.app .card-header .btn-group > span[dropdownToggle],
+.app .card-header span[dropdownToggle] {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  color: #1f2937 !important;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+.app .card-header .btn-group > span[dropdownToggle] span,
+.app .card-header span[dropdownToggle] span {
+  color: #1f2937 !important;
+}
+
+.app .table-card-title {
+  color: #1f2937 !important;
+  text-shadow: none;
+}
+
+.app .wrap,
+.app .card-body {
+  background-color: #ffffff !important;
+}
+
+.app .wrap table.head th {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.app .wrap tr td {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+/* Ensure custom white panels built with .m-card have readable dark content text */
+.m-card,
+.m-card .m-card-title,
+.m-card .m-card-menue,
+.m-card .warehouselabel,
+.m-card .m-pills,
+.m-card .table,
+.m-card .table td,
+.m-card .table a,
+.m-card .table span,
+.m-card .table div,
+.m-card .table p,
+.m-card input,
+.m-card select,
+.m-card textarea,
+.m-card .form-control {
+  color: #1f2937 !important;
+}
+
+.m-card .table th,
+.m-card .table thead th {
+  color: #ffffff !important;
+}
+
+.app a {
+  color: #1d70b8;
+}
+
+.app a:hover {
+  color: #0f4c81;
+}
+
+.app .previous {
+  background-color: #e0f2fe !important;
+  color: #075985 !important;
+}
+
 
 .r-modal{
   position: fixed;
@@ -2105,49 +2333,49 @@ body::-webkit-scrollbar:hover {
 }
 /* table header fix in system view */
 .wrap {
-  width: 100%;
+  width: 200%;
+  overflow: hidden;
   overflow-x: auto;
-  overflow-y: hidden;
+  /* height: 100vh; */
 }
 
 .wrap table {
   width: 100%;
-  min-width: 1000px;
-  table-layout: auto;
-  overflow: visible;
+  table-layout: fixed;
+  overflow: hidden;
+  /* background-color: rgb(77, 255, 45); */
 }
 
 .wrap tr td {
-  padding: 5px 8px;
+  padding: 0px;
   border: 2px solid #eee;
-  min-width: 120px;
-  height: auto;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  width: 200px;
+  height: 2px;
+  word-wrap: break-word;
+  /* background-color: blue; */
 }
 
 .wrap table.head th{
-  padding: 6px 8px;
+  padding: 1px;
   border: 2px solid #eee;
-  min-width: 120px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  width: 100px;
+  word-wrap: break-word;
 }
 table.head tr td {
   background: #eee;
 }
 
 .inner_table {
-  width: 100%;
-  min-width: 0;
+  height: 200vh;
+  width: 500px;
   overflow-y: auto;
-  overflow-x: auto;
+  overflow-x: hidden;
+
+
 }
 .wrap .inner_table{
   height: 70vh;
-  width: 100%;
+  width: 900px;
 }
 /* System Screen */
 @media screen 
@@ -2156,47 +2384,51 @@ table.head tr td {
   and (-webkit-min-device-pixel-ratio: 1) { 
     .wrap{
       width: 100%;
+      overflow: hidden;
       overflow-x: auto;
-      overflow-y: hidden;
-      height: auto;
+      height: 80vh;
+      /* background-color: red; */
+    
     }
     
     .wrap table {
       width: 100%;
-      min-width: 1000px;
-      table-layout: auto;
-      overflow: visible;
+      table-layout: fixed;
+      overflow: auto;
     }
     
     .wrap tr td {
       padding: 5px;
       border: 2px solid #eee;
-      width: auto;
-      min-width: 120px;
+      width: 100px;
       word-wrap: break-word;
     }
     
     .wrap table.head th{
       padding: 5px;
       border: 2px solid #eee;
-      width: auto;
-      min-width: 120px;
+      width: 100px;
       word-wrap: break-word;
     }
     table.head tr td {
       background: #eee;
     }
     .wrap .inner_table{
-      width: 100%;
+     
+      width: 200%;
+      
     }
     .wrap .head{
-      width: 100%;
+      width: 200%; 
     }
 
     .inner_table {
-      height: auto;
+      height: 100vh;
+      
       overflow-y: auto;
       overflow-x: auto;
+    
+    
     }
     .wrap .inner_table{
       height: 70vh;
@@ -2270,7 +2502,7 @@ table.head tr td {
       width: 100%;
       overflow: hidden;
       overflow-x: auto;
-      height: 70px;
+      height: auto;
       /* background-color: rgb(49, 100, 28); */
     }
     
@@ -3391,44 +3623,218 @@ table.head tr td {
   /* color: red; */
 }
 
-/* Global list-table layout override: prevent clipped rows/columns from shared fixed-width CSS */
-.wrap {
-  width: 100%;
-  max-width: none;
-  overflow-x: auto;
-  overflow-y: auto;
-  height: auto;
+/* Global list table visibility & pagination readability fix across all modules */
+body.app [classs="card"] {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border: 1px solid #d8e2f0 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+  overflow: hidden !important;
+  margin-bottom: 24px !important;
 }
 
-.wrap table {
-  width: 100%;
-  min-width: 1000px;
-  table-layout: auto;
-  overflow: visible;
+body.app .wrap {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  display: block !important;
+  background-color: #ffffff !important;
 }
 
-.wrap tr td,
-.wrap table.head th {
-  width: auto;
-  min-width: 120px;
-  max-width: none;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+body.app .wrap table.head,
+body.app .wrap .inner_table {
+  width: 100% !important;
+  min-width: 100% !important;
 }
 
-.wrap .head,
-.wrap .inner_table,
-.inner_table {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  height: auto;
-  overflow-x: auto;
-  overflow-y: auto;
+body.app .wrap:has(table.head th:nth-child(9)) table.head,
+body.app .wrap:has(table.head th:nth-child(9)) .inner_table {
+  min-width: 1150px !important;
 }
 
+body.app .wrap:has(table.head th:nth-child(11)) table.head,
+body.app .wrap:has(table.head th:nth-child(11)) .inner_table {
+  min-width: 1400px !important;
+}
 
-  
+body.app .wrap:has(table.head th:nth-child(13)) table.head,
+body.app .wrap:has(table.head th:nth-child(13)) .inner_table {
+  min-width: 1650px !important;
+}
 
-  
+body.app .wrap:has(table.head th:nth-child(16)) table.head,
+body.app .wrap:has(table.head th:nth-child(16)) .inner_table {
+  min-width: 2100px !important;
+}
+
+body.app .wrap:has(table.head th:nth-child(20)) table.head,
+body.app .wrap:has(table.head th:nth-child(20)) .inner_table {
+  min-width: 2650px !important;
+}
+
+body.app .wrap table.head,
+body.app .wrap .inner_table table {
+  width: 100% !important;
+  table-layout: fixed !important;
+  margin-bottom: 0 !important;
+  border-collapse: collapse !important;
+}
+
+body.app .wrap .inner_table {
+  height: auto !important;
+  min-height: 120px !important;
+  max-height: 58vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+body.app .wrap > div:not(.inner_table) > .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 16px 12px !important;
+}
+
+body.app .card-body,
+body.app .card-body div,
+body.app .card-body p,
+body.app .card-body > .row span,
+body.app .card-body .wrap span,
+body.app .card-body label {
+  color: #1f2937 !important;
+}
+
+body.app .card-body .btn-primary,
+body.app .card-body .btn-primary *,
+body.app .card-body .btn-info,
+body.app .card-body .btn-info *,
+body.app .card-body .btn-success,
+body.app .card-body .btn-success *,
+body.app .card-body .btn-danger,
+body.app .card-body .btn-danger *,
+body.app .card-body .btn-dark,
+body.app .card-body .btn-dark *,
+body.app .card-body span.badge,
+body.app .card-body .badge {
+  color: #ffffff !important;
+}
+
+body.app .card-body .btn-outline-info,
+body.app .card-body .btn-outline-info * {
+  color: #17a2b8 !important;
+}
+
+body.app .card-body .btn-outline-primary,
+body.app .card-body .btn-outline-primary * {
+  color: #20a8d8 !important;
+}
+
+body.app .card-body .dropdown-menu,
+body.app .card-body .dropdown-menu *,
+body.app .card-body .dropdown-item {
+  color: #1f2937 !important;
+}
+
+body.app .card-body .wrap table.head th,
+body.app .wrap table.head th {
+  padding: 10px 8px !important;
+  width: auto !important;
+  height: auto !important;
+  vertical-align: middle !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+body.app .card-body .wrap table.head th .row,
+body.app .wrap table.head th .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+body.app .card-body .wrap table.head th *,
+body.app .card-body .wrap table.head th div,
+body.app .card-body .wrap table.head th span,
+body.app .card-body .wrap table.head th i,
+body.app .card-body .wrap table.head th em,
+body.app .card-body table thead th,
+body.app .card-body table thead th *,
+body.app .wrap table.head th div,
+body.app .wrap table.head th span,
+body.app .wrap table.head th i,
+body.app .wrap table.head th em {
+  color: #ffffff !important;
+}
+
+body.app .wrap table.head th .row > div:first-child {
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  width: auto !important;
+  padding-left: 2px !important;
+  padding-right: 4px !important;
+}
+
+body.app .wrap table.head th .row > div:last-child {
+  flex: 0 0 auto !important;
+  max-width: none !important;
+  width: auto !important;
+  padding-left: 0 !important;
+  padding-right: 2px !important;
+}
+
+body.app .wrap tr td {
+  padding: 8px 10px !important;
+  height: auto !important;
+  width: auto !important;
+  vertical-align: middle !important;
+  border: 1px solid #e2e8f0 !important;
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+body.app .wrap tbody tr:hover td {
+  background-color: #f8fafc !important;
+}
+
+body.app .wrap td a {
+  color: #0b5ed7 !important;
+  font-weight: 500;
+}
+
+body.app .card-body > .wrap + .row {
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border-top: 1px solid #e2e8f0;
+  align-items: center;
+  background-color: #ffffff !important;
+}
+
+body.app .card-body button:not(.btn):not([class*="btn-"]):not(.close) {
+  color: #1f2937 !important;
+  background-color: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  padding: 3px 10px !important;
+  cursor: pointer;
+}
+
+body.app .card-body button:not(.btn):not([class*="btn-"]):not(.close):hover {
+  background-color: #e2e8f0 !important;
+}
+
+body.app .card-body input[type="text"]:not(.form-control) {
+  color: #1f2937 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  padding: 3px 8px !important;
+}
+

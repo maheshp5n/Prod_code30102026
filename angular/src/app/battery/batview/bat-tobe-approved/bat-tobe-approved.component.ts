@@ -77,8 +77,8 @@ export class BatTobeApprovedComponent implements OnInit {
   ];
 
   // multiapproval
-  @ViewChild('MULTIPLEAPPROVAL') MULTIPLEAPPROVAL: ModalDirective;
-  @ViewChild('approvalModule') approvalModule: ModalDirective;
+  @ViewChild('MULTIPLEAPPROVAL', { static: false }) MULTIPLEAPPROVAL: ModalDirective;
+  @ViewChild('approvalModule', { static: false }) approvalModule: ModalDirective;
 
   pendingdata: Page<any> = new Page<any>();
 

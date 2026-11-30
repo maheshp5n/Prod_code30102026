@@ -23,7 +23,7 @@
 		Exicom-crm
 	</artifactId>
 	<version>
-		0.5.62
+		0.4.05.01
 	</version>
 	<name>
 		Exicom
@@ -51,6 +51,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-tomcat</artifactId>
 		</dependency>
+	<!--	chatbot -->
+		<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+         </dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>

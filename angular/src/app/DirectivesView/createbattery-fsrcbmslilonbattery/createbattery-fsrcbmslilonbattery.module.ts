@@ -17,8 +17,8 @@ import { RouterModule } from '@angular/router';
     CommonModule,
     FormsModule,
     ModalModule,TypeaheadModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),   
+    BsDatepickerModule,
+    TimepickerModule,   
     NgxSpinnerModule,RouterModule
   ],
   declarations: [CreatebatteryFSRCBMSLilonbatteryComponent],

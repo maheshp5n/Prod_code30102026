@@ -3,8 +3,6 @@ import { NgModule } from '@angular/core';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
-
-
 import { AppComponent } from './app.component';
 
 // Import containers
@@ -19,7 +17,7 @@ const APP_CONTAINERS = [
   DefaultLayoutComponent
 ];
 
-import { AppAsideModule, AppBreadcrumbModule, AppHeaderModule, AppFooterModule, AppSidebarModule, } from './coreui-angular';
+import { AppAsideModule, AppBreadcrumbModule, AppHeaderModule, AppFooterModule, AppSidebarModule, } from './coreui-compat/coreui-compat.module';
 
 // Import routing module
 import { AppRoutingModule } from './app.routing';
@@ -27,6 +25,7 @@ import { AppRoutingModule } from './app.routing';
 // Import 3rd party components
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
+import { NgChartsModule } from 'ng2-charts';
 import { ChangePasswordService } from './services/change-password.service';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
@@ -38,12 +37,13 @@ import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { LayoutgaurdGuard } from './gaurd/layoutgaurd.guard';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
+import { GoogleChartsModule } from 'angular-google-charts';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from '../environments/environment';
 import { SwitchComponent } from './switch/switch.component';
 import { AppHttpIntercepter } from './httpinterceptor/httpinterceptor';
 import { ForgetpassComponent } from './forgetpass/forgetpass.component';
-import { UntypedFormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   imports: [
     BrowserModule,
@@ -57,6 +57,7 @@ import { UntypedFormBuilder, FormsModule, ReactiveFormsModule } from '@angular/f
     HttpClientModule,
     BsDropdownModule.forRoot(),
     TabsModule.forRoot(),
+    NgChartsModule,
     BsDatepickerModule.forRoot(),
     ModalModule.forRoot(),
     NgxSpinnerModule,
@@ -64,6 +65,7 @@ import { UntypedFormBuilder, FormsModule, ReactiveFormsModule } from '@angular/f
     AccordionModule.forRoot(),
     TypeaheadModule.forRoot(),
     TooltipModule.forRoot(),
+    GoogleChartsModule.forRoot(),
     PaginationModule.forRoot(),
     FormsModule,
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })
@@ -84,7 +86,7 @@ import { UntypedFormBuilder, FormsModule, ReactiveFormsModule } from '@angular/f
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     ChangePasswordService,
     { provide: HTTP_INTERCEPTORS, useClass: AppHttpIntercepter, multi: true },
-    NgxSpinnerService, ReactiveFormsModule, UntypedFormBuilder
+    NgxSpinnerService, ReactiveFormsModule, FormBuilder
   ],
   bootstrap: [AppComponent]
 })

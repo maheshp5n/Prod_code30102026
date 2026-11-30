@@ -46,7 +46,7 @@ export class BtNewproductrequestdirectiveComponent implements OnInit {
 
   alertMessage = { alertClass: 'alert alert-success center center-block', alertMessage: '' };
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   constructor(
     private _btWareHouseservice: BtwarehouseService,
     private _spinnerService: NgxSpinnerService,

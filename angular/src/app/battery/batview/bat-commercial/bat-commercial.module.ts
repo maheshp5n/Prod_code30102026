@@ -24,7 +24,7 @@ import { BatCommercialComponent } from './bat-commercial.component';
     BsDropdownModule,
     NgxSpinnerModule,
     ContactcreateModule,
-    PopupSuccessModule,OrderModule,BsDatepickerModule.forRoot()
+    PopupSuccessModule,OrderModule,BsDatepickerModule
   ],
   declarations: [BatCommercialComponent],
   providers: [Loginservices, NgxSpinnerService,DatePipe,caseService,CommercialService,PagefilterService]

@@ -25,8 +25,8 @@ export class RoledetailsComponent implements OnInit {
     roleGroup: 0
   }
   rolesGroup = [];
-  @ViewChild('actionWidows') actionWidows: ModalDirective;
-  @ViewChild('alertmodule') alertmodule: ModalDirective;
+  @ViewChild('actionWidows', { static: false }) actionWidows: ModalDirective;
+  @ViewChild('alertmodule', { static: false }) alertmodule: ModalDirective;
   alertDetails = {
     type: 'danger',
     message: ''

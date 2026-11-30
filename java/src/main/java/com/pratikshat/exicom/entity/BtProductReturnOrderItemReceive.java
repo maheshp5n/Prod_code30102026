@@ -14,10 +14,10 @@ import javax.persistence.OneToOne;
 import javax.persistence.PostLoad;
 import javax.persistence.Transient;
 
-import com.pratikshat.exicom.interceptor.ObjectAuditListener;
-
 import org.apache.commons.lang3.SerializationUtils;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
 @EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})

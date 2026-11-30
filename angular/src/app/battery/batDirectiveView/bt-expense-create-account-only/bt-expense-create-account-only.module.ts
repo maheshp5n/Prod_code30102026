@@ -25,7 +25,7 @@ import { BtexpensemanagementService } from '../../bat_services/btexpensemanageme
     PopupSuccessModule,
     RouterModule,
     NgSelectModule,
-    BsDatepickerModule.forRoot()
+    BsDatepickerModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [BtExpenseCreateAccountOnlyComponent],

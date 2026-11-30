@@ -127,6 +127,13 @@ background:linear-gradient(to right, #fff, #eee);
   /** Allow no empty space between this and .dropdown */
   margin: 0;
 }
+.dropdown .dropdown-menu-right {
+  right: 0;
+  left: auto;
+}
+.app-header .navbar-nav:last-child {
+  padding-right: 12px;
+}
 .dropdown:hover .dropdown-menu {
 
   /** Show dropdown menu */

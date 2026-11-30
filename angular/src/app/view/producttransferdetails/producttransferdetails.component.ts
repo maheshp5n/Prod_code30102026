@@ -14,7 +14,7 @@ import { PdfServiceService } from '../../services/pdf-service.service';
   styleUrls: ['./producttransferdetails.component.scss']
 })
 export class ProducttransferdetailsComponent implements OnInit {
-  @ViewChild('confirmationPopup') confirmationPopup:ModalDirective
+  @ViewChild('confirmationPopup',{static:false}) confirmationPopup:ModalDirective
   transferIItemId:number;
   productTransferDetails:PTResponse=new PTResponse();
   constructor(private _producttransferService:ProductTransferServices
@@ -49,8 +49,8 @@ export class ProducttransferdetailsComponent implements OnInit {
     this.transferIItemId).subscribe(data => {
         const file = new Blob([data], { type: 'application/pdf' });
 
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-          window.navigator.msSaveOrOpenBlob(file);
+        if (window.navigator && (window.navigator as any).msSaveOrOpenBlob) {
+          (window.navigator as any).msSaveOrOpenBlob(file);
         } else {
           const fileURL = URL.createObjectURL(file);
           window.open(fileURL);

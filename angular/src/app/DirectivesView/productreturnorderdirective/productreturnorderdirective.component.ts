@@ -21,7 +21,7 @@ export class ProductreturnorderdirectiveComponent implements OnInit {
   dateCustomClasses: DatepickerDateCustomClasses[];
   today = new Date();
 
-  @ViewChild('alertModel') alertModel: ModalDirective;
+  @ViewChild('alertModel', { static: false }) alertModel: ModalDirective;
   @Input()
   public set location(loc: LocationResponse) {
     if (loc) {

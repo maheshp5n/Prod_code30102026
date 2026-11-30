@@ -16,11 +16,11 @@ import { Loginservices } from '../../services/login.services';
 })
 
 export class ApprovaldetailsComponent implements OnInit {
-  @ViewChild('createApprovalModel') createApprovalModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createApprovalLineItemModel') createApprovalLineItemModel: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup: ModalDirective;
-  @ViewChild('createaddProductModel') createaddProductModel:ModalDirective;
+  @ViewChild('createApprovalModel', { static: false }) createApprovalModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createApprovalLineItemModel', { static: false }) createApprovalLineItemModel: ModalDirective;
+  @ViewChild('confirmationPopup', { static: false }) confirmationPopup: ModalDirective;
+  @ViewChild('createaddProductModel',{static:false}) createaddProductModel:ModalDirective;
   @Output()
   onAccountCreated: EventEmitter<ServiceResourseResponse> = new EventEmitter<ServiceResourseResponse>();
   @Output()

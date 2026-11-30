@@ -36,6 +36,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.pratikshat.exicom.annotation.CurrentUser;
 import com.pratikshat.exicom.config.MiscellaneousUtils;
@@ -58,7 +59,6 @@ import com.pratikshat.exicom.repository.ContactDetailsRepository;
 import com.pratikshat.exicom.repository.ForgoPassRepository;
 import com.pratikshat.exicom.repository.GlobalSearchIndexRepository;
 import com.pratikshat.exicom.repository.LoginUserRepository;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("api/login")

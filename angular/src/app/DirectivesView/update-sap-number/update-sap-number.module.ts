@@ -16,8 +16,8 @@ import { VendorInvoiceService } from '../../services/vendorinvoice.services';
       FormsModule,ReactiveFormsModule,
       ModalModule,
       NgxSpinnerModule,
-      RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-      TimepickerModule.forRoot(),NgSelectModule,
+      RouterModule,NgxSpinnerModule, BsDatepickerModule,
+      TimepickerModule,NgSelectModule,
   
     ],
     declarations: [UpdateSapNumberComponent],

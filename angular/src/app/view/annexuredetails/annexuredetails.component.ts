@@ -20,10 +20,10 @@ import { PdfServiceService } from '../../services/pdf-service.service';
 })
 
 export class AnnexuredetailsComponent implements OnInit {
-  @ViewChild('createAnnexureModel') createAnnexureModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createAnnexureLineItemModel') createAnnexureLineItemModel: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup: ModalDirective;
+  @ViewChild('createAnnexureModel', { static: false }) createAnnexureModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createAnnexureLineItemModel', { static: false }) createAnnexureLineItemModel: ModalDirective;
+  @ViewChild('confirmationPopup', { static: false }) confirmationPopup: ModalDirective;
 
   @Output()
   onAccountCreated: EventEmitter<ServiceResourseResponse> = new EventEmitter<ServiceResourseResponse>();

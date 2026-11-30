@@ -11,7 +11,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
-import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { BsDatepickerModule, DatepickerModule } from 'ngx-bootstrap/datepicker';
 import { TimepickerModule } from 'ngx-bootstrap/timepicker';
 import { NgxSpinnerService, NgxSpinnerModule } from 'ngx-spinner';
 import { RouterModule } from '@angular/router';
@@ -25,10 +25,11 @@ import { BLDAdetailMoule } from '../../boding-lodging-da-detail/boding-lodging-d
     ModalModule,
     NgxSpinnerModule,
     ContactcreateModule,
-    // TypeaheadModule.forRoot(),
-    BsDatepickerModule.forRoot(),
-    // TimepickerModule.forRoot(),
-    PopoverModule.forRoot(),
+    // TypeaheadModule,
+    BsDatepickerModule,
+    DatepickerModule,
+    // TimepickerModule,
+    PopoverModule,
     RouterModule,
     NgSelectModule,BLDAdetailMoule
   ],

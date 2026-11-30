@@ -21,13 +21,13 @@ import { PagefilterService } from '../../services/pagefilterservice';
     Assetsrouting,
     FormsModule,
     BsDropdownModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateassetModule,
     CreateaccountModule,
     NgxSpinnerModule,
     ReactiveFormsModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
     OrderModule
 
   ],

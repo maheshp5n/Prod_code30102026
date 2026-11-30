@@ -19,8 +19,8 @@ import { BtInvoiceService } from '../../bat_services/bt-invoice.service';
 })
 export class BatInvoiceComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createInvoiceModel') createInvoiceModel: ModalDirective
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createInvoiceModel', { static: false }) createInvoiceModel: ModalDirective
   message: string = '';
   // @ViewChild('agGrid') agGrid: AgGridAngular;
   popupNgClass: string = 'alert alert-danger center center-block';

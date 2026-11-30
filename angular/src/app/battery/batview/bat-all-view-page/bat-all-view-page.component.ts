@@ -123,7 +123,7 @@ export class BatAllViewPageComponent implements OnInit {
   
   brcCaseList: Page<BrcListByAssetId> =new Page<BrcListByAssetId>();
   totalBrcCases : number;
-  @ViewChild('createexpensesmanagementModel') createexpensesmanagementModel: ModalDirective;
+  @ViewChild('createexpensesmanagementModel', { static: false }) createexpensesmanagementModel: ModalDirective;
   constructor( private spinner: NgxSpinnerService, private _activatedRoute: ActivatedRoute,private _user: Loginservices,private _assetsService: BTassetserviceService,private prcservice:BtPreRegistrationCaseService,
     private _global: GlobalserviceService,private btSiteservice:BtsiteserviceService,private _btAccountService :BtaccountService,private _contactService: BtcontactsService,
     private _btProductReqService: BtproductrequestService,

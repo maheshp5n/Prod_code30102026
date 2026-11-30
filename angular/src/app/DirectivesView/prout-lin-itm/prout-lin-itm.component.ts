@@ -11,7 +11,7 @@ import { AssetsService } from '../../services/assets.services';
   styleUrls: ['./prout-lin-itm.component.scss']
 })
 export class ProutLinItmComponent implements OnInit {
-@ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective
+@ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective
   constructor(private _assetService:AssetsService,private bomservice:BillOfmaterialService,private spinner: NgxSpinnerService) { }
   billReq:BillOfMaterialRequest=new BillOfMaterialRequest();
   message:string;

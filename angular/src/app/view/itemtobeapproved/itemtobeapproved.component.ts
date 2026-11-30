@@ -26,9 +26,9 @@ export class ItemtobeapprovedComponent implements OnInit {
   }
 
   pageItemsToBeApproved: Page<ToBeApproved> = new Page<ToBeApproved>();
-  @ViewChild('approvalModule') approvalModule: ModalDirective;
-  @ViewChild('MULTIPLEAPPROVAL') MULTIPLEAPPROVAL: ModalDirective;
-  @ViewChild('alertModule') alertModule: ModalDirective;
+  @ViewChild('approvalModule', { static: false }) approvalModule: ModalDirective;
+  @ViewChild('MULTIPLEAPPROVAL', { static: false }) MULTIPLEAPPROVAL: ModalDirective;
+  @ViewChild('alertModule', { static: false }) alertModule: ModalDirective;
   alerttypes = {
     type: 'danger',
     message: ''

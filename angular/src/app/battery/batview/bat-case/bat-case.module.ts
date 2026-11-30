@@ -25,10 +25,10 @@ import { casetyperesnpopupModule } from '../../batDirectiveView/casetype-caseres
     BatCaseRouting,
     BsDropdownModule,
     NgxSpinnerModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
     OrderModule,ReactiveFormsModule,
-    BsDatepickerModule.forRoot(),BTCreateCaseModule,casetyperesnpopupModule
+    BsDatepickerModule,BTCreateCaseModule,casetyperesnpopupModule
    
   ],
   declarations: [BatCaseComponent],

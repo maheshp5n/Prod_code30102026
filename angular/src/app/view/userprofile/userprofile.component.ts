@@ -2,7 +2,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ObjectDefinition, ObjectAccessResponse, ProfileRequest, ProfileObjectAccessRequest, UserProfile, UserProfileObjectAccess } from '../../services/model';
 import { ObjectServices } from '../../services/objecct.service';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { ThemeService } from 'ng2-charts';
 import { UserprofileService } from '../../services/userprofil.service';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { UserService } from '../../services/user.services';
@@ -20,8 +19,8 @@ export class UserprofileComponent implements OnInit {
     type:'danger',
     message:''
   };
-  @ViewChild('alertModal')alertModal:ModalDirective;
-  @ViewChild('createprofile')createprofile:ModalDirective;
+  @ViewChild('alertModal',{static:false})alertModal:ModalDirective;
+  @ViewChild('createprofile',{static:false})createprofile:ModalDirective;
   operationMode:boolean=false;
   openModalDetails={profile:false}
 

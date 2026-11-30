@@ -78,10 +78,10 @@ export class ContactsdetailsComponent implements OnInit {
     open: true
   };
 
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('GradeModel') GradeModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createexpensesmanagementModel') createexpensesmanagementModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('GradeModel', { static: false }) GradeModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createexpensesmanagementModel', { static: false }) createexpensesmanagementModel: ModalDirective;
 
   actionHistoryObjectAndId: ActionHistoryObjectAndId = new ActionHistoryObjectAndId();
   constructor(private _accountService: AccountService, private spinner: NgxSpinnerService,

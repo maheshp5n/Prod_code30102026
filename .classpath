@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="ess_sap_integrator/src"/>
+	<classpathentry kind="src" path="exicom_report_maker/src/main/java"/>
+	<classpathentry kind="src" path="java/.mvn/wrapper"/>
+	<classpathentry excluding="com/pratikshat/exicom/model/response/|com/pratikshat/exicom/repository/|com/pratikshat/exicom/repository/custom/impl/|com/pratikshat/exicom/entity/|com/pratikshat/exicom/repository/custom/" kind="src" path="java/src/main/java"/>
+	<classpathentry kind="src" path="java/src/main/java/com/pratikshat/exicom/entity"/>
+	<classpathentry kind="src" path="java/src/main/java/com/pratikshat/exicom/model/response"/>
+	<classpathentry excluding="custom/impl/|custom/" kind="src" path="java/src/main/java/com/pratikshat/exicom/repository"/>
+	<classpathentry excluding="impl/" kind="src" path="java/src/main/java/com/pratikshat/exicom/repository/custom"/>
+	<classpathentry kind="src" path="java/src/main/java/com/pratikshat/exicom/repository/custom/impl"/>
+	<classpathentry kind="src" path="java/src/test/java"/>
+	<classpathentry kind="src" path="sapintegratorexicom/src"/>
+	<classpathentry kind="lib" path="ess_sap_integrator/ess_sap_integrator.jar"/>
+	<classpathentry kind="lib" path="ess_sap_integrator/ESSIntegrator.jar"/>
+	<classpathentry kind="lib" path="exicom_report_maker/out/artifacts/ReportMaker_jar/ReportMaker.jar"/>
+	<classpathentry kind="lib" path="exicom_report_maker/ReportMaker.jar"/>
+	<classpathentry kind="lib" path="exicom_report_maker/target/ReportMaker-1.0.jar"/>
+	<classpathentry kind="lib" path="java/bin/.mvn/wrapper/maven-wrapper.jar"/>
+	<classpathentry kind="lib" path="java/bin/Exicom-crm.jar"/>
+	<classpathentry kind="lib" path="java/Exicom-crm.jar"/>
+	<classpathentry kind="lib" path="sapintegratorexicom/sapintegratorexicom20240306.jar"/>
+	<classpathentry kind="lib" path="sapintegratorexicom.jar"/>
+	<classpathentry kind="output" path="exicom_report_maker/target/classes"/>
+</classpath>

@@ -16,9 +16,9 @@ import { FieldValidation } from '../../services/validation.services';
   styleUrls: ['./create-serviceresource.component.scss']
 })
 export class CreateServiceresourceComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('createLocation') createLocation: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('createLocation', { static: false }) createLocation: ModalDirective;
 
   _isEditMode: boolean;
   newServiceResource: ServiceResourseRequest = new ServiceResourseRequest();

@@ -4,6 +4,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.pratikshat.exicom.entity.BtProductStatusChange;
 import com.pratikshat.exicom.entity.BtProducts;
 import com.pratikshat.exicom.entity.EmployeeDetails;
@@ -17,14 +25,6 @@ import com.pratikshat.exicom.repository.BtProductsRepository;
 import com.pratikshat.exicom.repository.ServiceRecourseRepository;
 import com.pratikshat.exicom.repository.UserProfileRepository;
 import com.pratikshat.exicom.services.BtProductStatusChangeService;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class BtProductStatusChangeServiceImpl implements BtProductStatusChangeService {

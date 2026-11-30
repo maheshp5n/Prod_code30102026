@@ -188,9 +188,9 @@ export class ContactsComponent implements OnInit {
 
     //done
   
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('GradeModel') GradeModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('GradeModel', { static: false }) GradeModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   constructor(private pagefilterservice:PagefilterService,private spinner: NgxSpinnerService, private _activatedRoute: ActivatedRoute,
     private _contactsService: ContactsService, private _accountService: AccountService, private loginService: Loginservices) {

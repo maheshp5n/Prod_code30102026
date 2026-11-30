@@ -1,0 +1,131 @@
+<div class="panel panel-default" style="max-height: 75vh;overflow: auto;">
+  <div class="panel-heading">
+    <span class="text-center" style="font-weight: bold"> Information</span>
+  </div>
+  <div class="panel-body">
+
+    <div class="row">
+      <div class="col-md-3 col-sm-3 form-group required ">
+        <div class="control-label">
+          PO Number
+        </div>
+
+        <input class="form-control" [(ngModel)]="_wccdetails.poNumber" placeholder="PO Number">
+      </div>
+
+      <div class="col-md-3 col-sm-3 form-group required ">
+        <div class="control-label">
+          Circle
+        </div>
+        <input class="form-control" [(ngModel)]="_wccdetails.circle" placeholder="Circle">
+
+      </div>
+      <div class="col-md-3 col-sm-3 form-group required ">
+        <div class="control-label">
+          Account
+        </div>
+        <input class="form-control" [(ngModel)]="_wccdetails.account" placeholder="Account">
+
+      </div>
+
+      <div class="col-md-3 col-sm-3 form-group required ">
+        <div class="control-label">
+          Activity
+        </div>
+        <select class="form-control" [(ngModel)]="_wccdetails.activity">
+          <option value="">Select Activity</option>
+          <option value="Preventive Maintenance">Preventive Maintenance</option>
+          <option value="Corrective Maintenance">Corrective Maintenance</option>
+        </select>
+      </div>
+
+    </div>
+    <div class="row">
+      <div class="col-md-3">
+        <button type="button" class="btn btn-sm btn-outline-info" style="margin-top: 28px;" (click)="findSa()">Find
+          SA</button>
+      </div>
+    </div>
+    <br>
+    <div class="row">
+      <div class="col-md-3">
+        <label>Total Quantity</label>
+        <span class="form-control">{{_wccdetails.totalQuantity}}</span>
+      </div>
+      <div class="col-md-3">
+        <label>Used Quantity</label>
+        <span class="form-control">{{_wccdetails.consumedQuantity}}</span>
+      </div>
+      <div class="col-md-3">
+        <label>Used Amount</label>
+        <span class="form-control">{{_wccdetails.consumedAmount|currency:'INR'}}</span>
+      </div>
+      <div class="col-md-3">
+        <label>Remaining Amount</label>
+        <span class="form-control">{{_wccdetails.remainingAmount|currency:'INR'}}</span>
+      </div>
+    </div>
+    <!-- table SA List -->
+    <div class="row">
+      <div class="col-md-12">
+        <div *ngIf="_wccSa.length>0" class="card-body" style="overflow: auto;">
+          <div class="table-responsive mobile">
+            <table class="table  table-sm table-condensed tablerview">
+              <thead>
+                <tr>
+                  <th>S.No.</th>
+                  <th>Action</th>
+                  <th class="table-header">SA Number</th>
+                  <th class="table-header" title="Customer Name">Close Date</th>
+                  <th class="table-header" title="Case Number">Case Number</th>
+                  <th class="table-header" title="Customer Name">Customer Name</th>
+                  <th class="table-header" title="Case Type">Case Type</th>
+                  <th class="table-header" title="Case Reason">Case Reason</th>
+                  <th class="table-header" title="Circle">Circle </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor=" let sal of _wccSa;let i = index ">
+                  <td>{{i+1}}</td>
+                  <td><input type="checkbox" [(ngModel)]="sal.selected" [checked]="sal.selected"
+                      (change)="recalculate()"></td>
+                  <td>{{sal.appointmentNumber}}</td>
+                  <td>{{sal.caseCloseDate|date:'dd-MM-yyyy'}}</td>
+                  <td>{{sal.caseId}}</td>
+                  <td>{{sal.customerName}}</td>
+                  <td>{{sal.caseType}}</td>
+                  <td>{{sal.caseReason}}</td>
+                  <td>{{sal.circleName}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!--  // save and close button -->
+  <div class="row pb-3 mr-2">
+    <div class="col-md-12 text-right">
+      <button type="button" (click)="cancelData()" class="btn btn-default"><i class="fa fa-remove"></i>
+        Cancel</button>&nbsp;
+      <button type="button" (click)="postWCC()" class="btn btn-primary"><i class="fa fa-save"></i>
+        Save
+      </button>
+    </div>
+  </div>
+
+
+  <div class="modal fade" bsModal #popupSuccessModel="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    role="dialog" aria-labelledby="create-product">
+
+    <div [ngClass]="alertmeta.ngClass" style="width:40%; text-align: center;margin:auto;">
+      <button type="button" class="close pull-right" aria-label="Close" (click)="popupSuccessModel.hide()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <strong>{{alertmeta.message}}</strong>
+    </div>
+  </div>

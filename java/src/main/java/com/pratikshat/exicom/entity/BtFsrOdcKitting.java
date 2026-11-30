@@ -15,6 +15,7 @@ import javax.persistence.PostLoad;
 import javax.persistence.Transient;
 import org.apache.commons.lang.SerializationUtils;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
@@ -56,7 +57,7 @@ public class BtFsrOdcKitting  extends Auditable<EmployeeDetails> implements Seri
 	private Date dateOfSiteVisit;
 
 	
-	@Column(length = 20000)
+	@Column(columnDefinition = "TEXT")
 	private String anyPhysicalDamage;
 	private String otherIssue;
 	

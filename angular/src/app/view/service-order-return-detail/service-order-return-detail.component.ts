@@ -14,7 +14,7 @@ import { ServiceorderreturnService } from '../../services/serviceorderreturn.ser
   styleUrls: ['./service-order-return-detail.component.css']
 })
 export class ServiceOrderReturnDetailComponent implements OnInit {
-  @ViewChild('confirmationPopup') confirmationPopup:ModalDirective;
+  @ViewChild('confirmationPopup',{static:false}) confirmationPopup:ModalDirective;
 
   navigationMenue = {
     details: {
@@ -149,8 +149,8 @@ export class ServiceOrderReturnDetailComponent implements OnInit {
       this._ngxspinner.hide();
         const file = new Blob([data], { type: 'application/pdf' });
      
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-          window.navigator.msSaveOrOpenBlob(file);
+        if (window.navigator && (window.navigator as any).msSaveOrOpenBlob) {
+          (window.navigator as any).msSaveOrOpenBlob(file);
         } else {
           const fileURL = URL.createObjectURL(file);
           window.open(fileURL);

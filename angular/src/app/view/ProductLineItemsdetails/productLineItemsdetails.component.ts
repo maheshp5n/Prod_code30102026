@@ -18,8 +18,8 @@ export class ProductLineItemsdetailsComponent implements OnInit {
       this.productlineitemsName = pram['id'];
     });
   }
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createProductLineItemsModel') createProductLineItemsModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createProductLineItemsModel', { static: false }) createProductLineItemsModel: ModalDirective;
 
   productlineitemsName: string;
   productlineitems: ProductLineItemsResponse = new ProductLineItemsResponse();

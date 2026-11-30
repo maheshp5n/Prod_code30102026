@@ -36,9 +36,9 @@ export class BatServiceorderdetailsComponent implements OnInit {
     assign:false
   }
 
-  @ViewChild('receiveModal') receiveModal: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup:ModalDirective; 
-  @ViewChild('soReturn') soReturn:ModalDirective;
+  @ViewChild('receiveModal', { static: false }) receiveModal: ModalDirective;
+  @ViewChild('confirmationPopup',{static:false}) confirmationPopup:ModalDirective; 
+  @ViewChild('soReturn',{static:false}) soReturn:ModalDirective;
 
   constructor(
     private _serviceOrderService: ServiceOrderService,
@@ -108,8 +108,8 @@ export class BatServiceorderdetailsComponent implements OnInit {
     this.serviceOrderId).subscribe(data => {
         const file = new Blob([data], { type: 'application/pdf' });
 
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-          window.navigator.msSaveOrOpenBlob(file);
+        if (window.navigator && (window.navigator as any).msSaveOrOpenBlob) {
+          (window.navigator as any).msSaveOrOpenBlob(file);
         } else {
           const fileURL = URL.createObjectURL(file);
           window.open(fileURL);

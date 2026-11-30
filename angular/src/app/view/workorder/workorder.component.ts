@@ -11,8 +11,8 @@ import { AccountCreate } from '../../services/model';
   styleUrls: ['./workorder.component.scss']
 })
 export class WorkorderComponent implements OnInit {
-  @ViewChild('createWorkOrderModel') createWorkOrderModel: ModalDirective;  
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;    
+  @ViewChild('createWorkOrderModel', { static: false }) createWorkOrderModel: ModalDirective;  
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;    
   
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

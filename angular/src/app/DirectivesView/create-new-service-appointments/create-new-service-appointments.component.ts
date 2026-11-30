@@ -22,12 +22,12 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./create-new-service-appointments.component.css']
 })
 export class CreateNewServiceAppointmentsComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('accountModel') accountModel: ModalDirective;
-  @ViewChild('createCaseModel') createCaseModel: ModalDirective;
-  @ViewChild('createServieResourceModel') createServieResourceModel: ModalDirective;
-  @ViewChild('createAssetModel') createAssetModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('accountModel', { static: false }) accountModel: ModalDirective;
+  @ViewChild('createCaseModel', { static: false }) createCaseModel: ModalDirective;
+  @ViewChild('createServieResourceModel', { static: false }) createServieResourceModel: ModalDirective;
+  @ViewChild('createAssetModel', { static: false }) createAssetModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
 
   @Output()
   onServiceAppointmentCreated: EventEmitter<ServiceAppointmentRequest> = new EventEmitter<ServiceAppointmentRequest>();

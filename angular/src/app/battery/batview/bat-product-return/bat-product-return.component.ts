@@ -100,8 +100,8 @@ export class BatProductReturnComponent implements OnInit {
   ];
   _cFlag: string;
   btProductReturnOrderRes: Page<BtProductReturnResponse> = new Page<BtProductReturnResponse>();
-  @ViewChild('btProductReturn') btProductReturn: ModalDirective;
-  @ViewChild('receiveOrder') receiveOrder: ModalDirective;
+  @ViewChild('btProductReturn', { static: false }) btProductReturn: ModalDirective;
+  @ViewChild('receiveOrder', { static: false }) receiveOrder: ModalDirective;
   constructor(private pagefilterservice: PagefilterService, private _global: GlobalserviceService, private _activatedRoute: ActivatedRoute, private _productreturnservice: ProductReturnService, private _ngxspinner: NgxSpinnerService,
     private _btPrductReturnOrderService: BtProductReturnService) {
     this._activatedRoute.queryParams.subscribe(param => {

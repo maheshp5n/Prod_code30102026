@@ -1,7 +1,8 @@
 package com.pratikshat.exicom.repository;
 
-import com.pratikshat.exicom.entity.BtAssetsPurchaseDetails;
 import org.springframework.stereotype.Repository;
+
+import com.pratikshat.exicom.entity.BtAssetsPurchaseDetails;
 
 import java.util.Optional;
 

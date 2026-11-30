@@ -13,7 +13,7 @@ import { siteService } from '../../services/siteService.services';
   styleUrls: ['./reassign-service-appointment.component.scss']
 })
 export class ReassignServiceAppointmentComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onReassignAppointmentCreated: EventEmitter<any> = new EventEmitter<any>();

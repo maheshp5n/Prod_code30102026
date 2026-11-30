@@ -27,7 +27,7 @@ import { BtCreateLegalEntityModule } from '../bt-create-legalentity/bt-create-le
     NgxSpinnerModule,
     ModalModule,
     BtCreateLegalEntityModule,
-    TypeaheadModule.forRoot(),
+    TypeaheadModule,
     RouterModule,NgSelectModule
 
   ],

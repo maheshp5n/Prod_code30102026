@@ -19,9 +19,9 @@ export class CityviewComponent implements OnInit {
   res: cityDetailsResponse = new cityDetailsResponse()
   cityres: cityDetailsResponse = new cityDetailsResponse()
   cityList: Array<cityDetailsResponse> = [];
-  @ViewChild('createCityyModel') createCityyModel: ModalDirective
-  @ViewChild('deleteLegalENtityModel') deleteLegalENtityModel: ModalDirective
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createCityyModel',{static:false}) createCityyModel: ModalDirective
+  @ViewChild('deleteLegalENtityModel',{static:false}) deleteLegalENtityModel: ModalDirective
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
   private cityName: string
   sapId: string = '';
   message: string;

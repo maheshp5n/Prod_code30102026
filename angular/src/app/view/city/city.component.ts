@@ -15,8 +15,8 @@ import { GlobalserviceService } from '../../globalservice.service';
   styleUrls: ['./city.component.css']
 })
 export class CityComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createCityModel') createCityModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
+  @ViewChild('createCityModel',{static:false}) createCityModel: ModalDirective;
 
   recentlyView: boolean = false;
   searchitem: string = '';

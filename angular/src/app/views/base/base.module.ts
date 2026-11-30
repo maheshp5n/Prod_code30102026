@@ -51,14 +51,14 @@ import { BaseRoutingModule } from './base-routing.module';
     CommonModule,
     FormsModule,
     BaseRoutingModule,
-    BsDropdownModule.forRoot(),
+    BsDropdownModule,
     TabsModule,
     CarouselModule.forRoot(),
-    CollapseModule.forRoot(),
-    PaginationModule.forRoot(),
-    PopoverModule.forRoot(),
+    CollapseModule,
+    PaginationModule,
+    PopoverModule,
     ProgressbarModule.forRoot(),
-    TooltipModule.forRoot()
+    TooltipModule
   ],
   declarations: [
     CardsComponent,

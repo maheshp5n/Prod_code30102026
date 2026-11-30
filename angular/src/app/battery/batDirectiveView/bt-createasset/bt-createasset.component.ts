@@ -22,9 +22,9 @@ import { BTasseReq, BTassetResp, BtAssetsStatus, BTProductForListResponse, BtPro
   styleUrls: ['./bt-createasset.component.css']
 })
 export class BtCreateassetComponent implements OnInit {
- @ViewChild('createProductModel') createProductModel: ModalDirective;
-  @ViewChild('accountModel') accountModel: ModalDirective;
-  @ViewChild('createSiteModel') createSiteModel: ModalDirective;
+ @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
+  @ViewChild('accountModel', { static: false }) accountModel: ModalDirective;
+  @ViewChild('createSiteModel', { static: false }) createSiteModel: ModalDirective;
 
   _isEditMode: boolean
   assetRequest: BTasseReq = new BTasseReq();

@@ -18,7 +18,7 @@ import { ButtonsRoutingModule } from './buttons-routing.module';
   imports: [
     CommonModule,
     ButtonsRoutingModule,
-    BsDropdownModule.forRoot(),
+    BsDropdownModule,
     FormsModule
   ],
   declarations: [

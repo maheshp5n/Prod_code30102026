@@ -20,7 +20,7 @@ export class CreatewccComponent implements OnInit {
 
   _isEditMode: boolean;
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   alertmeta = {
     ngClass: 'alert-success',
     message: ''

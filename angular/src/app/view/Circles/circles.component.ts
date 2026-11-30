@@ -123,10 +123,10 @@ export class CirclesComponent implements OnInit {
 
   //done
 
-  @ViewChild('createZoneModel') createZoneModel: ModalDirective;
-  @ViewChild('GradeModel') GradeModel: ModalDirective;
-  @ViewChild('createCircleModel') createCircleModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createZoneModel', { static: false }) createZoneModel: ModalDirective;
+  @ViewChild('GradeModel', { static: false }) GradeModel: ModalDirective;
+  @ViewChild('createCircleModel', { static: false }) createCircleModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   constructor(private pagefilterservice:PagefilterService,private spinner: NgxSpinnerService, private circlesService: CirclesService,
     private zoneservice:ZoneService,

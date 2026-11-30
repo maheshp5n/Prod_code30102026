@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BatJobCardQcComponent } from './bat-job-card-qc.component';
 
@@ -6,7 +6,7 @@ describe('BatJobCardQcComponent', () => {
   let component: BatJobCardQcComponent;
   let fixture: ComponentFixture<BatJobCardQcComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BatJobCardQcComponent ]
     })

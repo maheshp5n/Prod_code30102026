@@ -18,9 +18,9 @@ import { FieldValidation } from '../../../services/validation.services';
   styleUrls: ['./bat-legalentity.component.css']
 })
 export class BatLegalentityComponent implements OnInit {
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
-  @ViewChild('createLegalENtityModel') createLegalENtityModel: ModalDirective;
-  @ViewChild('changeLegalENtityModel') changeLegalENtityModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
+  @ViewChild('createLegalENtityModel', { static: false }) createLegalENtityModel: ModalDirective;
+  @ViewChild('changeLegalENtityModel', { static: false }) changeLegalENtityModel: ModalDirective;
  // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   recentlyView: boolean = false;

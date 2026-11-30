@@ -11,7 +11,7 @@ import { throttle } from 'rxjs/operators';
   styleUrls: ['./productreturnreceivedirective.component.scss']
 })
 export class ProductreturnreceivedirectiveComponent implements OnInit {
-  @ViewChild('alertModal') alertModal: ModalDirective;
+  @ViewChild('alertModal', { static: false }) alertModal: ModalDirective;
   returnOrderResponse: LpReturnOrderResponse = new LpReturnOrderResponse();
   returnOrderItem: Array<LpReturnOrderItemResponse> = [];
 

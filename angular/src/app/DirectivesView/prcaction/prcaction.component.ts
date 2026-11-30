@@ -14,7 +14,7 @@ import { PreRegCaseService } from '../../services/preregcaseservice.services';
 export class PrcactionComponent implements OnInit {
   
   popupNgClass: string = 'alert alert-danger center center-block';
-  @ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
   prcreq:PrcActionRequest=new PrcActionRequest();
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

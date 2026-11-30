@@ -33,7 +33,7 @@ export class BtProducttransferComponent implements OnInit {
   }
   @Output() onTransferDone:EventEmitter<BtProductTransferRequest> =new EventEmitter<BtProductTransferRequest>();
   @Output() onCancel:EventEmitter<string>=new EventEmitter<string>();
-  @ViewChild('alertModal')alertModal:ModalDirective;
+  @ViewChild('alertModal',{static:false})alertModal:ModalDirective;
   constructor(private _ngxSpinner:NgxSpinnerService,private _btPRequestService : BtproductrequestService,private _btTranserService:BatproducttransferService) { 
     this.dateCustomClasses = [
       { date: this.today, classes: ['bg-secondary'] }

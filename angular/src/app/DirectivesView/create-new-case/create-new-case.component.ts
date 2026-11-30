@@ -7,7 +7,7 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
   styleUrls: ['./create-new-case.component.css']
 })
 export class CreateNewCaseComponent implements OnInit {
-  @ViewChild('createNewCaseModel') createNewCaseModel:ModalDirective;
+  @ViewChild('createNewCaseModel',{static:false}) createNewCaseModel:ModalDirective;
   
 
   constructor() { }

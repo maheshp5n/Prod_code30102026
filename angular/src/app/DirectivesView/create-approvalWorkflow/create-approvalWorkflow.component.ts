@@ -67,7 +67,7 @@ export class CreateApprovalComponent implements OnInit {
       { date: this.today, classes: ['bg-secondary'] }
     ];
   }
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   userselect:boolean=false;
   _isEditMode: boolean;
   approvalRequest: ApprovalWorkflowRequest = new ApprovalWorkflowRequest();

@@ -13,7 +13,7 @@ import { caseService } from '../../services/caseService.service';
   styleUrls: ['./create-proove-of-delivery.component.scss']
 })
 export class CreateProoveOfDeliveryComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   _isEditMode: boolean
   message: string;

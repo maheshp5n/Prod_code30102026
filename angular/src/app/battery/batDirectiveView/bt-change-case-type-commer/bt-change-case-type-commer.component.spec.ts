@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BtChangeCaseTypeCommerComponent } from './bt-change-case-type-commer.component';
 
@@ -6,7 +6,7 @@ describe('BtChangeCaseTypeCommerComponent', () => {
   let component: BtChangeCaseTypeCommerComponent;
   let fixture: ComponentFixture<BtChangeCaseTypeCommerComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BtChangeCaseTypeCommerComponent ]
     })

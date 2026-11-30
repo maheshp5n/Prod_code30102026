@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CreateApprovalComponent } from './create-approvalWorkflow.component';
 
@@ -6,7 +6,7 @@ describe('CreateApprovalComponent', () => {
   let component: CreateApprovalComponent;
   let fixture: ComponentFixture<CreateApprovalComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [CreateApprovalComponent]
     })

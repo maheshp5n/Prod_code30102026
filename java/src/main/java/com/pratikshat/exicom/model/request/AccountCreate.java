@@ -6,8 +6,8 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 
 import com.pratikshat.exicom.entity.Accounts;
-import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.AddressInformation;
+import com.pratikshat.exicom.entity.EmployeeDetails;
 
 
 public class AccountCreate {

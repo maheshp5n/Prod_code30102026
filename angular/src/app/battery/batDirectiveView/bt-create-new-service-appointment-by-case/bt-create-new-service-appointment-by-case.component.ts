@@ -12,7 +12,7 @@ import { BtserviceresourseService } from '../../bat_services/btserviceresourse.s
   styleUrls: ['./bt-create-new-service-appointment-by-case.component.scss']
 })
 export class BtCreateNewServiceAppointmentByCaseComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onSecondServiceAppointmentCreated: EventEmitter<any> = new EventEmitter<any>();

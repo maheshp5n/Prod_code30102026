@@ -17,7 +17,7 @@ export class BatCircleDetailComponent implements OnInit {
 
  
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createCircleModel') createCircleModel: ModalDirective;
+  @ViewChild('createCircleModel', { static: false }) createCircleModel: ModalDirective;
 
   circleName: string;
   circle: BtCirclesResponse = new BtCirclesResponse();

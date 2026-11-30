@@ -10,9 +10,9 @@ import { NgxSpinnerService } from 'ngx-spinner';
   styleUrls: ['./deliverychallandetails.component.css']
 })
 export class deliverychallandetailsComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createNewdeliverychallan') createNewdeliverychallan: ModalDirective;
-  @ViewChild('changeStatus') changeStatus: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createNewdeliverychallan', { static: false }) createNewdeliverychallan: ModalDirective;
+  @ViewChild('changeStatus', { static: false }) changeStatus: ModalDirective;
 
   classFlagindex: number;
   classFlags: string[];

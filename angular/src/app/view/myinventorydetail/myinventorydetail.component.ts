@@ -14,9 +14,9 @@ import { Loginservices } from '../../services/login.services';
 })
 export class MyinventorydetailComponent implements OnInit {
 
-  @ViewChild('datatable')datatable:ElementRef;
+  @ViewChild('datatable',{static:false})datatable:ElementRef;
 
-  @ViewChild('newpartcodechangeWindow')newpartcodechangeWindow:ModalDirective;
+  @ViewChild('newpartcodechangeWindow',{static:false})newpartcodechangeWindow:ModalDirective;
 
   search = {
     partCode: '',

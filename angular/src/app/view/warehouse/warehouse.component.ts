@@ -42,8 +42,8 @@ export class WarehouseComponent implements OnInit {
   i: number;
   popupNgClass: string = "alert alert-danger center center-block";
 
-  @ViewChild('createWarehouseModel') createWarehouseModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createWarehouseModel', { static: false }) createWarehouseModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   constructor(private _warehouseService: WarehouseService, private spinner: NgxSpinnerService) {
   }

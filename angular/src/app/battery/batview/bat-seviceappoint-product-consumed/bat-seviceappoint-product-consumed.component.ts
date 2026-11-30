@@ -14,8 +14,8 @@ import { BTProductForListResponse } from '../../bt_model';
   styleUrls: ['./bat-seviceappoint-product-consumed.component.scss']
 })
 export class BatSeviceappointProductConsumedComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
 
   @Output()
   onProductConsumedCreated: EventEmitter<ServiceAppointmentProductConsumedRequest> = new EventEmitter<ServiceAppointmentProductConsumedRequest>();

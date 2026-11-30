@@ -20,7 +20,6 @@ import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.interceptor.WorkflowExecuter;
-
 import com.pratikshat.exicom.repository.custom.BtProductTransferRepositoryCustom;
 
 
@@ -268,6 +267,5 @@ public class BtProductTransferRepositoryCustomImpl implements BtProductTransferR
 
         return jdbc.queryForList(query,param.toArray());
     }
-
 
 }

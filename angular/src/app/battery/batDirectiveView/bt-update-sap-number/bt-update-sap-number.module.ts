@@ -20,8 +20,8 @@ import { BtUpdateSapNumberComponent } from './bt-update-sap-number.component';
     FormsModule,ReactiveFormsModule,
     ModalModule,
     NgxSpinnerModule,
-    RouterModule,BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),NgSelectModule
+    RouterModule,BsDatepickerModule,
+    TimepickerModule,NgSelectModule
   ],
   schemas:[CUSTOM_ELEMENTS_SCHEMA,NO_ERRORS_SCHEMA],
   exports:[BtUpdateSapNumberComponent],

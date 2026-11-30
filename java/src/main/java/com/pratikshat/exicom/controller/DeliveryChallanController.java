@@ -18,8 +18,8 @@ import com.pratikshat.exicom.entity.DeliveryChallanStatus;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.model.request.DeliveryChallanRequest;
 import com.pratikshat.exicom.model.response.DeliveryChallanResponse;
-import com.pratikshat.exicom.repository.DeliveryChallanStatusRepository;
 import com.pratikshat.exicom.repository.DeliveryChallanShipmentModeRepository;
+import com.pratikshat.exicom.repository.DeliveryChallanStatusRepository;
 
 @RestController
 @RequestMapping("api/deliverychallan")

@@ -15,8 +15,8 @@ import { FieldValidation } from '../../services/validation.services';
   styleUrls: ['./createparent-account.component.scss']
 })
 export class CreateparentAccountComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createCustomerModel') createCustomerModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createCustomerModel', { static: false }) createCustomerModel: ModalDirective;
 
   @Output()
   onAccountCreated: EventEmitter<AccountCreate> = new EventEmitter<AccountCreate>();

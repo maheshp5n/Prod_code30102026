@@ -31,7 +31,7 @@ export class NewProductrequestComponent implements OnInit {
   parentLocationRes: LocationResponse = new LocationResponse();
   btProductId : number;
   alertMessage = { alertClass: 'alert alert-success center center-block', alertMessage: '' };
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   avilableStockAtSource: any = {
     exicomTotalOkQuantity: 0,
     quantity_in_on_hand: 0

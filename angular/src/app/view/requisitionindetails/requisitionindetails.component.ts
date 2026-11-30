@@ -11,8 +11,8 @@ import { RequisitionService } from '../../services/requisition.services';
   styleUrls: ['./requisitionindetails.component.scss']
 })
 export class RequisitionindetailsComponent implements OnInit {
-  @ViewChild('createRequisitionModel') createRequisitionModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createRequisitionModel', { static: false }) createRequisitionModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   public message: string = '';
 

@@ -11,7 +11,8 @@ import { NgxSpinnerService, NgxSpinnerModule } from 'ngx-spinner';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { ChangePasswordService } from '../../services/change-password.service';
-import { AppBreadcrumbModule, AppAsideModule, AppFooterModule, AppHeaderModule, AppSidebarModule } from '../../coreui-angular';
+import { AppBreadcrumbModule, AppAsideModule, AppFooterModule, AppHeaderModule, AppSidebarModule } from '../../coreui-compat/coreui-compat.module';
+import { NgChartsModule } from 'ng2-charts';
 import { Loginservices } from '../../services/login.services';
 import { P403Component } from '../../p403/p403.component';
 import { SearchresultdisplayModule } from '../../DirectivesView/searchresultdisplay/searchresultdisplay.module';
@@ -33,6 +34,7 @@ import { UsernoteComponent } from './usernote/usernote.component';
     AppSidebarModule,
     BsDropdownModule,
     TabsModule,
+    NgChartsModule,
     SearchresultdisplayModule,
     RecursiveSearchModule
   ],

@@ -14,8 +14,8 @@ import { RouterModule } from '@angular/router';
     CommonModule,
     FormsModule,
     ModalModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
     NgxSpinnerModule,
     RouterModule
   ],

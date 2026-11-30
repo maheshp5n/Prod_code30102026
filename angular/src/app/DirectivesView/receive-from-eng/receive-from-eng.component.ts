@@ -15,8 +15,8 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./receive-from-eng.component.scss']
 })
 export class ReceiveFromEngComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createServiceResourceModel') createServiceResourceModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createServiceResourceModel', { static: false }) createServiceResourceModel: ModalDirective;
 
   @Output()
   onReceiveFromEngCreated: EventEmitter<BRCRepairInventoryReceiveItemRequest> = new EventEmitter<BRCRepairInventoryReceiveItemRequest>();

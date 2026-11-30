@@ -15,8 +15,8 @@ import { PagefilterService } from '../../services/pagefilterservice';
   styleUrls: ['./ssa.component.scss']
 })
 export class SsaComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createSSAModel') createSSAModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
+  @ViewChild('createSSAModel',{static:false}) createSSAModel: ModalDirective;
 
   recentlyView: boolean = true;
   searchitem: string = '';

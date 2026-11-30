@@ -1,11 +1,5 @@
 package com.pratikshat.exicom.entity;
 
-import com.pratikshat.exicom.entity.EmployeeDetails;
-import com.pratikshat.exicom.entity.OldPresist;
-import com.pratikshat.exicom.entity.ServiceOrderItem;
-import com.pratikshat.exicom.entity.ServiceOrderItemReceive;
-import com.pratikshat.exicom.entity.ServiceRecource;
-import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 import java.io.Serializable;
 import java.util.Date;
 import javax.persistence.Entity;
@@ -17,6 +11,13 @@ import javax.persistence.OneToOne;
 import javax.persistence.PostLoad;
 import javax.persistence.Transient;
 import org.apache.commons.lang.SerializationUtils;
+
+import com.pratikshat.exicom.entity.EmployeeDetails;
+import com.pratikshat.exicom.entity.OldPresist;
+import com.pratikshat.exicom.entity.ServiceOrderItem;
+import com.pratikshat.exicom.entity.ServiceOrderItemReceive;
+import com.pratikshat.exicom.entity.ServiceRecource;
+import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
 @EntityListeners({ObjectAuditListener.class})

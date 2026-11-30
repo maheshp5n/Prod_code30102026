@@ -6,11 +6,11 @@
   border-bottom-width: 1px;
 }
 .table th{
-  color: rgba(0,0,0,.8);
+  color: #ffffff;
 }
 
 .table thead{
-  background-color: rgb(248, 245, 245);
+  background-color: #0f172a;
 }
 
 
@@ -166,6 +166,67 @@ a:hover {
   left: .4rem;
   content: '✓';
   font-weight: 800;
+}
+
+.card {
+  background-color: #ffffff !important;
+  color: #1f2937;
+}
+
+.card-header {
+  background: #eef3fb !important;
+  color: #1f2937 !important;
+}
+
+.card-header td,
+.card-header span {
+  color: #1f2937;
+}
+
+.card-header .btn-group > span[dropdownToggle] {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  color: #1f2937;
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+}
+
+.card-header .btn-group > span[dropdownToggle] span {
+  color: #1f2937;
+}
+
+.card-header input.form-control,
+.card-header select.form-control {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  height: 46px;
+}
+
+.card-body,
+.card-body .row,
+.card-body p {
+  color: #1f2937;
+}
+
+.wrap table.head th {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #dbe4ef;
+  padding: 8px;
+}
+
+.wrap tr td {
+  background-color: #ffffff;
+  color: #1f2937;
+  border-color: #dbe4ef;
+  padding: 8px;
+}
+
+.previous {
+  background-color: #e0f2fe;
+  color: #075985;
 }
 
  

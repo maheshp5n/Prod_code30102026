@@ -175,8 +175,8 @@ dateCustomClasses: DatepickerDateCustomClasses[];
   recentlyView: boolean;
   _cFlag: string;
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createNewQuote') createNewQuote: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createNewQuote', { static: false }) createNewQuote: ModalDirective;
 
   dropdownHeading: string = 'All';
   ngClassAll: string = 'dropdown-item';

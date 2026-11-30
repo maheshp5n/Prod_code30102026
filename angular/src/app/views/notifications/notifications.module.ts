@@ -19,8 +19,8 @@ import { NotificationsRoutingModule } from './notifications-routing.module';
   imports: [
     CommonModule,
     NotificationsRoutingModule,
-    AlertModule.forRoot(),
-    ModalModule.forRoot()
+    AlertModule,
+    ModalModule
   ],
   declarations: [
     AlertsComponent,

@@ -16,8 +16,8 @@ import { ChangeCasetypeCommerComponent } from './change-casetype-commer.componen
       CommonModule,
       FormsModule,
       ModalModule,
-      NgxSpinnerModule, BsDatepickerModule.forRoot(),
-      TimepickerModule.forRoot(),
+      NgxSpinnerModule, BsDatepickerModule,
+      TimepickerModule,
       RouterModule,NgSelectModule
   
     ],

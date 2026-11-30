@@ -2,27 +2,14 @@ package com.pratikshat.exicom.controller;
 
 import java.io.IOException;
 import java.text.ParseException;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
-
-import javax.servlet.http.HttpServletResponse;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.pratikshat.exicom.annotation.CurrentUser;
-
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.entity.ProductTransferEwaybill;
 import com.pratikshat.exicom.exception.BadRequestException;
@@ -33,6 +20,26 @@ import com.pratikshat.exicom.services.BtProductTransferItemService;
 import com.pratikshat.exicom.services.BtProductTransferService;
 import com.pratikshat.exicom.services.ProductTransferEwaybillService;
 
+import org.springframework.http.HttpStatus;
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.http.HttpStatus;
+
+
+import javax.servlet.http.HttpServletResponse;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -54,6 +61,7 @@ public class BtProductTransferController {
 	private ProductTransferEwaybillService productTransferEwaybillService;
 
 
+	
 	@GetMapping
 	public Page<Map<String,Object>> getPageDetails(Pageable page,@CurrentUser LoginUser user) throws BadRequestException,UnauthoriseException{
 		return dbProductTransfer.getPage(page, user);
@@ -103,11 +111,13 @@ public class BtProductTransferController {
 	public List<Map<String,Object>> getAdvanceSearch(@RequestParam Map<String,Object> request,@CurrentUser LoginUser user) throws BadRequestException,UnauthoriseException{
 		return dbProductTransfer.advanceSearch(request, user);
 	}
+	
 
 	@GetMapping("{id}/items/advancesearch")
 	public List<Map<String,Object>> getItemAdvanceSearch(@PathVariable("id")Long productTransferId,@RequestParam Map<String,Object> request,@CurrentUser LoginUser user) throws BadRequestException,UnauthoriseException{
 		return dbProductTransferItem.advanceSearchOfItemByproduct(productTransferId,request,user);
 	}
+
 	
 	@PostMapping("{ptId}/ewaybill")
 	public ResponseEntity<?> uploadEwaybill(
@@ -142,5 +152,8 @@ public class BtProductTransferController {
 		return productTransferEwaybillService.getByProdId(ptNum);
 		
 	}
+	
 
+	
+	
 }

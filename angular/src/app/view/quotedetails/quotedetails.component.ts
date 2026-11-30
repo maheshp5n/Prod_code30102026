@@ -22,18 +22,18 @@ import { AngularEditorConfig } from '@kolkov/angular-editor';
   styleUrls: ['./quotedetails.component.css']
 })
 export class QuotedetailsComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createNewQuote') createNewQuote: ModalDirective;
-  @ViewChild('changeStatus') changeStatus: ModalDirective;
-  @ViewChild('createaddProductModel') createaddProductModel: ModalDirective;
-  @ViewChild('editQuoteLineItemModel') editQuoteLineItemModel: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup: ModalDirective;
-  @ViewChild('showPreviewModel') showPreviewModel: ModalDirective;
-  @ViewChild('sendMail') sendMail: ModalDirective;
-  @ViewChild('searchResult') searchResult: ModalDirective;
-  @ViewChild('submitApprovelModel') submitApprovelModel:ModalDirective
-  @ViewChild('workOrderForQuoteModel') workOrderForQuoteModel:ModalDirective;
-  
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createNewQuote', { static: false }) createNewQuote: ModalDirective;
+  @ViewChild('changeStatus', { static: false }) changeStatus: ModalDirective;
+  @ViewChild('createaddProductModel', { static: false }) createaddProductModel: ModalDirective;
+  @ViewChild('editQuoteLineItemModel', { static: false }) editQuoteLineItemModel: ModalDirective;
+  @ViewChild('confirmationPopup', { static: false }) confirmationPopup: ModalDirective;
+  @ViewChild('showPreviewModel', { static: false }) showPreviewModel: ModalDirective;
+  @ViewChild('sendMail', { static: false }) sendMail: ModalDirective;
+  @ViewChild('searchResult', { static: false }) searchResult: ModalDirective;
+  @ViewChild('submitApprovelModel', { static: false }) submitApprovelModel: ModalDirective
+  @ViewChild('workOrderForQuoteModel', { static: false }) workOrderForQuoteModel: ModalDirective;
+
   fileList: string[] = [];
   formData = new FormData();
   uploadFilesLength: number;
@@ -83,12 +83,12 @@ export class QuotedetailsComponent implements OnInit {
   totalQuote: number;
   _cFlag: string;
   popupNgClass: string = 'alert alert-danger center center-block';
-  approvalHistoryList: Array<ToBeApprovedHistoryResponse>=[];
+  approvalHistoryList: Array<ToBeApprovedHistoryResponse> = [];
   objectName: string = 'Quote';
   imageUrl: any;
   fileName: string;
-  emailList:Array<MailResponse>=[];
-  approvalmessage:string='Confirm for Submission';
+  emailList: Array<MailResponse> = [];
+  approvalmessage: string = 'Confirm for Submission';
   infoDisplay = {
     angleIcon: 'fa fa-angle-down',
     open: true
@@ -115,7 +115,7 @@ export class QuotedetailsComponent implements OnInit {
   };
 
   actionHistoryObjectAndId: ActionHistoryObjectAndId = new ActionHistoryObjectAndId();
-  constructor(private loginservice: Loginservices,private _expenseManagementService: ExpenseManagementService, private spinner: NgxSpinnerService,
+  constructor(private loginservice: Loginservices, private _expenseManagementService: ExpenseManagementService, private spinner: NgxSpinnerService,
     private _activatedRoute: ActivatedRoute, private _pdfService: PdfServiceService,
     private _quoteService: QuoteService, private loginService: Loginservices, private _approvalHistoryService: ApprovalHistoryService) {
     this._activatedRoute.params.subscribe(pram => {
@@ -139,7 +139,7 @@ export class QuotedetailsComponent implements OnInit {
     this.getLoggedInUser();
 
   }
-  loginData:any;
+  loginData: any;
   getLoggedInUser() {
     this.loginData = this.loginservice.getLoggedInUser();
     this.quoteRequest.businessDomainId = this.loginData.emptype['businessDomainId'];
@@ -253,24 +253,24 @@ export class QuotedetailsComponent implements OnInit {
   //   });
   //   this.isQuoteCreatedOver = false;
   // }
-caseManualId
-oppoId
+  caseManualId
+  oppoId
   onClickEdit() {
     this.spinner.show();
     this._quoteService.getQuoteDetails(this.quoteId).subscribe(data => {
       this.spinner.hide();
       this.loginData = this.loginservice.getLoggedInUser();
       this.quoteResponse.businessDomainId = this.loginData.emptype['businessDomainId'];
-      this.quoteRequest.businessDomainId=this.quoteResponse.businessDomainId;
+      this.quoteRequest.businessDomainId = this.quoteResponse.businessDomainId;
       this.quoteRequest = data;
-      this.caseManualId=data.caseNumber;
+      this.caseManualId = data.caseNumber;
       this.oppoId = data.oppertunityManualId;
       this.isEditMode = true;
       this.heading = this.EDIT_Quote_HEADING;
       this.createNewQuote.show();
-    },error=>{
+    }, error => {
       this.spinner.hide();
-      this.message=error.message;
+      this.message = error.message;
       this.popupSuccessModel.show();
     });
   }
@@ -311,7 +311,7 @@ oppoId
       this.quoteResponse = data;
 
       this.quoteRequest = this.quoteResponse;
-      
+
       this.syncing = data.syncing;
       this.approved = data.approved;
       this.businessDomainId = data.businessDomainId;
@@ -450,7 +450,7 @@ oppoId
       this._quoteService.stopSyncQuoteWithOppertunity(this.quoteId, 2).subscribe(data => {
         this.quoteResponse.syncing = data;
         this._onQuoteCreated(this.quoteResponse);
-        
+
         this.spinner.hide();
         this.message = 'Sync. Stoped Successfully';
         this.popupNgClass = 'alert alert-success center center-block'
@@ -464,13 +464,13 @@ oppoId
     } else {
       this._quoteService.syncQuoteWithOppertunity(this.quoteId, 2).subscribe(data => {
         this.quoteResponse.syncing = data;
-        if(data==true){
+        if (data == true) {
           this.getEmails();
           this.getQuoteDetails();
           this.getApprovalHistoryList();
           this.getFileList('Quote', this.quoteId);
           this.getQuoteLineItems(this.quoteId, this.sortColumnNameQuoteLineItems, this.sortOrderQuoteLineItems);
-  
+
         }
         this._onQuoteCreated(this.quoteResponse);
         this.spinner.hide();
@@ -516,7 +516,7 @@ oppoId
     if (this.popupNgClass === 'alert alert-success center center-block') {
       this.createaddProductModel.hide();
       this.editQuoteLineItemModel.hide();
-    
+
     }
   }
 
@@ -663,92 +663,93 @@ oppoId
     translate: 'no',
     defaultParagraphSeparator: 'p',
     defaultFontName: 'Arial',
-    };
-  yesQuote:boolean;
-    onClickSSumitApproval(){
-   this.yesQuote=true;
-      this.submitApprovelModel.show();
-    }
-    onSubmitted($event){
+  };
+  yesQuote: boolean;
+  onClickSSumitApproval() {
+    this.yesQuote = true;
+    this.submitApprovelModel.show();
+  }
+  onSubmitted($event) {
+    this.getEmails();
+    this.getQuoteDetails();
+    this.getApprovalHistoryList();
+    this.getFileList('Quote', this.quoteId);
+    this.getQuoteLineItems(this.quoteId, this.sortColumnNameQuoteLineItems, this.sortOrderQuoteLineItems);
+
+  }
+  noRequestFor() {
+    this.submitApprovelModel.hide();
+  }
+  yesRequestForSA() {
+    this.spinner.show();
+    console.log(this.quoteId)
+    this._quoteService.postsubmitforapproval(this.quoteId).subscribe(data => {
       this.getEmails();
       this.getQuoteDetails();
       this.getApprovalHistoryList();
       this.getFileList('Quote', this.quoteId);
       this.getQuoteLineItems(this.quoteId, this.sortColumnNameQuoteLineItems, this.sortOrderQuoteLineItems);
 
-    }
-    noRequestFor(){
+      this.spinner.hide();
       this.submitApprovelModel.hide();
-    }
-    yesRequestForSA(){
-      this.spinner.show();
-      console.log(this.quoteId)
-      this._quoteService.postsubmitforapproval(this.quoteId).subscribe(data=>{
-        this.getEmails();
-        this.getQuoteDetails();
-        this.getApprovalHistoryList();
-        this.getFileList('Quote', this.quoteId);
-        this.getQuoteLineItems(this.quoteId, this.sortColumnNameQuoteLineItems, this.sortOrderQuoteLineItems);
+      this.message = 'Submit successfully';
+      this.popupNgClass = 'alert alert-success center center-block';
+      this.popupSuccessModel.show();
 
-        this.spinner.hide();
-        this.submitApprovelModel.hide();
-        this.message='Submit successfully';
-        this.popupNgClass='alert alert-success center center-block';
-        this.popupSuccessModel.show();
-        
-      },error=>{
-        this.popupNgClass='alert alert-danger center center-block';
-        this.spinner.hide();
-        this.message=error.error.message;
-        this.popupSuccessModel.show();
+    }, error => {
+      this.popupNgClass = 'alert alert-danger center center-block';
+      this.spinner.hide();
+      this.message = error.error.message;
+      this.popupSuccessModel.show();
 
-      })
-    }
-    noRequestForSA(){
-      this.submitApprovelModel.hide();
-    }
-    
-    workOrderRequest:WorkOrderRequest=new WorkOrderRequest()
-    QuteId:number;
-    addWorkOrder(){
-      // this.quotePdfHeaderAndFooterResponse.id=this.workOrderRequest.quoteId;
-      this.isEditMode=true;
-      this.heading='Add Work Order';
-     this.QuteId=this.quoteId;
-      this.workOrderForQuoteModel.show();
-    }
-    workOrdercancelData(){
-      this.workOrderForQuoteModel.hide();
-     this.workOrderRequest=new WorkOrderRequest();
-    }
-    onworkOrderCreated($event:QuoteResponse){
-      this.quoteResponse=$event;
-      // this.quoteTemplate=$event;
-      this.getEmails();
-      this.getQuoteDetails();
-      this.getApprovalHistoryList();
-      this.getFileList('Quote', this.quoteId);
-      this.getQuoteLineItems(this.quoteId, this.sortColumnNameQuoteLineItems, this.sortOrderQuoteLineItems);
+    })
+  }
+  noRequestForSA() {
+    this.submitApprovelModel.hide();
+  }
 
-    }
-    emailFileName:any;
-    path:any
-    
-    getEmails(){
-      this.spinner.show();
-      this._quoteService.getMailList(this.quoteId).subscribe(data=>{
-        this.emailList=data;
-      data.forEach(e=>{
-        this.path= e.attachemt;
+  workOrderRequest: WorkOrderRequest = new WorkOrderRequest()
+  QuteId: number;
+  addWorkOrder() {
+    // this.quotePdfHeaderAndFooterResponse.id=this.workOrderRequest.quoteId;
+    this.isEditMode = true;
+    this.heading = 'Add Work Order';
+    this.QuteId = this.quoteId;
+    this.workOrderForQuoteModel.show();
+  }
+  workOrdercancelData() {
+    this.workOrderForQuoteModel.hide();
+    this.workOrderRequest = new WorkOrderRequest();
+  }
+  onworkOrderCreated($event: QuoteResponse) {
+    this.quoteResponse = $event;
+    // this.quoteTemplate=$event;
+    this.getEmails();
+    this.getQuoteDetails();
+    this.getApprovalHistoryList();
+    this.getFileList('Quote', this.quoteId);
+    this.getQuoteLineItems(this.quoteId, this.sortColumnNameQuoteLineItems, this.sortOrderQuoteLineItems);
+
+  }
+  emailFileName: any;
+  path: any
+
+  getEmails() {
+    this.spinner.show();
+    this._quoteService.getMailList(this.quoteId).subscribe(data => {
+      this.emailList = data;
+      data.forEach(e => {
+        this.path = e.attachemt;
       })
       const regexPath = /^(.*[\\\/])(.*)$/;
       const match = regexPath.exec(this.path);
-      if (match !== null) {  const filePath = match[1];
-          const fileName = match[2];
-          this.emailFileName=fileName;
+      if (match !== null) {
+        const filePath = match[1];
+        const fileName = match[2];
+        this.emailFileName = fileName;
       }
-        this.spinner.hide()
-      })
-    }
- 
+      this.spinner.hide()
+    })
+  }
+
 }

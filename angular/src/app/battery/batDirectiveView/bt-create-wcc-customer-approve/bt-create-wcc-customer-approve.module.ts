@@ -20,8 +20,8 @@ import { Loginservices } from '../../../services/login.services';
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    RouterModule,NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,
     TooltipModule,ReactiveFormsModule,PdfViewerModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

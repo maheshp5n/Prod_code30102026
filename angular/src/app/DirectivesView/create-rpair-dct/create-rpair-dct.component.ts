@@ -18,7 +18,7 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./create-rpair-dct.component.scss']
 })
 export class CreateRpairDCTComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   assetList: Array<AssetsForList> = [];
   _productList: Array<ProductsForList> = [];
   dctreq = new DCTRepairRequest();

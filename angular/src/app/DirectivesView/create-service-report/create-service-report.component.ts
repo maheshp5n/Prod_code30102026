@@ -11,7 +11,7 @@ import { ServiceReportService } from '../../services/servicereport.services';
   styleUrls: ['./create-service-report.component.scss']
 })
 export class CreateServiceReportComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   _isEditMode: boolean
   assetResponse: AssetsResponse = new AssetsResponse();

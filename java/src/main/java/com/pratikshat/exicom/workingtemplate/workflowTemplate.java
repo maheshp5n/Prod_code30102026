@@ -7,12 +7,10 @@ import java.util.List;
 
 import javax.persistence.EntityManager;
 
-
-import com.pratikshat.exicom.entity.LoginUser;
+import com.pratikshat.exicom.entity.*;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.interceptor.BeanUtil;
-import com.pratikshat.exicom.entity.*;
 import com.pratikshat.exicom.utils.*;
 public class workflowTemplate {
 

@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CreateassetComponent } from './createasset.component';
 
@@ -6,7 +6,7 @@ describe('CreateassetComponent', () => {
   let component: CreateassetComponent;
   let fixture: ComponentFixture<CreateassetComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ CreateassetComponent ]
     })

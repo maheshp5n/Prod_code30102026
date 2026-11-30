@@ -14,7 +14,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 export class UpdateSapNumberComponent implements OnInit {
   _isEditMode: boolean;
   invoiceId: number;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   @Input()
   set isEditMode(isEditMode: boolean) {
     this._isEditMode = isEditMode;

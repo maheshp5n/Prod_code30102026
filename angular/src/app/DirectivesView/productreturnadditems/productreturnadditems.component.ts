@@ -30,7 +30,7 @@ export class ProductreturnadditemsComponent implements OnInit {
   @Output()
   ItemAdded: EventEmitter<any> = new EventEmitter();
 
-  @ViewChild('addItem') addItem: ModalDirective;
+  @ViewChild('addItem', { static: false }) addItem: ModalDirective;
 
   constructor(
     private _location: LocationService,

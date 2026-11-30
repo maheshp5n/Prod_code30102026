@@ -22,9 +22,8 @@
           [datasets]="lineChart1Data"
           [labels]="lineChart1Labels"
           [options]="lineChart1Options"
-          [colors]="lineChart1Colours"
           [legend]="lineChart1Legend"
-          [chartType]="lineChart1Type"></canvas>
+          [type]="lineChart1Type"></canvas>
         </div>
       </div>
     </div><!--/.col-->
@@ -42,9 +41,8 @@
           [datasets]="lineChart2Data"
           [labels]="lineChart2Labels"
           [options]="lineChart2Options"
-          [colors]="lineChart2Colours"
           [legend]="lineChart2Legend"
-          [chartType]="lineChart2Type"></canvas>
+          [type]="lineChart2Type"></canvas>
         </div>
       </div>
     </div><!--/.col-->
@@ -69,9 +67,8 @@
           [datasets]="lineChart3Data"
           [labels]="lineChart3Labels"
           [options]="lineChart3Options"
-          [colors]="lineChart3Colours"
           [legend]="lineChart3Legend"
-          [chartType]="lineChart3Type"></canvas>
+          [type]="lineChart3Type"></canvas>
         </div>
       </div>
     </div><!--/.col-->
@@ -96,9 +93,8 @@
           [datasets]="barChart1Data"
           [labels]="barChart1Labels"
           [options]="barChart1Options"
-          [colors]="barChart1Colours"
           [legend]="barChart1Legend"
-          [chartType]="barChart1Type"></canvas>
+          [type]="barChart1Type"></canvas>
         </div>
       </div>
     </div><!--/.col-->
@@ -124,18 +120,16 @@
             [datasets]="lineChart4Data"
             [labels]="lineChart4Labels"
             [options]="lineChart4Options"
-            [colors]="lineChart4Colours"
             [legend]="lineChart4Legend"
-            [chartType]="lineChart4Type"></canvas>
+            [type]="lineChart4Type"></canvas>
           </div>
           <div class="chart-wrapper" style="height:38px;">
             <canvas baseChart class="chart"
             [datasets]="barChart2Data"
             [labels]="barChart2Labels"
             [options]="barChart2Options"
-            [colors]="barChart2Colours"
             [legend]="barChart2Legend"
-            [chartType]="barChart2Type"></canvas>
+            [type]="barChart2Type"></canvas>
           </div>
         </div>
       </div>
@@ -160,18 +154,16 @@
             [datasets]="lineChart4Data"
             [labels]="lineChart4Labels"
             [options]="lineChart4Options"
-            [colors]="lineChart4Colours"
             [legend]="lineChart4Legend"
-            [chartType]="lineChart4Type"></canvas>
+            [type]="lineChart4Type"></canvas>
           </div>
           <div class="chart-wrapper" style="height:38px;">
             <canvas baseChart class="chart"
             [datasets]="barChart2Data"
             [labels]="barChart2Labels"
             [options]="barChart2Options"
-            [colors]="barChart2Colours"
             [legend]="barChart2Legend"
-            [chartType]="barChart2Type"></canvas>
+            [type]="barChart2Type"></canvas>
           </div>
         </div>
       </div>
@@ -196,18 +188,16 @@
             [datasets]="lineChart4Data"
             [labels]="lineChart4Labels"
             [options]="lineChart4Options"
-            [colors]="lineChart4Colours"
             [legend]="lineChart4Legend"
-            [chartType]="lineChart4Type"></canvas>
+            [type]="lineChart4Type"></canvas>
           </div>
           <div class="chart-wrapper" style="height:38px;">
             <canvas baseChart class="chart"
             [datasets]="barChart2Data"
             [labels]="barChart2Labels"
             [options]="barChart2Options"
-            [colors]="barChart2Colours"
             [legend]="barChart2Legend"
-            [chartType]="barChart2Type"></canvas>
+            [type]="barChart2Type"></canvas>
           </div>
         </div>
       </div>
@@ -232,18 +222,16 @@
             [datasets]="lineChart4Data"
             [labels]="lineChart4Labels"
             [options]="lineChart4Options"
-            [colors]="lineChart4Colours"
             [legend]="lineChart4Legend"
-            [chartType]="lineChart4Type"></canvas>
+            [type]="lineChart4Type"></canvas>
           </div>
           <div class="chart-wrapper" style="height:38px;">
             <canvas baseChart class="chart"
             [datasets]="barChart2Data"
             [labels]="barChart2Labels"
             [options]="barChart2Options"
-            [colors]="barChart2Colours"
             [legend]="barChart2Legend"
-            [chartType]="barChart2Type"></canvas>
+            [type]="barChart2Type"></canvas>
           </div>
         </div>
       </div>
@@ -360,12 +348,11 @@
           <div class="h2 py-3">1,123</div>
           <div class="chart-wrapper mx-auto" style="height:40px;width:80px;">
             <canvas baseChart class="chart"
-            [datasets]="barChart3Data"
+            [datasets]="barChart3DataPrimary"
             [labels]="barChart3Labels"
             [options]="barChart3Options"
-            [colors]="barChart3Primary"
             [legend]="barChart3Legend"
-            [chartType]="barChart3Type"></canvas>
+            [type]="barChart3Type"></canvas>
           </div>
         </div>
       </div>
@@ -377,12 +364,11 @@
           <div class="h2 py-3">1,123</div>
           <div class="chart-wrapper mx-auto" style="height:40px;width:80px;">
             <canvas baseChart class="chart"
-            [datasets]="barChart3Data"
+            [datasets]="barChart3DataDanger"
             [labels]="barChart3Labels"
             [options]="barChart3Options"
-            [colors]="barChart3Danger"
             [legend]="barChart3Legend"
-            [chartType]="barChart3Type"></canvas>
+            [type]="barChart3Type"></canvas>
           </div>
         </div>
       </div>
@@ -394,12 +380,11 @@
           <div class="h2 py-3">1,123</div>
           <div class="chart-wrapper mx-auto" style="height:40px;width:80px;">
             <canvas baseChart class="chart"
-            [datasets]="barChart3Data"
+            [datasets]="barChart3DataSuccess"
             [labels]="barChart3Labels"
             [options]="barChart3Options"
-            [colors]="barChart3Success"
             [legend]="barChart3Legend"
-            [chartType]="barChart3Type"></canvas>
+            [type]="barChart3Type"></canvas>
           </div>
         </div>
       </div>
@@ -411,12 +396,11 @@
           <div class="h2 py-3">1,123</div>
           <div class="chart-wrapper mx-auto" style="height:40px;width:80px;">
             <canvas baseChart class="chart"
-            [datasets]="lineChart5Data"
+            [datasets]="lineChart5DataInfo"
             [labels]="lineChart5Labels"
             [options]="lineChart5Options"
-            [colors]="lineChart5Info"
             [legend]="lineChart5Legend"
-            [chartType]="lineChart5Type"></canvas>
+            [type]="lineChart5Type"></canvas>
           </div>
         </div>
       </div>
@@ -428,12 +412,11 @@
           <div class="h2 py-3">1,123</div>
           <div class="chart-wrapper mx-auto" style="height:40px;width:80px;">
             <canvas baseChart class="chart"
-            [datasets]="lineChart5Data"
+            [datasets]="lineChart5DataSuccess"
             [labels]="lineChart5Labels"
             [options]="lineChart5Options"
-            [colors]="lineChart5Success"
             [legend]="lineChart5Legend"
-            [chartType]="lineChart5Type"></canvas>
+            [type]="lineChart5Type"></canvas>
           </div>
         </div>
       </div>
@@ -445,12 +428,11 @@
           <div class="h2 py-3">1,123</div>
           <div class="chart-wrapper mx-auto" style="height:40px;width:80px;">
             <canvas baseChart class="chart"
-            [datasets]="lineChart5Data"
+            [datasets]="lineChart5DataWarning"
             [labels]="lineChart5Labels"
             [options]="lineChart5Options"
-            [colors]="lineChart5Warning"
             [legend]="lineChart5Legend"
-            [chartType]="lineChart5Type"></canvas>
+            [type]="lineChart5Type"></canvas>
           </div>
         </div>
       </div>

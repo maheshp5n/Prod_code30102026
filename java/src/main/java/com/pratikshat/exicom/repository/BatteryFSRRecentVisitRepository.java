@@ -1,9 +1,9 @@
 package com.pratikshat.exicom.repository;
 
-import com.pratikshat.exicom.entity.BatteryFSRRecentVisit;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+import com.pratikshat.exicom.entity.BatteryFSRRecentVisit;
 
 @Repository
 public interface BatteryFSRRecentVisitRepository extends JpaRepository<BatteryFSRRecentVisit,Long> {

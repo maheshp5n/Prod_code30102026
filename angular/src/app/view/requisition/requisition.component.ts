@@ -11,8 +11,8 @@ import { RequisitionService } from '../../services/requisition.services';
 })
 export class RequisitionComponent implements OnInit {
   public message: string = '';
-  @ViewChild('createRequisitionModel') createRequisitionModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createRequisitionModel', { static: false }) createRequisitionModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   requisitionResponse: RequisitionResponse = new RequisitionResponse
   requisitionList: Array<RequisitionResponse> = [];

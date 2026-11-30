@@ -13,8 +13,8 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./bulkupload.component.scss']
 })
 export class BulkuploadComponent implements OnInit {
-  @ViewChild('createCaseModel') createCaseModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
+  @ViewChild('createCaseModel', { static: false }) createCaseModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
    res: CaseResponse = new CaseResponse();
    req: CaseRequest = new CaseRequest();
    AllCase: Array<CaseResponse> = [];

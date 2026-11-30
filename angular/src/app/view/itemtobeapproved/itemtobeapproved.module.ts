@@ -21,7 +21,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
     AlertModule,
     FormsModule,
     NgSelectModule,
-    PaginationModule,BsDatepickerModule.forRoot()
+    PaginationModule,BsDatepickerModule
   ],
   providers:[NgxSpinnerService,DatePipe]
 })

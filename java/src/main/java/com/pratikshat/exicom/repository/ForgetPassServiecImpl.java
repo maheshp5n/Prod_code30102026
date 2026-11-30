@@ -1,5 +1,7 @@
 package com.pratikshat.exicom.repository;
 
+import static com.pratikshat.exicom.config.MiscellaneousUtils.*;
+
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -28,8 +30,6 @@ import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.utils.Mailer;
 import com.pratikshat.exicom.utils.SmsNotifier;
-
-import static com.pratikshat.exicom.config.MiscellaneousUtils.*;
 public class ForgetPassServiecImpl implements ForgetPassServiec {
 	
 	@PersistenceContext

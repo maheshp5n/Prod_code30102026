@@ -10,7 +10,7 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./create-managecomponent.component.scss']
 })
 export class CreateManagecomponentComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   _isEditMode: boolean
   assetResponse: AssetsResponse = new AssetsResponse();

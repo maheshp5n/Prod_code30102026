@@ -23,8 +23,8 @@ import { BtaccountService } from '../../bat_services/btaccount.service';
     FormsModule,
     ModalModule,NgxSpinnerModule,
     RouterModule,NgSelectModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),BtCreateSitemodule,BtCreateProductModule,
+    BsDatepickerModule,
+    TimepickerModule,BtCreateSitemodule,BtCreateProductModule,
     BTCreateaccountModule
   ],
   declarations: [BtCreateassetComponent],

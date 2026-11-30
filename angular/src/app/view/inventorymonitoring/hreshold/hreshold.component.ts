@@ -42,8 +42,8 @@ export class HresholdComponent implements OnInit {
     message:''
   }
   indiname:string='';
-  @ViewChild('alertWindows')alertWindows:ModalDirective;
-  @ViewChild('resetwindows')resetwindows:ModalDirective;
+  @ViewChild('alertWindows',{static:false})alertWindows:ModalDirective;
+  @ViewChild('resetwindows',{static:false})resetwindows:ModalDirective;
   constructor(private _locationservice:LocationService,private _ngxservice:NgxSpinnerService,private _activatedRoute:ActivatedRoute,private _productservice:ProductsService) {
     this._activatedRoute.params.subscribe(pram=>{
       this.locationId=pram['id'];

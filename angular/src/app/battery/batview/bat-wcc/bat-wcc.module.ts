@@ -25,7 +25,7 @@ import { BatcreateWCCModule } from "../../batDirectiveView/bt-create-wcc/bt-crea
     NgxSpinnerModule,
     PopupSuccessModule,
     BatcreateWCCModule,
-    OrderModule, PopoverModule.forRoot()
+    OrderModule, PopoverModule
   ],
   declarations: [BatWccComponent],
   providers: [WarehouseService, NgxSpinnerService,Loginservices,WCCService],

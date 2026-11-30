@@ -12,7 +12,7 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
   styleUrls: ['./add-approvel-line-item.component.scss']
 })
 export class AddApprovelLineItemComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel :ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel :ModalDirective;
 itemAddReq:ApprovalStepRequest=new ApprovalStepRequest();
 _isEditMode: boolean;
 popupNgClass:string='alert alert-danger center center-block';

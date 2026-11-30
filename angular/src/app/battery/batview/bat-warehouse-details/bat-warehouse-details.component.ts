@@ -22,10 +22,10 @@ export class BatWarehouseDetailsComponent implements OnInit {
 
  //@ViewChild('creatLocation', { static: false }) creatLocation: ModalDirective;
 //  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
- @ViewChild('mslRequest') mslRequest: ModalDirective;
+ @ViewChild('mslRequest', { static: false }) mslRequest: ModalDirective;
 //  @ViewChild('productRequestModal', { static: false }) productRequestModal: ModalDirective;
- @ViewChild('btProductReturn') btProductReturn: ModalDirective;
- @ViewChild('editLocation') editLocation: ModalDirective;
+ @ViewChild('btProductReturn', { static: false }) btProductReturn: ModalDirective;
+ @ViewChild('editLocation', { static: false }) editLocation: ModalDirective;
 
  response: LocationResponse = new LocationResponse()
  ngClassDetails: string = 'active';

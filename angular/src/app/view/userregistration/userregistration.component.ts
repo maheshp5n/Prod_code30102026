@@ -121,11 +121,11 @@ export class UserregistrationComponent implements OnInit {
   objectAccess: Array<ObjectAccessResponse> = [];
   resetPassword: ResetpasswordRequest = new ResetpasswordRequest();
 
-  @ViewChild('createUserModal') createUserModal: ModalDirective;
-  @ViewChild('alertModal') alertModal: ModalDirective;
-  @ViewChild('createlocationModal') createlocationModal: ModalDirective;
-  @ViewChild('userResetPassword') userResetPassword: ModalDirective;
-  @ViewChild('accountdisablemodel') accountdisablemodel: ModalDirective;
+  @ViewChild('createUserModal', { static: false }) createUserModal: ModalDirective;
+  @ViewChild('alertModal', { static: false }) alertModal: ModalDirective;
+  @ViewChild('createlocationModal', { static: false }) createlocationModal: ModalDirective;
+  @ViewChild('userResetPassword', { static: false }) userResetPassword: ModalDirective;
+  @ViewChild('accountdisablemodel', { static: false }) accountdisablemodel: ModalDirective;
   _cFlag: string;
   constructor(private spinner: NgxSpinnerService,
     private _loginService: Loginservices,

@@ -18,7 +18,7 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
     FormsModule,
     BatteryFSRCBMSLiLonbatterydetailsRouting,
     NgxSpinnerModule,PdfViewerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreatebatteryFSRCBMSLilonbatteryModule,
     CreateBatteryinventoryConsumptionModule,ReactiveFormsModule
   ],

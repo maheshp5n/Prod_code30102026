@@ -106,7 +106,7 @@ export class BatEditJobCardComponent implements OnInit {
   cancled: EventEmitter<string> = new EventEmitter<string>();
   @Output()
   editJobCard: EventEmitter<BtJobCardResponse> = new EventEmitter<BtJobCardResponse>();
-  @ViewChild('choosenFiles') choosenFiles: ModalDirective;
+  @ViewChild('choosenFiles', { static: false }) choosenFiles: ModalDirective;
   btProductList: Array<BtProductList> = [];
   constructor(
     private _btProdReqService: BtproductrequestService, private _global: GlobalserviceService, private _jobCardService: BtJobCardServiceService,

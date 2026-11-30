@@ -8,14 +8,12 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.LoginUser;
+
 import java.util.Optional;
 
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-
-import com.pratikshat.exicom.entity.EmployeeDetails;
-import com.pratikshat.exicom.entity.LoginUser;
 
 public class AuditorAwareImpl implements AuditorAware<EmployeeDetails> {
 

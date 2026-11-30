@@ -16,8 +16,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
       FormsModule,
       ModalModule,
       NgxSpinnerModule,NgSelectModule,
-      RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-      TimepickerModule.forRoot(),
+      RouterModule,NgxSpinnerModule, BsDatepickerModule,
+      TimepickerModule,
   
     ],
     declarations: [CreatewccComponent],

@@ -14,7 +14,7 @@ import { LocationService } from '../../services/location.service';
   imports: [
     CommonModule,FormsModule,
     LocationrequesationdetailsRouting,
-    NgxSpinnerModule,BsDatepickerModule.forRoot()
+    NgxSpinnerModule,BsDatepickerModule
   ],
   providers:[DatePipe,LocationService]
 })

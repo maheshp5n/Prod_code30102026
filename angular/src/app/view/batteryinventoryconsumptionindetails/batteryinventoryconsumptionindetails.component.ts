@@ -11,7 +11,7 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./batteryinventoryconsumptionindetails.component.scss']
 })
 export class BatteryinventoryconsumptionindetailsComponent implements OnInit {
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
   
   @Output()
   onAccountCreated: EventEmitter<AssetsResponse> = new EventEmitter<AssetsResponse>();

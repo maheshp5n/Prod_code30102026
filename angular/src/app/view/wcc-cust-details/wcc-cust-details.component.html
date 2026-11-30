@@ -1,0 +1,273 @@
+<ngx-spinner size="medium" color="#fff" type="line-scale-party">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+
+<div class="card">
+
+  <!-- PAGE HEADER -->
+  <div class="card-header">
+    <div class="row">
+      <div class="col-md-6">
+        <table style="width: 100%;">
+          <tr>
+            <td rowspan="2" style="width: 35px;">
+              <img src="assets/images/Zone_120.png" alt="WCC"
+                style="height: auto; width: 100%; background-color: rgb(198, 98, 207);">
+            </td>
+            <td style="padding-left: 5px;"><span>WCC</span></td>
+          </tr>
+          <tr>
+            <td style="padding-left: 5px;">
+              <strong>{{ header?.manualId || '---' }}</strong>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <!--approvereject  -->
+      <div class="col-md-6 text-right">
+        <app-itemapproval-button  [objectName]="'WccCustomer'" [_objectId]="wccId">
+        </app-itemapproval-button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card-body">
+
+
+
+    <!-- TABS -->
+    <ul class="menue">
+      <li>
+        <a [ngClass]="activeTab === 'details' ? 'active' : ''" (click)="setTab('details')">Details</a>
+      </li>
+      <li>
+        <a [ngClass]="activeTab === 'related' ? 'active' : ''" (click)="setTab('related')">Related</a>
+      </li>
+    </ul>
+    <br>
+    <hr style="margin-top: 14px;">
+
+    <!-- DETAILS TAB -->
+    <div *ngIf="activeTab === 'details'">
+
+      <!-- INFORMATION SECTION -->
+      <button type="button" (click)="toggleInfo()" class="btn btn-sm btn-default btn-block text-left section-btn">
+        <i [ngClass]="infoOpen ? 'fa fa-angle-down' : 'fa fa-angle-right'"></i>
+        &nbsp; Information
+      </button>
+
+      <div *ngIf="infoOpen" class="row mt-2">
+        <div class="col-md-6">
+          <table class="table table-sm">
+            <tr>
+              <td><small>Manual ID</small></td>
+              <td>{{ header?.manualId || '---' }}</td>
+            </tr>
+            <tr>
+              <td><small>Total Quantity</small></td>
+              <td>{{ header?.totalQuantity || '---' }}</td>
+            </tr>
+            <tr>
+              <td><small>Used Quantity</small></td>
+              <td>{{ header?.usedQuantity || '---' }}</td>
+            </tr>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <table class="table table-sm">
+            <tr>
+              <td><small>Used Amount</small></td>
+              <td>&#8377; {{ header?.usedAmount || '---' }}</td>
+            </tr>
+            <tr>
+              <td><small>Remaining Amount</small></td>
+              <td>&#8377; {{ header?.remainingAmount || '---' }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- SERVICE APPOINTMENT SECTION -->
+      <button type="button" (click)="toggleSA()" class="btn btn-sm btn-default btn-block text-left section-btn mt-2">
+        <i [ngClass]="saOpen ? 'fa fa-angle-down' : 'fa fa-angle-right'"></i>
+        &nbsp; Service Appointment
+      </button>
+
+      <div *ngIf="saOpen" class="mt-2">
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered">
+            <thead style="background-color: rgb(248, 245, 245);">
+              <tr>
+                <th>S.No</th>
+                <th>SA Number</th>
+                <th>Close Date</th>
+                <th>Case Number</th>
+                <th>Customer Name</th>
+                <th>Case Type</th>
+                <th>Case Reason</th>
+                <th>Circle</th>
+                <th>PO Number</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of details; let i = index">
+                <td>{{ i + 1 }}</td>
+                <!-- <td>{{ item?.appointmentNumber || '---' }}</td> -->
+                <td>
+                  <a [routerLink]="['/serviceappointment', item?.saId]">
+                    {{ item?.appointmentNumber || '---' }}
+                  </a>
+                </td>
+                <td>{{ item?.closeDate ? (item.closeDate | date:'dd-MM-yyyy') : '---' }}</td>
+                <td>{{ item?.caseNumber || '---' }}</td>
+                <td>{{ item?.customerName || '---' }}</td>
+                <td>{{ item?.caseType || '---' }}</td>
+                <td>{{ item?.caseReason || '---' }}</td>
+                <td>{{ item?.circleName || '---' }}</td>
+                <td>{{ item?.poNumber || '---' }}</td>
+                <td>
+                  {{ item?.status || '---' }}
+
+                </td>
+              </tr>
+              <tr *ngIf="details.length === 0">
+                <td colspan="10" class="text-center" style="color: grey; padding: 20px;">
+                  No records found.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div *ngIf="activeTab === 'related'">
+
+      <!-- APPROVAL HISTORY -->
+      <div class="card" style="margin-bottom: 10px;">
+        <div class="card-header">
+          <table>
+            <tr>
+              <td style="width: 30px;">
+                <img src="assets/images/Sites.png" style="width: 24px; height: 24px; background-color: #f15050;">
+              </td>
+              <td>
+                <strong>&nbsp; Approval History ({{historyList.length}})</strong>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="card-body" style="padding: 0px;">
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead style="background-color: rgb(248, 245, 245);">
+                <tr>
+                  <th>S.No</th>
+                  <th>Approval Stage</th>
+                  <th>Assigned Date</th>
+                  <th>Assigned To</th>
+                  <th>Action</th>
+                  <th>Approved Date</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let h of historyList; let i = index">
+                  <td>{{i + 1}}.</td>
+                  <td>{{h.stageName}}</td>
+                  <td>{{h.assignedDate | date:'dd-MM-yyyy'}}</td>
+                  <!-- <td>
+                    {{h.assignedToFirstName}}&nbsp;
+                    {{h.assignedToMiddleName}}&nbsp;
+                    {{h.assignedToLastName}}
+                  </td> -->
+                  <!-- <td>
+                    <a [routerLink]="['/createuser', h.assignedToEmailId]">
+                      {{h.assignedToFirstName}}&nbsp;
+                      {{h.assignedToMiddleName}}&nbsp;
+                      {{h.assignedToLastName}}
+                    </a>
+                  </td> -->
+
+                  <td class="wrappable">
+                    <a [routerLink]="['/createuser', h.assignedToEmailId]">
+                      {{h.assignedToFirstName}}&nbsp;
+                      {{h.assignedToMiddleName || ''}}&nbsp;
+                      {{h.assignedToLastName}}
+                    </a>
+                  </td>
+                  <td>{{h.action}}</td>
+                  <td>{{h.approvedDate | date:'dd-MM-yyyy'}}</td>
+                  <td>{{h.remark}}</td>
+                </tr>
+                <tr *ngIf="historyList.length === 0">
+                  <td colspan="7" class="text-center" style="color: grey; padding: 15px;">
+                    No approval history found.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION LOG -->
+      <div class="card">
+        <div class="card-header">
+          <table style="width: 100%;">
+            <tr>
+              <td style="width: 30px;">
+                <img src="assets/images/document.png"
+                  style="width: 24px; height: 24px; background-color: rgb(119, 179, 212);">
+              </td>
+              <td>
+                <strong>&nbsp; Action Log ({{actionLogTotal}})</strong>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="card-body" style="padding: 0px;">
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead style="background-color: rgb(248, 245, 245);">
+                <tr>
+                  <th>S.No</th>
+                  <th>Label</th>
+                  <th>Old Value</th>
+                  <th>New Value</th>
+                  <th>Modified By</th>
+                  <th>Modified Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let log of actionLogList; let i = index">
+                  <td>{{i + 1}}.</td>
+                  <td>{{log.fieldLabelName || '---'}}</td>
+                  <td>{{log.old_value || '---'}}</td>
+                  <td>{{log.value || '---'}}</td>
+                  <td>
+                    <a [routerLink]="['/createuser', log.logged_by_email_id]">
+                      {{log.first_name}}&nbsp;{{log.last_name}}
+                    </a>
+                  </td>
+                  <td>{{log.created_date | date:'dd-MM-yyyy HH:mm:ss'}}</td>
+                </tr>
+                <tr *ngIf="actionLogList.length === 0">
+                  <td colspan="6" class="text-center" style="color: grey; padding: 15px;">
+                    No action log found.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -31,7 +31,7 @@ import { ActionhistoryModule } from '../../DirectivesView/action-history/action-
       ProductrequestdirectiveModule,
       AlertModule,
       ProductreturnorderdirectiveModule,
-      ActionhistoryModule,BsDatepickerModule.forRoot()
+      ActionhistoryModule,BsDatepickerModule
     ],
     declarations: [LocationdetailsComponent],
     providers:[mslRequestService,NgxSpinnerService,LocationService,Loginservices,DatePipe]

@@ -13,9 +13,9 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./inventroy-product-consumed.component.scss']
 })
 export class InventroyProductConsumedComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
-  @ViewChild('ManageInventoryModel') ManageInventoryModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
+  @ViewChild('ManageInventoryModel', { static: false }) ManageInventoryModel: ModalDirective;
 
   @Output()
   onProductConsumedCreated: EventEmitter<BRCRepariInventoryProductConsumedRequest> = new EventEmitter<BRCRepariInventoryProductConsumedRequest>();

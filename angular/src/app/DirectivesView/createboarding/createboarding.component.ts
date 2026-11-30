@@ -13,7 +13,7 @@ import { FieldValidation } from '../../services/validation.services';
   styleUrls: ['./createboarding.component.scss']
 })
 export class CreateboardingComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   res: BoardingLoadingDetailsResponse = new BoardingLoadingDetailsResponse();
   req: BoardingLoadingDetailsRequest = new BoardingLoadingDetailsRequest();
   loginData: any;

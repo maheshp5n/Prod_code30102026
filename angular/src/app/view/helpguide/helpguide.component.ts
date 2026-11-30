@@ -16,7 +16,7 @@ export class HelpguideComponent implements OnInit {
   message:string;
   helplist:Page<HelpTutorial>=new Page<HelpTutorial>();
   popupNgClass: string = 'alert alert-danger center center-block';
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   ngOnInit() {
     this.getTutorialsList();

@@ -27,8 +27,8 @@ export class BoadingDaDetailsComponent implements OnInit {
   responseEntity:Array<BoardingLoadingDetailsResponse>
   message:string="";
   loginData;
-  @ViewChild('createBoardingModel') createBoardingModel:ModalDirective
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective
+  @ViewChild('createBoardingModel',{static:false}) createBoardingModel:ModalDirective
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective
  
   sapId:string='';
   addressDisplay={

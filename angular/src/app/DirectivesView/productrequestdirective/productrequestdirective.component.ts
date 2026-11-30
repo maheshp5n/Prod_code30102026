@@ -36,7 +36,7 @@ export class ProductrequestdirectiveComponent implements OnInit {
   @Output()
   onSave: EventEmitter<LPRequest> = new EventEmitter();
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   public get loc() {
     return this._location;
   }

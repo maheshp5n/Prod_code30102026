@@ -12,7 +12,7 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
   styleUrls: ['./product-request-line-items-detail.component.scss']
 })
 export class ProductRequestLineItemsDetailComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
  
   productRequestId;
   locationProductRequestResponse:LocationProductRequestItemResponse=new LocationProductRequestItemResponse();

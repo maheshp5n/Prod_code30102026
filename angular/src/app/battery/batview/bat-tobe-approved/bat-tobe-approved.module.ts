@@ -20,7 +20,7 @@ import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
     BatTobeapprovedDrModule,
     ModalModule,
     NgSelectModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
     NgxSpinnerModule
   ],
   providers:[NgxSpinnerService, DatePipe]

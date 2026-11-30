@@ -20,11 +20,11 @@ import { AssetsService } from '../../services/assets.services';
   styleUrls: ['./case-create-pre-regis.component.scss']
 })
 export class CaseCreatePreRegisComponent implements OnInit {
-  @ViewChild('createSiteModel') createSiteModel: ModalDirective;
-  @ViewChild('createLegalEntityModel') createLegalEntityModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createAssetModel') createAssetModel: ModalDirective;
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
+  @ViewChild('createSiteModel', { static: false }) createSiteModel: ModalDirective;
+  @ViewChild('createLegalEntityModel', { static: false }) createLegalEntityModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createAssetModel', { static: false }) createAssetModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
 
   @Output()
   onCaseCreated: EventEmitter<PreRegCaseRequest> = new EventEmitter<PreRegCaseRequest>();

@@ -13,9 +13,9 @@ import { ProductsService } from '../../services/products.services';
   styleUrls: ['./mslrequestdetails.component.scss']
 })
 export class MslrequestdetailsComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('addItemModel') addItemModel: ModalDirective;
-  @ViewChild('submitForApprovalModal') submitForApprovalModal: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('addItemModel', { static: false }) addItemModel: ModalDirective;
+  @ViewChild('submitForApprovalModal', { static: false }) submitForApprovalModal: ModalDirective;
   response: MSLRequestResponse = new MSLRequestResponse()
   ngClassDetails: string = 'active';
   ngClassReleated: string = '';

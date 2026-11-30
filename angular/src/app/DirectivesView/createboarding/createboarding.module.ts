@@ -17,8 +17,8 @@ import { BoardingLoadingService } from '../../services/boarding-loading.service'
     CommonModule,
     FormsModule,
     ModalModule, TypeaheadModule,
-    NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,
     RouterModule
 
   ],

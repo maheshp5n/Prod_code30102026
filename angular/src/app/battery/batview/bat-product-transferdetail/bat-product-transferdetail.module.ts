@@ -27,7 +27,7 @@ import { BtEwaybillModule } from '../../batDirectiveView/bt-ewaybill/bt-ewaybill
     SapdocdisplayModule,
     BatSapDocumentDirectiveModule,
     BtEwaybillModule,
-     ModalModule.forRoot(),
+     ModalModule,
 
   ],
   providers: [NgxSpinnerService,PrudcttransferDataService,BtProductTransferDataService]

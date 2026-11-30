@@ -24,7 +24,7 @@ import { PagefilterService } from '../../services/pagefilterservice';
     NgxSpinnerModule,
     ReactiveFormsModule,
     OrderModule, NewInvoiceModule, RouterModule,
-    GlobalSearchPipeModule,BsDatepickerModule.forRoot()
+    GlobalSearchPipeModule,BsDatepickerModule
   ],
   declarations: [InvoiceComponent, SearchfiltPipe],
   exports: [SearchfiltPipe],

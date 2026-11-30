@@ -29,7 +29,7 @@ export class CreateAccountOnlyComponent implements OnInit {
   get editAccountsOnlyData():ExpenseAccountsOnlyRequest{
     return this.accountOnlyReq;
   }
-  @ViewChild('popupSuccessModel') popupSuccessModel : ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel : ModalDirective;
   alertmeta = {
     ngClass: 'alert-success',
     message: ''

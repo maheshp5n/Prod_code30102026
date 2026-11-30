@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BtCreateCircleComponent } from './bt-create-circle.component';
 
@@ -6,7 +6,7 @@ describe('BtCreateCircleComponent', () => {
   let component: BtCreateCircleComponent;
   let fixture: ComponentFixture<BtCreateCircleComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BtCreateCircleComponent ]
     })

@@ -3,7 +3,8 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ProductReturnService } from '../../services/productreturnservice';
 import { ActionHistoryObjectAndId, LpReturnOrderResponse } from '../../services/model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ModalDirective, ModalModule } from 'ngx-bootstrap/modal';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ProductreturnorderDetailsDataTransfer } from './productreturnorderdetails.datatransfer';
 import { Loginservices } from '../../services/login.services';
@@ -16,8 +17,8 @@ import { PdfServiceService } from '../../services/pdf-service.service';
 })
 export class ProductreturnorderdetailsComponent implements OnInit {
 
-  @ViewChild('receiveOrder') receiveOrder: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup:ModalDirective
+  @ViewChild('receiveOrder', { static: false }) receiveOrder: ModalDirective;
+  @ViewChild('confirmationPopup',{static:false}) confirmationPopup:ModalDirective
   openModels = { receiveOrder: false };
   productReturnOrderResponse: LpReturnOrderResponse = new LpReturnOrderResponse();
   _cFlag: string;
@@ -74,8 +75,8 @@ export class ProductreturnorderdetailsComponent implements OnInit {
     this._dataTransfer.productReturnOrderResponse.returnOrderId).subscribe(data => {
         const file = new Blob([data], { type: 'application/pdf' });
 
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-          window.navigator.msSaveOrOpenBlob(file);
+        if (window.navigator && (window.navigator as any).msSaveOrOpenBlob) {
+          (window.navigator as any).msSaveOrOpenBlob(file);
         } else {
           const fileURL = URL.createObjectURL(file);
           window.open(fileURL);

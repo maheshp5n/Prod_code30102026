@@ -41,18 +41,24 @@ import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 import com.pratikshat.exicom.config.FileStorageProperties;
 import com.pratikshat.exicom.config.MiscellaneousUtils;
+import com.pratikshat.exicom.entity.BtAssets;
+import com.pratikshat.exicom.entity.BtAssetsAmcdetails;
+import com.pratikshat.exicom.entity.BtAssetsWarrantyDetails;
 import com.pratikshat.exicom.entity.BtCase;
 import com.pratikshat.exicom.entity.BtCustomerInventoryIn;
 import com.pratikshat.exicom.entity.BtCustomerInventoryOut;
 import com.pratikshat.exicom.entity.BtJobCard;
+import com.pratikshat.exicom.entity.BtJobCardProductConsume;
 import com.pratikshat.exicom.entity.BtProducts;
 import com.pratikshat.exicom.entity.BtRMADetails;
 import com.pratikshat.exicom.entity.CircleDetails;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
+import com.pratikshat.exicom.repository.BtAssetsAmcdetailsRepository;
+import com.pratikshat.exicom.repository.BtAssetsRepository;
+import com.pratikshat.exicom.repository.BtAssetsWarrantyDetailsRepository;
 import com.pratikshat.exicom.utils.DateConverter;
-import com.pratikshat.exicom.entity.BtJobCardProductConsume;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,12 +67,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.geo.Circle;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
-import com.pratikshat.exicom.entity.BtAssets;
-import com.pratikshat.exicom.entity.BtAssetsAmcdetails;
-import com.pratikshat.exicom.entity.BtAssetsWarrantyDetails;
-import com.pratikshat.exicom.repository.BtAssetsRepository;
-import com.pratikshat.exicom.repository.BtAssetsAmcdetailsRepository;
-import com.pratikshat.exicom.repository.BtAssetsWarrantyDetailsRepository;
 
 
 @Component

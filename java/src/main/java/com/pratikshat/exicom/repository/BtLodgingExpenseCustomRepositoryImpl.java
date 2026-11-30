@@ -15,12 +15,12 @@ import org.springframework.stereotype.Repository;
 
 import com.google.auto.value.processor.escapevelocity.ParseException;
 import com.pratikshat.exicom.entity.BoardingLoadingDetails;
-import com.pratikshat.exicom.entity.CityDetails;
-import com.pratikshat.exicom.entity.EmployeeDetails;
-import com.pratikshat.exicom.entity.ExpenseManagement;
 import com.pratikshat.exicom.entity.BtExpenseManagement;
 import com.pratikshat.exicom.entity.BtLodgingExpense;
 import com.pratikshat.exicom.entity.BtToBeApproved;
+import com.pratikshat.exicom.entity.CityDetails;
+import com.pratikshat.exicom.entity.EmployeeDetails;
+import com.pratikshat.exicom.entity.ExpenseManagement;
 import com.pratikshat.exicom.entity.LodgingExpense;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.entity.LoginUserRoles;
@@ -106,7 +106,6 @@ if (request != null) {
 			list.add(21);	// Rejected by Zonal Manager from DCT Division
 			list.add(22);	// Rejected by HOD from DCT Division
 			list.add(23);	// Rejected by Finance from DCT Division
-			list.add(25);   // Rejected By CC Head
 			if(!list.contains(statusId)) {
 				throw new BadRequestException("You can't able to edit this record");
 			}
@@ -441,7 +440,6 @@ if (request != null) {
 					list.add(21);	// Rejected by Zonal Manager from DCT Division
 					list.add(22);	// Rejected by HOD from DCT Division
 					list.add(23);	// Rejected by Finance from DCT Division
-					list.add(25);   // Rejected By CC Head
 					if(!list.contains(statusId)) {
 						throw new BadRequestException("You can't able to edit this record");
 					}else {
@@ -818,7 +816,6 @@ private BtLodgingExpense updateLodgingExpenseWithOwner(BtLodgingExpense lodgingE
 					list.add(21);	// Rejected by Zonal Manager from DCT Division
 					list.add(22);	// Rejected by HOD from DCT Division
 					list.add(23);	// Rejected by Finance from DCT Division
-					list.add(25);   // Rejected By CC Head
 					if(!list.contains(statusId)) {
 						throw new BadRequestException("You can't able to delete this record");
 					}
@@ -890,7 +887,6 @@ private BtLodgingExpense updateLodgingExpenseWithOwner(BtLodgingExpense lodgingE
 					list.add(21);	// Rejected by Zonal Manager from DCT Division
 					list.add(22);	// Rejected by HOD from DCT Division
 					list.add(23);	// Rejected by Finance from DCT Division
-					list.add(25);   // Rejected By CC Head
 					if(!list.contains(statusId)) {
 						throw new BadRequestException("You can't able to delete this record");
 					}

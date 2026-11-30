@@ -16,10 +16,10 @@ import { BtWccServiceService } from '../../bat_services/bt-wcc-service.service';
   styleUrls: ['./bat-wcc.component.scss']
 })
 export class BatWccComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createWCCModel') createWCCModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createWCCModel', { static: false }) createWCCModel: ModalDirective;
 
-  @ViewChild('alertModal') alertModal: ModalDirective;
+  @ViewChild('alertModal', { static: false }) alertModal: ModalDirective;
   alertmeta = {
     ngClass: 'alert-success',
     message: ''
