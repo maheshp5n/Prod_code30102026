@@ -1,6 +1,6 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
-/node_modules.zip
+**/node_modules.zip
 /supporting_files
 /projects
 /java_old_09092024
