@@ -7,7 +7,6 @@ import java.util.Map;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
-import com.nimbusds.oauth2.sdk.Request;
 import com.pratikshat.exicom.config.MiscellaneousUtils;
 import com.pratikshat.exicom.entity.BtPartcodeChange;
 import com.pratikshat.exicom.entity.LoginUser;

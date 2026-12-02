@@ -43,7 +43,7 @@ public interface BtProductRequestItemRepository extends JpaRepository<BtProductR
 			"prd.`product_description` AS productRequestItemProductDescription\r\n" + 
 			"\r\n" + 
 			"FROM `bt_product_request_item` item JOIN `bt_products` prd ON prd.id=item.bt_product_id where item.id=:id",nativeQuery=true)
-	Map<String,Object> getById(@Param("id")Long id);
+	Map<String,Object> fetchDetailsById(@Param("id")Long id);
 	
 	@Query(value="SELECT \r\n" + 
 			"item.id AS productRequestItemId,\r\n" + 

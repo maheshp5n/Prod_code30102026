@@ -56,7 +56,7 @@ public class BtProductRequestImpl implements BtProductRequestService {
 	@Override
 	public Map<String, Object> getSingle(Object id, LoginUser user) throws BadRequestException, UnauthoriseException {
 		if(dbProfile.hasObjectAccess(user.getUsername(), BtProductRequest.class, UserProfileRepository.VIEW_ALL)){
-			return btprRepo.getById((Long)id);
+			return btprRepo.fetchDetailsById((Long)id);
 		}
 		else if(dbProfile.hasObjectAccess(user.getUsername(), BtProductRequest.class, UserProfileRepository.VIEW)){
 			return btprRepo.getById((Long)id,dbProfile.getLocationAndChildLocation(user.getUsername()));

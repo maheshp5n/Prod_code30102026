@@ -15,7 +15,7 @@ import com.pratikshat.exicom.repository.custom.BtCaseFileUploadRepositoryCustome
 public interface BtCaseFileUploadRepository extends JpaRepository<BtCaseFileUpload, Long>,BtCaseFileUploadRepositoryCustome {
 	
 	@Query(value="select * from bt_case_file_upload where id=:id",nativeQuery=true)
-	Map<String,Object> getById(@Param("id")Long id);
+	Map<String,Object> fetchDetailsById(@Param("id")Long id);
 	
 	
 	@Query(value="select * from bt_case_file_upload where bt_case_id=:btCaseId",nativeQuery=true)

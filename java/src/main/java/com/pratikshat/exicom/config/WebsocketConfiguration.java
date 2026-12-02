@@ -19,12 +19,12 @@ public class WebsocketConfiguration implements WebSocketMessageBrokerConfigurer 
 	public void registerStompEndpoints(StompEndpointRegistry endpoint) {
 		endpoint
 			.addEndpoint("/notification")
-			.setAllowedOrigins("*")
+			.setAllowedOriginPatterns("*")
 			.addInterceptors(new HttpSessionHandshakeInterceptor())
 			.setHandshakeHandler(new WebSocketHandshakehandler())
 			.withSockJS();
 		endpoint.addEndpoint("/notification")
-			.setAllowedOrigins("*")
+			.setAllowedOriginPatterns("*")
 			.addInterceptors(new HttpSessionHandshakeInterceptor())
 			.setHandshakeHandler(new WebSocketHandshakehandler());
 	}

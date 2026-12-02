@@ -47,7 +47,7 @@ public class TemplateController {
 	@GetMapping("{templateid}")
 	TemplateResponse getTemplate(@CurrentUser LoginUser user,@PathVariable("templateid")Long templateid) {
 		if(dbProfile.hasObjectAccess(user.getUsername(), "TemplateDetails", "viewAllRights")||dbProfile.hasObjectAccess(user.getUsername(), "TemplateDetails", "viewRights")) {
-			return dbTemplate.getById(templateid);
+			return dbTemplate.fetchDetailsById(templateid);
 		}
 		return new TemplateResponse();
 	}

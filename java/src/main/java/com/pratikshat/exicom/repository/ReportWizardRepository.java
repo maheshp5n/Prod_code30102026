@@ -17,7 +17,7 @@ public interface ReportWizardRepository extends JpaRepository<ReportWizard,Long>
 	List<Map<String,Object>> getAll();
 	
 	@Query(value="select id AS id,`created_date` AS createdDate,`last_modified_date` AS lastModifiedDate,`presentation_type` AS presentationType,`report_description` AS reportDescription,`report_name` AS reportName,`report_query` AS reportQuery,`report_type` AS reportType,`created_by_email_id` AS createdBy,`last_modified_by_email_id` AS lastModifiedBy,report_link_id as reportLinkId from report_wizard where id=:Id",nativeQuery=true)
-	Map<String,Object> getById(@Param("Id")Long Id);
+	Map<String,Object> fetchDetailsById(@Param("Id")Long Id);
 	
 	//PARAM
 	@Query(value="SELECT `id` AS id,`param_display` AS paramDisplay,`param_identifier` AS paramIdentifier,`param_type` AS paramType,`report_wizard_id` AS reportWizard FROM report_wizard_param WHERE report_wizard_id=:reportId",nativeQuery=true)

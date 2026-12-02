@@ -82,7 +82,7 @@ public class BtServiceOrderServiceImpl implements BtServiceOrderService {
     @Override
     public Map<String, Object> getSingle(Object id, LoginUser user) throws BadRequestException, UnauthoriseException {
         if (dbUserProfile.hasObjectAccess(user.getUsername(), BtServiceOrder.class, UserProfileRepository.VIEW_ALL))
-            return dbServiceOrder.getById(Long.parseLong(id.toString()));
+            return dbServiceOrder.fetchDetailsById(Long.parseLong(id.toString()));
         else if (dbUserProfile.hasObjectAccess(user.getUsername(), BtServiceOrder.class, UserProfileRepository.VIEW))
             return dbServiceOrder.getById(Long.parseLong(id.toString()),
                     dbUserProfile.getLocationAndChildLocation(user.getUsername()));

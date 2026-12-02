@@ -81,7 +81,7 @@ public class BtProductTransferServiceImpl implements BtProductTransferService {
 	@Override
 	public Map<String, Object> getSingle(Object id, LoginUser user) throws BadRequestException, UnauthoriseException {
 		if(dbProfile.hasObjectAccess(user.getUsername(), BtProductTransfer.class, UserProfileRepository.VIEW_ALL))
-			return dbRepo.getById((Long)id);
+			return dbRepo.fetchDetailsById((Long)id);
 		else if(dbProfile.hasObjectAccess(user.getUsername(), BtProductTransfer.class, UserProfileRepository.VIEW))
 			return dbRepo.getById((Long)id, dbProfile.getLocationAndChildLocation(user.getUsername()));
 		else{

@@ -29,8 +29,6 @@ import com.pratikshat.exicom.interceptor.WorkflowExecuter;
 import com.pratikshat.exicom.utils.ClosedServiceAppointmentPDF;
 import com.pratikshat.exicom.utils.ServiceFSRPDF;
 
-import javassist.expr.NewArray;
-
 public class BtServiceFSRRepositoryCustomImpl implements BtServiceFSRRepositoryCustom{
 	
 	

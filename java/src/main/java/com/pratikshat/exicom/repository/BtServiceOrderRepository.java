@@ -309,7 +309,7 @@ public interface BtServiceOrderRepository extends JpaRepository<BtServiceOrder,L
 	+" JOIN employee_details cemp ON cemp.email_id=so.`created_by_email_id` "
 	+" JOIN employee_details oemp ON oemp.email_id=so.`owner_email_id` "
 	+" JOIN employee_details lemp ON lemp.email_id=`last_modified_by_email_id` WHERE so.id = :serviceOrderId",nativeQuery = true)
-    Map<String,Object> getById(@Param("serviceOrderId")Long serviceOrderid);
+    Map<String,Object> fetchDetailsById(@Param("serviceOrderId")Long serviceOrderid);
 
 
 	@Query(value = "SELECT "

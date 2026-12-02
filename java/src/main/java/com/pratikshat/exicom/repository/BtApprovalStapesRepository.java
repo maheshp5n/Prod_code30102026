@@ -17,7 +17,7 @@ public interface BtApprovalStapesRepository extends JpaRepository<BtApprovalStap
 	
 	
 	@Query(value="select *  from `bt_approval_stapes` where id=:id",nativeQuery=true)
-	public Map<String,Object> getById(@Param("id")Long id);
+	public Map<String,Object> fetchDetailsById(@Param("id")Long id);
 	
 	@Query(value="select *  from `bt_approval_stapes`",nativeQuery=true,countQuery="select count(*) as ct from `bt_approval_stapes`")
 	public Page<Map<String,Object>> getPage(Pageable page);

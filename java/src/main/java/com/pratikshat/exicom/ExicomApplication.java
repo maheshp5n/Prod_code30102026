@@ -24,14 +24,11 @@ import com.pratikshat.exicom.entity.LoginUserRoles;
 import com.pratikshat.exicom.repository.AccountsOwnerDetailsRepository;
 import com.pratikshat.exicom.repository.LoginUserRepository;
 
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
-
 @ServletComponentScan
 @SpringBootApplication
 @EnableCaching
 @EnableWebSocket
 @EnableScheduling
-@EnableSwagger2
 public class ExicomApplication extends SpringBootServletInitializer  implements CommandLineRunner {
 
 	@Autowired

@@ -36,7 +36,7 @@ public class BtApprovalServiceImpl implements BtApprovalService {
 		
 		Long _id=(Long)id;
 		
-		return dbRepo.getById(_id);
+		return dbRepo.fetchDetailsById(_id);
 	}
 
 	@Override
@@ -69,7 +69,7 @@ public class BtApprovalServiceImpl implements BtApprovalService {
 		
 		dbRepo.saveDetails(_approval, user);
 		System.out.println("Approval validated for saveD");
-		return dbRepo.getById(_approval.getId());
+		return dbRepo.fetchDetailsById(_approval.getId());
 	}
 
 	@Transactional(rollbackFor = {BadRequestException.class,UnauthoriseException.class,RuntimeException.class,Exception.class},propagation = Propagation.REQUIRES_NEW,isolation = Isolation.SERIALIZABLE)
@@ -98,7 +98,7 @@ public class BtApprovalServiceImpl implements BtApprovalService {
 		
 		dbRepo.updateDetails(_approval, user);
 		
-		return dbRepo.getById(_approval.getId());
+		return dbRepo.fetchDetailsById(_approval.getId());
 	
 	}
 

@@ -30,9 +30,13 @@ public class CustomeClassLoader {
 		return this.clsLoader.loadClass(className);
 	}
 	public <T> T loadClass(String className) throws ClassNotFoundException, InstantiationException, IllegalAccessException {
-		
-		return (T)this.clsLoader.loadClass(className).newInstance();
-		
+		try {
+			return (T)this.clsLoader.loadClass(className).getDeclaredConstructor().newInstance();
+		} catch (NoSuchMethodException | java.lang.reflect.InvocationTargetException e) {
+			InstantiationException ie = new InstantiationException(e.getMessage());
+			ie.initCause(e);
+			throw ie;
+		}
 	}
 
 	public void reload(){

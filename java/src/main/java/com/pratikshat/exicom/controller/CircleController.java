@@ -32,7 +32,6 @@ import com.pratikshat.exicom.model.response.ServiceResourseResponse;
 import com.pratikshat.exicom.repository.CircleDetailsRepository;
 import com.pratikshat.exicom.repository.SSARepository;
 import com.pratikshat.exicom.repository.UserProfileRepository;
-import com.sun.net.httpserver.HttpServer;
 
 @RestController
 @RequestMapping("api/circle")
