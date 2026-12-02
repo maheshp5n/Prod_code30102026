@@ -8,8 +8,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
@@ -34,8 +34,8 @@ import com.pratikshat.exicom.model.request.ProfileRequest;
 @Repository
 @Transactional
 public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCustome {
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager em;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager em;
 
 	@Autowired
 	JdbcTemplate jdbc;
@@ -69,7 +69,7 @@ public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCu
 				.getResultList();
 	}
 
-	private List<String> getChildRoles(String roles, javax.persistence.EntityManager _em) {
+	private List<String> getChildRoles(String roles, jakarta.persistence.EntityManager _em) {
 		List<String> _roles = new java.util.ArrayList<String>();
 		List<String> _inRoles = _em
 				.createQuery("select roles.authorities from UserRoles roles where roles.parentUserRoles=?1",
@@ -84,7 +84,7 @@ public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCu
 		return _roles;
 	}
 
-	private List<String> getUserByRoles(String roles, javax.persistence.EntityManager _em) {
+	private List<String> getUserByRoles(String roles, jakarta.persistence.EntityManager _em) {
 		java.util.List<String> _roleUsers = _em.createQuery(
 				"select distinct u.username from LoginUserRoles roles join roles.loginUser u where roles.authority=?1",
 				String.class).setParameter(1, roles).getResultList();
@@ -102,7 +102,7 @@ public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCu
 			return em.createQuery(hql, Boolean.class)
 					.setParameter(1, new com.pratikshat.exicom.entity.EmployeeDetails(userEmailId))
 					.setParameter(2, objectName).getSingleResult();
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			// ex.printStackTrace();
 		}
 		return false;
@@ -122,9 +122,9 @@ public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCu
 			if (_profile != null) {
 				throw new BadRequestException("User profile already exists");
 			}
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 
-		} catch (javax.persistence.NonUniqueResultException ex) {
+		} catch (jakarta.persistence.NonUniqueResultException ex) {
 			throw new BadRequestException("User Profile already Exists");
 		}
 		String defaultpage = null;
@@ -133,7 +133,7 @@ public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCu
 			defaultpage = em.createQuery("select p.url from UINavigationModules p where p.uiModulesId=?1", String.class)
 					.setParameter(1, profileRquest.getDefaultpage() == 0 ? 1 : profileRquest.getDefaultpage())
 					.getSingleResult();
-		} catch (javax.persistence.NoResultException | javax.persistence.NonUniqueResultException ex) {
+		} catch (jakarta.persistence.NoResultException | jakarta.persistence.NonUniqueResultException ex) {
 		}
 		_profile = new com.pratikshat.exicom.entity.UserProfile();
 		_profile.setProfileName(profileRquest.getProfileName());
@@ -196,7 +196,7 @@ public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCu
 					.createQuery("select u from UserProfile u where u.id=?1",
 							com.pratikshat.exicom.entity.UserProfile.class)
 					.setParameter(1, profileRequest.getProfileId()).getSingleResult();
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException(String.format("No result found for %s", profileRequest.getProfileName()));
 		}
 		String defaultpage = null;
@@ -205,7 +205,7 @@ public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCu
 			defaultpage = em.createQuery("select p.url from UINavigationModules p where p.uiModulesId=?1", String.class)
 					.setParameter(1, profileRequest.getDefaultpage() == 0 ? 1 : profileRequest.getDefaultpage())
 					.getSingleResult();
-		} catch (javax.persistence.NoResultException | javax.persistence.NonUniqueResultException ex) {
+		} catch (jakarta.persistence.NoResultException | jakarta.persistence.NonUniqueResultException ex) {
 		}
 		_profile.setProfileDescription(profileRequest.getProfileDescription());
 		_profile.setProfileName(profileRequest.getProfileName());
@@ -223,7 +223,7 @@ public class UserProfileRepositoryCustomeImpl implements UserProfileRepositoryCu
 							.setParameter(1, _profile)
 							.setParameter(2, new com.pratikshat.exicom.entity.ObjectDefinition(access.getObjectName()))
 							.getSingleResult();
-				} catch (javax.persistence.NoResultException ex) {
+				} catch (jakarta.persistence.NoResultException ex) {
 					_access = new com.pratikshat.exicom.entity.UserProfileObjectAccess();
 				}
 				_access.setCreateRights(access.isCreateRights());

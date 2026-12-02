@@ -2,10 +2,10 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.ManyToOne;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
@@ -14,21 +14,21 @@ import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 @Entity
 @EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
 public class BtProductTransferItem extends Auditable<EmployeeDetails> implements Serializable,OldPresist<BtProductTransferItem>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	Long id;
 	String manualId;
 	
-	@ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	BtProductTransfer btpTransfer;
 	
-	@ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	BtProductRequestItem btpRequestItem;
 	
 	float transferQuantity;
 	float receivedQuantity;
 	
-	@ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails owner;
 	boolean synced=false;
 
@@ -127,9 +127,9 @@ public class BtProductTransferItem extends Auditable<EmployeeDetails> implements
 	}
 	
 
-	@javax.persistence.Transient transient BtProductTransferItem old;
+	@jakarta.persistence.Transient transient BtProductTransferItem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BtProductTransferItem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

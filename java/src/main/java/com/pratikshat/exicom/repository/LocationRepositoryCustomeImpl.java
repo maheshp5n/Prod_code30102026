@@ -9,12 +9,12 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -192,7 +192,7 @@ public class LocationRepositoryCustomeImpl implements LocationRepositoryCustome 
 //					throw new com.pratikshat.exicom.exception.UnauthoriseException("You are not authorised to create product request");
 //				}
 //			}
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			
 			throw new com.pratikshat.exicom.exception.BadRequestException("Destination Warehouse not found");
 		}
@@ -249,7 +249,7 @@ public class LocationRepositoryCustomeImpl implements LocationRepositoryCustome 
 				_item.setQuantityIssued(0);
 				totalQuantity+=item.getRequestQuantity();
 				entityManager.persist(_item);
-				// javax.persistence.Query updateItemManualIdQuery=entityManager.createQuery("update LProductRequestLineItem it set it.locationProductRequestLineItemManualId=?1 where it.locationProductRequestLineItemId=?2");
+				// jakarta.persistence.Query updateItemManualIdQuery=entityManager.createQuery("update LProductRequestLineItem it set it.locationProductRequestLineItemManualId=?1 where it.locationProductRequestLineItemId=?2");
 				// updateItemManualIdQuery.setParameter(1,);
 				// updateItemManualIdQuery.setParameter(2, _item.getLocationProductRequestLineItemId());
 				// updateItemManualIdQuery.executeUpdate();
@@ -272,7 +272,7 @@ public class LocationRepositoryCustomeImpl implements LocationRepositoryCustome 
 				
 			}
 		}
-		// javax.persistence.Query updateManualIdLpr=entityManager.createQuery("update LProductRequest r set r.locationProductRequestManualId=?1,r.totalQuantityRequired=?2 where r.locationProductRequestId=?3");
+		// jakarta.persistence.Query updateManualIdLpr=entityManager.createQuery("update LProductRequest r set r.locationProductRequestManualId=?1,r.totalQuantityRequired=?2 where r.locationProductRequestId=?3");
 		// updateManualIdLpr.setParameter(1,);
 		// updateManualIdLpr.setParameter(2, totalQuantity);
 		// updateManualIdLpr.setParameter(3, _request.getLocationProductRequestId());
@@ -498,7 +498,7 @@ public class LocationRepositoryCustomeImpl implements LocationRepositoryCustome 
 							entityManager.persist(_item);
 						
 						//lineItem.getQuantityReturned()==0?1:lineItem.getQuantityReturned();
-						// javax.persistence.Query _lineItemUpdateQuery=entityManager.createQuery("update LProductReturnOrderLineItem litem set litem.lproLineitemManualId=?1 where litem.lproLineitemId=?2");
+						// jakarta.persistence.Query _lineItemUpdateQuery=entityManager.createQuery("update LProductReturnOrderLineItem litem set litem.lproLineitemManualId=?1 where litem.lproLineitemId=?2");
 						// _lineItemUpdateQuery.setParameter(1,);
 						// _lineItemUpdateQuery.setParameter(2, _lineItem.getLproLineitemId());
 						// _lineItemUpdateQuery.executeUpdate();
@@ -509,7 +509,7 @@ public class LocationRepositoryCustomeImpl implements LocationRepositoryCustome 
 						lineItem.setLproLineitemId(_lineItem.getLproLineitemId());
 					}
 				}
-				javax.persistence.Query productTypeQuery=entityManager.createQuery("select pr.productType from Products pr where pr.productPartCode=?1",String.class);
+				jakarta.persistence.Query productTypeQuery=entityManager.createQuery("select pr.productType from Products pr where pr.productPartCode=?1",String.class);
 				productTypeQuery.setParameter(1, item.getProductPartCode());
 				String productType=(String)productTypeQuery.getSingleResult();
 				if(productType.equalsIgnoreCase("Component")) {
@@ -517,7 +517,7 @@ public class LocationRepositoryCustomeImpl implements LocationRepositoryCustome 
 					_up=item.getTotalReturnQuantity();
 				}
 				totalReturned+=itemTotalReturned;
-				// javax.persistence.Query updateItemQuery=entityManager.createQuery("update LProductReturnOrderItem item set item.lproItemManualId=?1,item.totalReturnQuantity=?2 where item.lproItemid=?3");
+				// jakarta.persistence.Query updateItemQuery=entityManager.createQuery("update LProductReturnOrderItem item set item.lproItemManualId=?1,item.totalReturnQuantity=?2 where item.lproItemid=?3");
 				// updateItemQuery.setParameter(1,);
 				// updateItemQuery.setParameter(2, _up);
 				// updateItemQuery.setParameter(3,_item.getLproItemid());
@@ -533,7 +533,7 @@ public class LocationRepositoryCustomeImpl implements LocationRepositoryCustome 
 								.setParameter(1, item.getProductItemId())
 								.setParameter(2, returnOrder.getSourceLocationId())
 								.getSingleResult();
-				}catch(javax.persistence.NoResultException ex) {
+				}catch(jakarta.persistence.NoResultException ex) {
 					throw new BadRequestException("Item not found at location");
 				}
 				
@@ -551,7 +551,7 @@ public class LocationRepositoryCustomeImpl implements LocationRepositoryCustome 
 				
 			}
 		}
-		// javax.persistence.Query returnUpdateQuery=entityManager.createQuery("update LProductReturnOrder rt set rt.lprOrderManualId=?1,rt.totalQuantityReturned=?2 where rt.lprOrderid=?3");
+		// jakarta.persistence.Query returnUpdateQuery=entityManager.createQuery("update LProductReturnOrder rt set rt.lprOrderManualId=?1,rt.totalQuantityReturned=?2 where rt.lprOrderid=?3");
 		
 		// returnUpdateQuery.setParameter(1,mnId);
 		// returnUpdateQuery.setParameter(2, totalReturned);

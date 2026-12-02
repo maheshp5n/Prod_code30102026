@@ -5,7 +5,7 @@ package com.pratikshat.exicom.workingtemplate;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import com.pratikshat.exicom.entity.*;
 import com.pratikshat.exicom.exception.BadRequestException;
@@ -19,7 +19,7 @@ public class workflowTemplate {
        if(btCase.isRma()){
            try{
                 BtRMADetails _check=em.createQuery("from BtRMADetails rma where rma.caseDetails=?1",BtRMADetails.class).setParameter(1, btCase).getSingleResult();
-           }catch(javax.persistence.NoResultException ex){
+           }catch(jakarta.persistence.NoResultException ex){
             com.pratikshat.exicom.repository.BtRmaDetailsRepository dbRma= com.pratikshat.exicom.interceptor.BeanUtil.getBean(com.pratikshat.exicom.repository.BtRmaDetailsRepository.class);
             BtRMADetails _rma=new BtRMADetails();
 
@@ -30,7 +30,7 @@ public class workflowTemplate {
             
             
 
-           }catch(javax.persistence.NonUniqueResultException ex){
+           }catch(jakarta.persistence.NonUniqueResultException ex){
 
            }
           

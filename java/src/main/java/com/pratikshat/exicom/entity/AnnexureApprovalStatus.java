@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class AnnexureApprovalStatus implements java.io.Serializable,OldPresist<AnnexureApprovalStatus>{
 
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -47,9 +47,9 @@ public class AnnexureApprovalStatus implements java.io.Serializable,OldPresist<A
 	}
 	
 
-	@javax.persistence.Transient transient AnnexureApprovalStatus old;
+	@jakarta.persistence.Transient transient AnnexureApprovalStatus old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(AnnexureApprovalStatus)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -2,26 +2,26 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LProductRequest implements java.io.Serializable,OldPresist<LProductRequest>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long locationProductRequestId;
 	String locationProductRequestManualId;//ID initials will be PR-
 	
 	@Column(length = 500)
 	String description;
 	java.util.Date needByDateTime;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	Location sourceLocation;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	Location destinationLocation;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date createdDate;
 	java.util.Date modifiedDate;
@@ -39,7 +39,7 @@ public class LProductRequest implements java.io.Serializable,OldPresist<LProduct
 	boolean shortClosed=false;
 
 	
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails ownerDetails;
 	
 	boolean synked;
@@ -240,9 +240,9 @@ public class LProductRequest implements java.io.Serializable,OldPresist<LProduct
 
 
 
-	@javax.persistence.Transient transient LProductRequest old;
+	@jakarta.persistence.Transient transient LProductRequest old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LProductRequest)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -19,10 +19,10 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipException;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -311,9 +311,9 @@ public class ExpenseManagementCustomRepositoryImpl implements ExpenseManagementC
 								.setParameter(2,expenseManagement.getExpenseManagementId())
 								.setParameter(3,false)
 								.getSingleResult();
-					}catch(javax.persistence.NoResultException ex) {
+					}catch(jakarta.persistence.NoResultException ex) {
 						throw new BadRequestException("You are not authorised");
-					}catch(javax.persistence.NonUniqueResultException ex) {
+					}catch(jakarta.persistence.NonUniqueResultException ex) {
 						throw new BadRequestException("You are not authorised");
 					}
 					
@@ -415,7 +415,7 @@ public class ExpenseManagementCustomRepositoryImpl implements ExpenseManagementC
 			getQuery.setParameter(1, expenseManagementId);
 			expenseManagement = (ExpenseManagement) getQuery.getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new Exception("Expense Management does not exist");
 		}
 		if(!expenseManagement.getOwner().getEmailId().equalsIgnoreCase(user.getUsername())) {
@@ -575,7 +575,7 @@ public class ExpenseManagementCustomRepositoryImpl implements ExpenseManagementC
 		entityManager.clear();
 	}
 
-	private String getApproverEmail(String role, String userMailId, javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role, String userMailId, jakarta.persistence.EntityManager _em) {
 		com.pratikshat.exicom.entity.EmployeeDetails emp = null;
 		emp = _em
 				.createQuery("select mng from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",
@@ -723,9 +723,9 @@ public class ExpenseManagementCustomRepositoryImpl implements ExpenseManagementC
 					.setParameter(2,expenseManagement.getExpenseManagementId())
 					.setParameter(3,false)
 					.getSingleResult();
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("You are not authorised");
-		}catch(javax.persistence.NonUniqueResultException ex) {
+		}catch(jakarta.persistence.NonUniqueResultException ex) {
 			throw new BadRequestException("You are not authorised");
 		}
 		if(_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())||dbProfile.samroleUsers(user.getUsername(), _toBeApproved.getAssignedTo().getEmailId())){

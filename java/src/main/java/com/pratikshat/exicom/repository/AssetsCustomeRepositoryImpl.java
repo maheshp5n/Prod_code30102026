@@ -7,12 +7,12 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
-import javax.transaction.Transactional;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
+import jakarta.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -256,7 +256,7 @@ public class AssetsCustomeRepositoryImpl implements AssetsCustomeRepository {
 		
 		com.pratikshat.exicom.entity.Assets _assets = null;
 		try {
-			javax.persistence.Query assetsQuery=em.createQuery("from Assets ast where ast.serialNumber=?1",com.pratikshat.exicom.entity.Assets.class);
+			jakarta.persistence.Query assetsQuery=em.createQuery("from Assets ast where ast.serialNumber=?1",com.pratikshat.exicom.entity.Assets.class);
 			assetsQuery.setParameter(1,assetsSerialNumber);
 			_assets=(com.pratikshat.exicom.entity.Assets)assetsQuery.getSingleResult();	
 		}catch(NoResultException ex) {

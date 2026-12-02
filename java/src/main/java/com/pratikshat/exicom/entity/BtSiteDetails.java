@@ -8,7 +8,7 @@ import java.io.Serializable;
 
 import org.apache.commons.lang.SerializationUtils;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})

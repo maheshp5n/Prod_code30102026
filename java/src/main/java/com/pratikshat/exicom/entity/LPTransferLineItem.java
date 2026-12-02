@@ -2,11 +2,11 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LPTransferLineItem implements java.io.Serializable,OldPresist<LPTransferLineItem>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long lpTransferLineitemId;
 	String lpTransferLineitemIdManualId;
 	String productSerialNumber;
@@ -14,13 +14,13 @@ public class LPTransferLineItem implements java.io.Serializable,OldPresist<LPTra
 	float quantityTransfer;
 	float quantityReceived;
 	boolean received;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	LPTransferItem transferItem;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails owner;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date createdDate;
 	java.util.Date modifiedDate;
@@ -221,9 +221,9 @@ public class LPTransferLineItem implements java.io.Serializable,OldPresist<LPTra
 	}
 	
 
-	@javax.persistence.Transient transient LPTransferLineItem old;
+	@jakarta.persistence.Transient transient LPTransferLineItem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LPTransferLineItem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

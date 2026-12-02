@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class MSLRequestRecentVisit implements java.io.Serializable,OldPresist<MSLRequestRecentVisit>{
 
 	@Id
@@ -73,9 +73,9 @@ public class MSLRequestRecentVisit implements java.io.Serializable,OldPresist<MS
 	
 	
 
-	@javax.persistence.Transient transient MSLRequestRecentVisit old;
+	@jakarta.persistence.Transient transient MSLRequestRecentVisit old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(MSLRequestRecentVisit)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -6,8 +6,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -95,7 +95,7 @@ public class BtApprovalRepositoryCustomeImpl implements BtApprovalRepositoryCust
 		sb.append("import com.pratikshat.exicom.interceptor.BeanUtil;");
 		
 		sb.append("public class BtApprovalCart"+fileName+" implements com.pratikshat.exicom.config.ApprovalWorkflowCrat{");
-		sb.append("public boolean isValid(Object obj,String dmlCommand,LoginUser user,javax.persistence.EntityManager em,BtApprovalStapes stape) throws com.pratikshat.exicom.exception.BadRequestException,com.pratikshat.exicom.exception.UnauthoriseException{");
+		sb.append("public boolean isValid(Object obj,String dmlCommand,LoginUser user,jakarta.persistence.EntityManager em,BtApprovalStapes stape) throws com.pratikshat.exicom.exception.BadRequestException,com.pratikshat.exicom.exception.UnauthoriseException{");
 		sb.append(source);
 		sb.append("}");
 		sb.append("}");

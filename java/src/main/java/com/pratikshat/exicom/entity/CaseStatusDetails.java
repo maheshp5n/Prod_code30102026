@@ -3,17 +3,17 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Set;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CaseStatusDetails implements java.io.Serializable,OldPresist<CaseStatusDetails>{
 	@Id
-	@GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int id;
 	
 	String caseStatusName;
@@ -71,9 +71,9 @@ public class CaseStatusDetails implements java.io.Serializable,OldPresist<CaseSt
 	}
 	
 
-	@javax.persistence.Transient transient CaseStatusDetails old;
+	@jakarta.persistence.Transient transient CaseStatusDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CaseStatusDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

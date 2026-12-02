@@ -2,12 +2,12 @@ package com.pratikshat.exicom.entity;
 
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
@@ -198,9 +198,9 @@ public class Products implements java.io.Serializable,OldPresist<Products>{
 	}
 	
 
-	@javax.persistence.Transient transient Products old;
+	@jakarta.persistence.Transient transient Products old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(Products)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

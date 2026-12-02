@@ -4,21 +4,21 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.Set;
 
-import javax.persistence.Cacheable;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.Cacheable;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 @Cacheable
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LoginUser implements UserDetails,java.io.Serializable,OldPresist<LoginUser>{
 
 	private static final long serialVersionUID = 1L;
@@ -134,9 +134,9 @@ public class LoginUser implements UserDetails,java.io.Serializable,OldPresist<Lo
 	}
 
 
-	@javax.persistence.Transient transient LoginUser old;
+	@jakarta.persistence.Transient transient LoginUser old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LoginUser)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

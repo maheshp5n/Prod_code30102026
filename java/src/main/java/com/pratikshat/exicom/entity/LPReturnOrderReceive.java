@@ -2,24 +2,24 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LPReturnOrderReceive implements java.io.Serializable,OldPresist<LPReturnOrderReceive>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long returnOrderReceiveId;
 	String returnOrderReceiveManualId;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	Location location;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	LProductReturnOrder returnOrder;
 	java.util.Date receiveDate;
 	float totalQuantityReceived;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails owner;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date createdDate;
 	java.util.Date modifirdBy;
@@ -163,9 +163,9 @@ public class LPReturnOrderReceive implements java.io.Serializable,OldPresist<LPR
 	
 	
 
-	@javax.persistence.Transient transient LPReturnOrderReceive old;
+	@jakarta.persistence.Transient transient LPReturnOrderReceive old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LPReturnOrderReceive)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

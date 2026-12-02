@@ -2,15 +2,15 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepairBERRemark implements java.io.Serializable,OldPresist<BRCRepairBERRemark>{
 
 	
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int berRemarkId;
 	String berRemarkName;
 	boolean synced;
@@ -45,9 +45,9 @@ public class BRCRepairBERRemark implements java.io.Serializable,OldPresist<BRCRe
 	
 	
 
-	@javax.persistence.Transient transient BRCRepairBERRemark old;
+	@jakarta.persistence.Transient transient BRCRepairBERRemark old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepairBERRemark)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -1,14 +1,14 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class MrnLineItems implements java.io.Serializable,OldPresist<MrnLineItems>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -45,9 +45,9 @@ public class MrnLineItems implements java.io.Serializable,OldPresist<MrnLineItem
 	
 	
 
-	@javax.persistence.Transient transient MrnLineItems old;
+	@jakarta.persistence.Transient transient MrnLineItems old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(MrnLineItems)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

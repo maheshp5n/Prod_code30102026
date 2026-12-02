@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.ManyToOne;
+import jakarta.persistence.ManyToOne;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CaseExpectedProblem implements java.io.Serializable,OldPresist<CaseExpectedProblem>{
 
-	@javax.persistence.Id
+	@jakarta.persistence.Id
 	long id;
 	
 	String problemName;
@@ -64,9 +64,9 @@ public class CaseExpectedProblem implements java.io.Serializable,OldPresist<Case
 	
 	
 
-	@javax.persistence.Transient transient CaseExpectedProblem old;
+	@jakarta.persistence.Transient transient CaseExpectedProblem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CaseExpectedProblem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

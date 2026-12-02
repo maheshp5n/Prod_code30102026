@@ -3,11 +3,11 @@ package com.pratikshat.exicom.repository;
 import java.text.SimpleDateFormat;
 import java.util.List;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -158,7 +158,7 @@ public class BtServiceAppointmentRepositoryCustomeImpl implements BtServiceAppoi
 					"select sa from BtServiceAppointment sa left join sa.caseDetails cs join sa.status st left join sa.claimStatus css left join sa.circleManager cm where cs.id=?1 order by sa.createDate desc",
 					BtServiceAppointment.class).setParameter(1, caseId).getResultList();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("Service Appointment does not exist");
 		}
 		return SAList;

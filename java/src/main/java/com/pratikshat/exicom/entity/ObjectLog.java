@@ -2,18 +2,18 @@ package com.pratikshat.exicom.entity;
 
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ObjectLog implements java.io.Serializable,OldPresist<ObjectLog>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -82,9 +82,9 @@ public class ObjectLog implements java.io.Serializable,OldPresist<ObjectLog>{
 	
 	
 
-	@javax.persistence.Transient transient ObjectLog old;
+	@jakarta.persistence.Transient transient ObjectLog old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ObjectLog)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -1,13 +1,13 @@
 //package com.pratikshat.exicom.entity;
 //
-//import javax.persistence.Entity;
-//import javax.persistence.EntityListeners;
-//import javax.persistence.FetchType;
-//import javax.persistence.Id;
-//import javax.persistence.ManyToOne;
-//import javax.persistence.OneToOne;
-//import javax.persistence.PostLoad;
-//import javax.persistence.Transient;
+//import jakarta.persistence.Entity;
+//import jakarta.persistence.EntityListeners;
+//import jakarta.persistence.FetchType;
+//import jakarta.persistence.Id;
+//import jakarta.persistence.ManyToOne;
+//import jakarta.persistence.OneToOne;
+//import jakarta.persistence.PostLoad;
+//import jakarta.persistence.Transient;
 //
 //import org.apache.commons.lang.SerializationUtils;
 //import org.springframework.data.jpa.domain.support.AuditingEntityListener;

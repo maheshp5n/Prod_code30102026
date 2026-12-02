@@ -2,14 +2,14 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 import org.springframework.security.core.GrantedAuthority;
 
@@ -17,7 +17,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LoginUserRoles implements GrantedAuthority,java.io.Serializable,OldPresist<LoginUserRoles>{
 
 	
@@ -65,9 +65,9 @@ public class LoginUserRoles implements GrantedAuthority,java.io.Serializable,Old
 	
 	
 
-	@javax.persistence.Transient transient LoginUserRoles old;
+	@jakarta.persistence.Transient transient LoginUserRoles old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LoginUserRoles)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

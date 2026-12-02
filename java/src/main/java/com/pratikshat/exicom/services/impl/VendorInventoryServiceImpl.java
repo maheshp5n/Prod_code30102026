@@ -7,10 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -65,7 +65,7 @@ public class VendorInventoryServiceImpl implements VendorInventoryService{
 					"select sa from ServiceAppointment sa left join sa.caseDetails cd join sa.status st left join sa.claimStatus cs join sa.circleManager cm where sa.serviceAppointmentId=?1",
 					ServiceAppointment.class).setParameter(1, id).getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new Exception("Service Appointment does not exist");
 		}
 		
@@ -92,7 +92,7 @@ public class VendorInventoryServiceImpl implements VendorInventoryService{
 								CaseDetails.class)
 						.setParameter(1, serviceAppointment.getCaseDetails().getCaseId()).getSingleResult();
 
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				throw new Exception("Case does not exist");
 			}
 
@@ -138,9 +138,9 @@ public class VendorInventoryServiceImpl implements VendorInventoryService{
 					templateQuery.setParameter(4, "assign_sa");
 
 					templateDetails = (TemplateDetails) templateQuery.getSingleResult();
-				} catch (javax.persistence.NoResultException nex) {
+				} catch (jakarta.persistence.NoResultException nex) {
 					nex.printStackTrace();
-				} catch (javax.persistence.NonUniqueResultException e) {
+				} catch (jakarta.persistence.NonUniqueResultException e) {
 					e.printStackTrace();
 				}
 				String smsMessage = null;
@@ -185,7 +185,7 @@ public class VendorInventoryServiceImpl implements VendorInventoryService{
 					"select sa from ServiceAppointment sa left join sa.caseDetails cd join sa.status st left join sa.claimStatus cs join sa.circleManager cm where sa.serviceAppointmentId=?1",
 					ServiceAppointment.class).setParameter(1, Long.parseLong(request.get("id").toString())).getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("Service Appointment does not exist");
 		}
 		
@@ -216,7 +216,7 @@ public class VendorInventoryServiceImpl implements VendorInventoryService{
 								CaseDetails.class)
 						.setParameter(1, serviceAppointment.getCaseDetails().getCaseId()).getSingleResult();
 
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("Case does not exist");
 			}
 
@@ -261,9 +261,9 @@ public class VendorInventoryServiceImpl implements VendorInventoryService{
 					templateQuery.setParameter(4, "assign_sa");
 
 					templateDetails = (TemplateDetails) templateQuery.getSingleResult();
-				} catch (javax.persistence.NoResultException nex) {
+				} catch (jakarta.persistence.NoResultException nex) {
 					nex.printStackTrace();
-				} catch (javax.persistence.NonUniqueResultException e) {
+				} catch (jakarta.persistence.NonUniqueResultException e) {
 					e.printStackTrace();
 				}
 				String smsMessage = null;
@@ -401,7 +401,7 @@ public class VendorInventoryServiceImpl implements VendorInventoryService{
 					"select sa from ServiceAppointment sa left join sa.caseDetails cd join sa.status st left join sa.claimStatus cs join sa.circleManager cm where sa.serviceAppointmentId=?1",
 					ServiceAppointment.class).setParameter(1, Long.parseLong(request.get("id").toString())).getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("Service Appointment does not exist");
 		}
 

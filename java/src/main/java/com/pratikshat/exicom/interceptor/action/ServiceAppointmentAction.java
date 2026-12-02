@@ -6,8 +6,6 @@ import java.net.URLEncoder;
 import java.text.SimpleDateFormat;
 
 import org.hibernate.StatelessSession;
-import org.hibernate.event.spi.EventSource;
-import org.hibernate.jpa.QueryHints;
 
 public class ServiceAppointmentAction {
 	com.pratikshat.exicom.entity.ServiceAppointment _erviceApointment;

@@ -2,52 +2,52 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.FetchType;
+import jakarta.persistence.FetchType;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepairInventoryReceive implements java.io.Serializable,OldPresist<BRCRepairInventoryReceive>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long receivingId;
 	String receivingName;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	CaseDetails caseDetails;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	Assets assets;
 	String invoiceNumber;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	Products product;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	LegalEntity legalEntity;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	SiteDetails site;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	ContactDetails contact;
 	java.util.Date invoiceDate;
 	String alterSerialNumber;
 	String challanNumber;
 	java.util.Date rjilChallanDate;
 	String locationStateOrCircle;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.EAGER)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.EAGER)
 	PackingCondition packingCondition;	
 	java.util.Date receivedDate;
 	String physicalDamageIfAny;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.EAGER)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.EAGER)
 	FaultObserved faultObserved;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.EAGER)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.EAGER)
 	BRCRepiarStatus brcRepariStatus;
 	String batteryVoltageBefoureRepair;
 	String remarks;
 	boolean synked;
-	@javax.persistence.OneToOne(mappedBy="receiveDetails")
+	@jakarta.persistence.OneToOne(mappedBy="receiveDetails")
 	BRCRepairInventoryReceiveRepairItem repariItem;
 	
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails ownerDetails;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date createdDate;
 	java.util.Date modifiedDate;
@@ -397,9 +397,9 @@ public class BRCRepairInventoryReceive implements java.io.Serializable,OldPresis
 	
 	
 
-	@javax.persistence.Transient transient BRCRepairInventoryReceive old;
+	@jakarta.persistence.Transient transient BRCRepairInventoryReceive old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepairInventoryReceive)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

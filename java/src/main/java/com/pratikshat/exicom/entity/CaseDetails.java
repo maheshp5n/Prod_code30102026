@@ -3,20 +3,20 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.EntityListeners;
-import javax.persistence.FetchType;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.PostLoad;
-import javax.persistence.Transient;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.Transient;
 
 import org.apache.commons.lang.SerializationUtils;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
-@javax.persistence.Entity
+@jakarta.persistence.Entity
 @EntityListeners(ObjectAuditListener.class)
 public class CaseDetails implements java.io.Serializable,OldPresist<CaseDetails>{
 	public CaseDetails(long caseId) {
@@ -27,8 +27,8 @@ public class CaseDetails implements java.io.Serializable,OldPresist<CaseDetails>
 	
 	}
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long caseId;
 	@ManyToOne
 	BusinessDomain businessDomain;

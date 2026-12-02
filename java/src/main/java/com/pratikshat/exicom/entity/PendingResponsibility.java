@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class PendingResponsibility implements java.io.Serializable,OldPresist<PendingResponsibility>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long PendingResponsibilityId;
 	
 	String PendingResponsibilityName;
@@ -55,9 +55,9 @@ public class PendingResponsibility implements java.io.Serializable,OldPresist<Pe
 	
 	
 
-	@javax.persistence.Transient transient PendingResponsibility old;
+	@jakarta.persistence.Transient transient PendingResponsibility old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(PendingResponsibility)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -2,14 +2,14 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepiarBalancedAt implements java.io.Serializable,OldPresist<BRCRepiarBalancedAt>{
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int balancedAtId;
 	String balancedAtName;
 	boolean synced;
@@ -43,9 +43,9 @@ public class BRCRepiarBalancedAt implements java.io.Serializable,OldPresist<BRCR
 	
 	
 
-	@javax.persistence.Transient transient BRCRepiarBalancedAt old;
+	@jakarta.persistence.Transient transient BRCRepiarBalancedAt old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepiarBalancedAt)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

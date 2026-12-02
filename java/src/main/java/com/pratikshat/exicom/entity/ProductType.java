@@ -1,13 +1,13 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ProductType implements java.io.Serializable,OldPresist<ProductType>{
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long typeId;
 	
 	String typeName;
@@ -46,9 +46,9 @@ public class ProductType implements java.io.Serializable,OldPresist<ProductType>
 	
 	
 
-	@javax.persistence.Transient transient ProductType old;
+	@jakarta.persistence.Transient transient ProductType old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ProductType)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

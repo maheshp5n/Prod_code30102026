@@ -1,6 +1,6 @@
 package com.pratikshat.exicom.config;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import com.pratikshat.exicom.entity.BtApprovalStapes;
 import com.pratikshat.exicom.entity.LoginUser;

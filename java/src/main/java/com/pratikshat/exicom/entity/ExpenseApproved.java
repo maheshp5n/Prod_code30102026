@@ -3,14 +3,14 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ExpenseApproved implements java.io.Serializable,OldPresist<ExpenseApproved>{
 
 	@Id
@@ -428,9 +428,9 @@ public class ExpenseApproved implements java.io.Serializable,OldPresist<ExpenseA
 		this.isSynced = isSynced;
 	}
 
-	@javax.persistence.Transient transient ExpenseApproved old;
+	@jakarta.persistence.Transient transient ExpenseApproved old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ExpenseApproved)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

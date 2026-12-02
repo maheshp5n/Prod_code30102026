@@ -1,17 +1,17 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ZoneDetails implements java.io.Serializable,OldPresist<ZoneDetails>{
 	@Id
 	String zoneName;
-	@javax.persistence.ManyToOne
+	@jakarta.persistence.ManyToOne
 	EmployeeDetails createdBy;
 	java.util.Date createdDate;
-	@javax.persistence.ManyToOne
+	@jakarta.persistence.ManyToOne
 	EmployeeDetails modifyedBy;
 	java.util.Date modifyedDate;
 	
@@ -121,9 +121,9 @@ public class ZoneDetails implements java.io.Serializable,OldPresist<ZoneDetails>
 	}
 	
 
-	@javax.persistence.Transient transient ZoneDetails old;
+	@jakarta.persistence.Transient transient ZoneDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ZoneDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

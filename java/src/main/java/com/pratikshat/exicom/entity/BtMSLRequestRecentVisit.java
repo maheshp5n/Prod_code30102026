@@ -3,17 +3,17 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
-@javax.persistence.EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
+@jakarta.persistence.EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
 public class BtMSLRequestRecentVisit implements Serializable,OldPresist<BtMSLRequestRecentVisit>{
 
 	
@@ -80,9 +80,9 @@ public class BtMSLRequestRecentVisit implements Serializable,OldPresist<BtMSLReq
 
 
 
-	@javax.persistence.Transient transient BtMSLRequestRecentVisit old;
+	@jakarta.persistence.Transient transient BtMSLRequestRecentVisit old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BtMSLRequestRecentVisit)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

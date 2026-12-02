@@ -2,16 +2,16 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CaseReasonDetails implements java.io.Serializable,OldPresist<CaseReasonDetails>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -116,9 +116,9 @@ public class CaseReasonDetails implements java.io.Serializable,OldPresist<CaseRe
 		return String.valueOf(reasonId);
 	}
 
-	@javax.persistence.Transient transient CaseReasonDetails old;
+	@jakarta.persistence.Transient transient CaseReasonDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CaseReasonDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

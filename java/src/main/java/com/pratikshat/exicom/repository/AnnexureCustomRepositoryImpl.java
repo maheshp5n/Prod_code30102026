@@ -12,10 +12,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
@@ -687,7 +687,7 @@ public class AnnexureCustomRepositoryImpl implements AnnexureCustomRepository {
 			getQuery.setParameter(1, annexureId);
 			annexure = (Annexure) getQuery.getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("Annexure does not exist");
 		}
 
@@ -842,7 +842,7 @@ public class AnnexureCustomRepositoryImpl implements AnnexureCustomRepository {
 		entityManager.clear();
 	}
 
-	private String getApproverEmail(String role, String userMailId, javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role, String userMailId, jakarta.persistence.EntityManager _em) {
 		com.pratikshat.exicom.entity.EmployeeDetails emp = null;
 		emp = _em
 				.createQuery("select mng from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",

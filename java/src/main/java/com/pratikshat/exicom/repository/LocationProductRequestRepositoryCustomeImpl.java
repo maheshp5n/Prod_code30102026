@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.Query;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -62,8 +62,8 @@ import com.pratikshat.exicom.utils.SmsNotifier;
 @Repository
 public class LocationProductRequestRepositoryCustomeImpl implements LocationProductRequestRepositoryCustome {
 
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager em;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager em;
 
 	@Autowired
 	ProductLineItemRepository dbProductLineItem;
@@ -117,7 +117,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 		req.setModifiedDate(new Date());
 		em.persist(req);
 
-		javax.persistence.Query getProductRequestQuery = em.createQuery(
+		jakarta.persistence.Query getProductRequestQuery = em.createQuery(
 				"select lr from LProductRequest lr join lr.sourceLocation sl join lr.destinationLocation dl join sl.owner onr left join onr.contact cnt where lr.locationProductRequestId=?1",
 				com.pratikshat.exicom.entity.LProductRequest.class).setParameter(1, prdId);
 		com.pratikshat.exicom.entity.LProductRequest pr = (com.pratikshat.exicom.entity.LProductRequest) getProductRequestQuery
@@ -180,7 +180,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 		ServiceRecource sr = em.createQuery("select sr from ServiceRecource sr where sr.user=?1", ServiceRecource.class)
 				.setParameter(1, new EmployeeDetails(user.getUsername())).getSingleResult();
 
-		// javax.persistence.Query productRequestQuery=em.createQuery("select lpr from
+		// jakarta.persistence.Query productRequestQuery=em.createQuery("select lpr from
 		// LProductRequest lpr join lpr.ownerDetails ownr where
 		// lpr.locationProductRequestId=?1",com.pratikshat.exicom.entity.LProductRequest.class).setParameter(1,id).getSingleResult();
 		com.pratikshat.exicom.entity.LProductRequest lpReq = null;
@@ -225,9 +225,9 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 					.setParameter(3,false)
 					.getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 
-		} catch (javax.persistence.NonUniqueResultException ex) {
+		} catch (jakarta.persistence.NonUniqueResultException ex) {
 			throw new BadRequestException("Multiple item found with same partocde "+itemRequest.getProductPartCode());
 		}
 		 if(_lineitems==null) {
@@ -324,7 +324,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 						"select item.okQuantity from LocationProductItem item join item.product prd join item.location loc where loc.locationId=?1 and prd.productPartCode=?2",
 						Float.class).setParameter(1, _location.getLocationId())
 						.setParameter(2, _product.getProductPartCode()).getSingleResult();
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				okQty = 0;
 			}
 
@@ -351,7 +351,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 					"select req from LProductRequest req left join req.sourceLocation sloc left join req.destinationLocation dloc left join sloc.owner sown where req.locationProductRequestId=?1",
 					com.pratikshat.exicom.entity.LProductRequest.class)
 					.setParameter(1, tRequest.getLocationProductRequestId()).getSingleResult();
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("Product Request not found");
 		}
 
@@ -406,7 +406,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 						com.pratikshat.exicom.entity.LProductRequestLineItem.class)
 						.setParameter(1, tRequest.getLocationProductRequestId())
 						.setParameter(2, _tItem.getLpRequestLineItemId()).getSingleResult();
-			} catch (javax.persistence.NoResultException | javax.persistence.NonUniqueResultException ex) {
+			} catch (jakarta.persistence.NoResultException | jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("Product request does not contain");
 			}
 			
@@ -534,7 +534,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 									_llItem.getLocationProductItem().getProduct().getProductPartCode()));
 						}
 
-					} catch (javax.persistence.NoResultException | javax.persistence.NonUniqueResultException ex) {
+					} catch (jakarta.persistence.NoResultException | jakarta.persistence.NonUniqueResultException ex) {
 						throw new BadRequestException(
 								String.format("No Serial Number %s is in Location stock", serialNumber));
 					}
@@ -710,7 +710,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 			owner = destLocation.getOwner();
 			sourceLocation = request.getSourceLocation();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("Invalid Request");
 		}
 		if (destLocation.getLocationId() != sr.getLocation().getLocationId()) {
@@ -751,7 +751,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 				requestLineItem = _tItem.getLpRequestLineItem();
 				// _receive.setProductTransfer(transfer);
 				transfer.setReceivedDate(new Date());
-			} catch (javax.persistence.NoResultException noResult) {
+			} catch (jakarta.persistence.NoResultException noResult) {
 				throw new BadRequestException("Invalid request");
 			}
 
@@ -818,9 +818,9 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 						"select lItem from LocationProductItem lItem where lItem.product=?1 and lItem.location=?2",
 						com.pratikshat.exicom.entity.LocationProductItem.class).setParameter(1, products)
 						.setParameter(2, destLocation).getSingleResult();
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 
-			} catch (javax.persistence.NonUniqueResultException ex) {
+			} catch (jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("Invalid Request");
 			}
 			if (lItem != null) {
@@ -845,7 +845,7 @@ public class LocationProductRequestRepositoryCustomeImpl implements LocationProd
 					em.createQuery(
 							"select sItem from LocationProductItem sItem where sItem.product=?1 and sItem.location=?2")
 							.setParameter(1, products).setParameter(2, sourceLocation).getSingleResult();
-				} catch (javax.persistence.NoResultException ex) {
+				} catch (jakarta.persistence.NoResultException ex) {
 					// throw new BadRequestException("Invalid Request");
 				}
 

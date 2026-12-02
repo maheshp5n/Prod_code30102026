@@ -4,13 +4,13 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Map;
 
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.persistence.PostLoad;
-import javax.persistence.Transient;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.Transient;
 
 import org.apache.commons.lang.SerializationUtils;
 
@@ -47,7 +47,7 @@ public class EmployeeDetails implements java.io.Serializable,OldPresist<Employee
 	@ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails approvalManager;
 	@JsonIgnore
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	UserProfile userProfile;
 	
 	Date createdDate;

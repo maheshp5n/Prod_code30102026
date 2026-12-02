@@ -2,24 +2,24 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.CascadeType;
-import javax.persistence.FetchType;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.FetchType;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BtLocationProductItem implements Serializable,OldPresist<BtLocationProductItem>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
 	String locationProductItemId;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY,cascade = CascadeType.ALL)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY,cascade = CascadeType.ALL)
 	BtProducts product;
 	float quantityInOnHand;
 	String quantityUnitOfMasur;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	Location location;
 	
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	BtLocationProductItem parentLocationProductItem;
 	
 	float hslQuantity;
@@ -36,10 +36,10 @@ public class BtLocationProductItem implements Serializable,OldPresist<BtLocation
 	float refurbished=0;
 	float doaQuantity=0;
 	
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails createdBy;
 	java.util.Date createdDate;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date modifiedDate;
 	
@@ -314,9 +314,9 @@ public class BtLocationProductItem implements Serializable,OldPresist<BtLocation
 
 
 
-	@javax.persistence.Transient transient BtLocationProductItem old;
+	@jakarta.persistence.Transient transient BtLocationProductItem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BtLocationProductItem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

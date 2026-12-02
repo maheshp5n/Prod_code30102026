@@ -4,8 +4,8 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import javax.persistence.NonUniqueResultException;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -1,12 +1,12 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.FetchType;
-import javax.persistence.ManyToOne;
-import javax.persistence.PostLoad;
-import javax.persistence.Transient;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.Transient;
 
 import org.apache.commons.lang.SerializationUtils;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -16,18 +16,18 @@ import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 @Entity
 @EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
 public class BtServiceAppoinmentProductConsumed extends Auditable<EmployeeDetails> implements java.io.Serializable,OldPresist<BtServiceAppoinmentProductConsumed>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
 	String manualId;
 	boolean synked;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	BtServiceAppointment serviceAppointment;
 	@ManyToOne(fetch=FetchType.LAZY)
 	BtProducts replaced;
 	@ManyToOne(fetch=FetchType.LAZY)
 	BtProducts consumed;
-	@javax.persistence.ManyToOne(fetch=FetchType.EAGER)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.EAGER)
 	ProductConsumptionType consumptionType;
 	float quantity;
 	@Column(length =1000)

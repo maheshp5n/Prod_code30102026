@@ -3,15 +3,15 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CustomerInventory implements java.io.Serializable,OldPresist<CustomerInventory>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -195,9 +195,9 @@ public class CustomerInventory implements java.io.Serializable,OldPresist<Custom
 
 
 
-	@javax.persistence.Transient transient CustomerInventory old;
+	@jakarta.persistence.Transient transient CustomerInventory old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CustomerInventory)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

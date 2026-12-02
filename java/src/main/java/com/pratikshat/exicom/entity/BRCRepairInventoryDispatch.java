@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepairInventoryDispatch implements java.io.Serializable,OldPresist<BRCRepairInventoryDispatch>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long dispatchId;
 	String podNumber;
 	String dispatchMode;
@@ -16,14 +16,14 @@ public class BRCRepairInventoryDispatch implements java.io.Serializable,OldPresi
 	String sapDeleveryChallanNumber;
 	java.util.Date dispatchDate;
 	
-	@javax.persistence.OneToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.OneToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	BRCRepairInventoryReceiveRepairItem repariItem;
 	
-	@javax.persistence.ManyToOne
+	@jakarta.persistence.ManyToOne
 	EmployeeDetails ownerDetails;
-	@javax.persistence.ManyToOne
+	@jakarta.persistence.ManyToOne
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne
+	@jakarta.persistence.ManyToOne
 	EmployeeDetails modifiedBy;
 	
 	java.util.Date createdDate;
@@ -195,9 +195,9 @@ public class BRCRepairInventoryDispatch implements java.io.Serializable,OldPresi
 	}
 	
 
-	@javax.persistence.Transient transient BRCRepairInventoryDispatch old;
+	@jakarta.persistence.Transient transient BRCRepairInventoryDispatch old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepairInventoryDispatch)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -3,7 +3,7 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Objects;
 
-import javax.persistence.Embeddable;
+import jakarta.persistence.Embeddable;
 
 @Embeddable
 public class WccCustomerServiceAppointmentId implements Serializable {

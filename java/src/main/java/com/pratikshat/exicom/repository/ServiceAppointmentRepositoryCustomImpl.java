@@ -12,11 +12,11 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.apache.logging.log4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -135,7 +135,7 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 						com.pratikshat.exicom.entity.CaseDetails.class)
 						.setParameter(1, serviceAppointmentRequest.getServiceAppointmentId()).getSingleResult();
 
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				throw new Exception("Case details not found");
 			}
 
@@ -155,7 +155,7 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 //							throw new Exception("Please fill the Battery FSR first");
 //						}
 //
-//					} catch (javax.persistence.NoResultException ex) {
+//					} catch (jakarta.persistence.NoResultException ex) {
 //
 //					}
 //				}
@@ -544,16 +544,16 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 			   	       			}
 			   				 String msgs=prob.toString();
 			   					try {
-			   						javax.persistence.Query templateQuery=entityManager.createQuery("select tmpd from TemplateDetails tmpd where tmpd.active=?1 and tmpd.templateType=?2 and tmpd.businessDomain=?3 and tmpd.eventName=?4",TemplateDetails.class);
+			   						jakarta.persistence.Query templateQuery=entityManager.createQuery("select tmpd from TemplateDetails tmpd where tmpd.active=?1 and tmpd.templateType=?2 and tmpd.businessDomain=?3 and tmpd.eventName=?4",TemplateDetails.class);
 			   						templateQuery.setParameter(1,true);
 			   						templateQuery.setParameter(2,TemplateType.SMS);
 			   						templateQuery.setParameter(3,new BusinessDomain(2));
 			   						templateQuery.setParameter(4,"DCT_Case_closer");
 
 			   						templateDetails = (TemplateDetails) templateQuery.getSingleResult();
-			   					} catch (javax.persistence.NoResultException nex) {
+			   					} catch (jakarta.persistence.NoResultException nex) {
 			   						throw new com.pratikshat.exicom.exception.BadRequestException(nex);
-			   					} catch (javax.persistence.NonUniqueResultException e) {
+			   					} catch (jakarta.persistence.NonUniqueResultException e) {
 			   						throw new com.pratikshat.exicom.exception.BadRequestException(e);
 			   					}
 			   				
@@ -998,7 +998,7 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 					"select sa from ServiceAppointment sa left join sa.caseDetails cs join sa.status st left join sa.claimStatus css left join sa.circleManager cm where cs.caseId=?1 order by sa.createDate desc",
 					ServiceAppointment.class).setParameter(1, caseId).getResultList();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new Exception("Service Appointment does not exist");
 		}
 
@@ -1032,7 +1032,7 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 			tobeApprovedQuery.setParameter(3, false);
 			tobeApproved = (ToBeApproved) tobeApprovedQuery.getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 
 		}
 
@@ -1195,7 +1195,7 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 					"select sa from ServiceAppointment sa left join sa.caseDetails cd join sa.status st left join sa.claimStatus cs join sa.circleManager cm where sa.serviceAppointmentId=?1",
 					ServiceAppointment.class).setParameter(1, request.getServiceAppointmentId()).getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new Exception("Service Appointment does not exist");
 		}
 		if (!serviceAppointment.getCircleManager().getEmailId().equalsIgnoreCase(user.getUsername())) {
@@ -1224,7 +1224,7 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 								CaseDetails.class)
 						.setParameter(1, serviceAppointment.getCaseDetails().getCaseId()).getSingleResult();
 
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				throw new Exception("Case does not exist");
 			}
 
@@ -1270,9 +1270,9 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 //					templateQuery.setParameter(4, "assign_sa");
 //
 //					templateDetails = (TemplateDetails) templateQuery.getSingleResult();
-//				} catch (javax.persistence.NoResultException nex) {
+//				} catch (jakarta.persistence.NoResultException nex) {
 //					nex.printStackTrace();
-//				} catch (javax.persistence.NonUniqueResultException e) {
+//				} catch (jakarta.persistence.NonUniqueResultException e) {
 //					e.printStackTrace();
 //				}
 //				String smsMessage = null;
@@ -1306,7 +1306,7 @@ public class ServiceAppointmentRepositoryCustomImpl implements ServiceAppointmen
 		return request;
 	}
 
-	private String getApproverEmail(String role, String userMailId, javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role, String userMailId, jakarta.persistence.EntityManager _em) {
 		com.pratikshat.exicom.entity.EmployeeDetails emp = null;
 		emp = _em
 				.createQuery("select mng from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",

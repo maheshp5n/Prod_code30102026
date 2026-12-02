@@ -2,11 +2,11 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CountryDetails implements java.io.Serializable,OldPresist<CountryDetails>{
 	@Id
 	String conuntryId;
@@ -74,9 +74,9 @@ public class CountryDetails implements java.io.Serializable,OldPresist<CountryDe
 		return conuntryId;
 	 }
 
-	@javax.persistence.Transient transient CountryDetails old;
+	@jakarta.persistence.Transient transient CountryDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CountryDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

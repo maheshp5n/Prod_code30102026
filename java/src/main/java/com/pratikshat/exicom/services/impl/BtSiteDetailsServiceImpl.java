@@ -52,7 +52,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.PersistenceContext;
 
 /*Author -Deepak punethaa
  * date- 02-06-2021
@@ -69,7 +69,7 @@ public class BtSiteDetailsServiceImpl implements BtSiteDetailsService {
 	@Autowired
 	com.pratikshat.exicom.repository.UserProfileRepository dbProfile;
 	@PersistenceContext
-	javax.persistence.EntityManager entityManager;
+	jakarta.persistence.EntityManager entityManager;
 	@Autowired
 	JdbcTemplate jdbc;
 	@Autowired

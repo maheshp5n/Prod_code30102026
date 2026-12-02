@@ -12,10 +12,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.Query;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -78,8 +78,8 @@ import com.pratikshat.exicom.utils.SmsNotifier;
 @Repository
 public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepositoryCustome {
 
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager em;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager em;
 
 	@Autowired
 	JdbcTemplate jdbc;
@@ -139,7 +139,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 					.createQuery("select apr from ToBeApproved apr join apr.assignedTo asg where apr.id=?1",
 							com.pratikshat.exicom.entity.ToBeApproved.class)
 					.setParameter(1, appRequest.getApprovalId()).getSingleResult();
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("No data found");
 		}
 		__assignedUser = _toBeApproved.getAssignedTo().getEmailId();
@@ -170,7 +170,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 							.setParameter(1,
 									new com.pratikshat.exicom.entity.Approval(_toBeApproved.getApprovalRuleId()))
 							.setParameter(2, _toBeApproved.getStage()).getSingleResult();
-				} catch (javax.persistence.NoResultException ex) {
+				} catch (jakarta.persistence.NoResultException ex) {
 					throw new BadRequestException("Invalid Request stapes not match");
 				}
 				EmployeeDetails employeeDetails = null;
@@ -308,7 +308,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 						com.pratikshat.exicom.entity.ApprovalSteps.class)
 						.setParameter(1, new com.pratikshat.exicom.entity.Approval(_toBeApproved.getApprovalRuleId()))
 						.setParameter(2, _toBeApproved.getStage()).getSingleResult();
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("Invalid Request stapes not match");
 			}
 
@@ -725,7 +725,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 						com.pratikshat.exicom.entity.ApprovalSteps.class)
 						.setParameter(1, new com.pratikshat.exicom.entity.Approval(_toBeApproved.getApprovalRuleId()))
 						.setParameter(2, _toBeApproved.getStage()).getSingleResult();
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("Invalid Request steps not match");
 			}
 			String idOldValue = "";
@@ -1488,7 +1488,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 		return appRequest;
 	}
 
-	private String getApproverEmail(String role, String userMailId, javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role, String userMailId, jakarta.persistence.EntityManager _em) {
 
 		com.pratikshat.exicom.entity.EmployeeDetails emp = null;
 		emp = _em
@@ -1507,14 +1507,14 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 		return getApproverEmail(role, emp.getEmailId(), _em);
 	}
 
-	private String getApprovalManager(String currentUser, javax.persistence.EntityManager _em) {
+	private String getApprovalManager(String currentUser, jakarta.persistence.EntityManager _em) {
 		String empManager = _em.createQuery(
 				"select mng.emailId from EmployeeDetails emp join emp.approvalManager mng where emp.emailId=?1",
 				String.class).setParameter(1, currentUser).getSingleResult();
 		return empManager;
 	}
 
-	private String getManager(String currentUser, javax.persistence.EntityManager _em) {
+	private String getManager(String currentUser, jakarta.persistence.EntityManager _em) {
 		String manager = _em
 				.createQuery("select mng.emailId from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",
 						String.class)
@@ -1522,7 +1522,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 		return manager;
 	}
 
-	private void updateMSLOnFinalApproval(long objectId, String userEmaiid, javax.persistence.EntityManager _em) {
+	private void updateMSLOnFinalApproval(long objectId, String userEmaiid, jakarta.persistence.EntityManager _em) {
 		java.util.List<com.pratikshat.exicom.entity.MSLRequestItem> items = _em.createQuery(
 				"select item from MSLRequestItem item join item.mslRequest rq join rq.warehouse wr join item.products prd where rq=?1",
 				com.pratikshat.exicom.entity.MSLRequestItem.class)
@@ -1541,7 +1541,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 						.setParameter(3, new com.pratikshat.exicom.entity.EmployeeDetails(userEmaiid))
 						.setParameter(4, new java.util.Date()).setParameter(5, locationItem.getId()).executeUpdate();
 
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				locationItem = new com.pratikshat.exicom.entity.LocationProductItem();
 				locationItem.setCreatedBy(new com.pratikshat.exicom.entity.EmployeeDetails(userEmaiid));
 				locationItem.setCreatedDate(new java.util.Date());
@@ -1565,7 +1565,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 	}
 
 	public void createServiceAppointment(long objectId, String userEmaiid,
-			javax.persistence.EntityManager entityManager) throws Exception {
+			jakarta.persistence.EntityManager entityManager) throws Exception {
 
 		CaseDetails _caseDetails = null;
 		try {
@@ -1807,7 +1807,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 	}
 
 	public void addToArchiveExpenseAfterApproval(long objectId, String userEmaiid,
-			javax.persistence.EntityManager entityManager) throws Exception {
+			jakarta.persistence.EntityManager entityManager) throws Exception {
 
 		new ExpenseApprovedAmountCalculation(objectId, userEmaiid, entityManager).calculate();
 

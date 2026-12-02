@@ -2,15 +2,15 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class DcrRepariCitemsSerial implements java.io.Serializable,OldPresist<DcrRepariCitemsSerial>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -45,9 +45,9 @@ public class DcrRepariCitemsSerial implements java.io.Serializable,OldPresist<Dc
 	
 	
 
-	@javax.persistence.Transient transient DcrRepariCitemsSerial old;
+	@jakarta.persistence.Transient transient DcrRepariCitemsSerial old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(DcrRepariCitemsSerial)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

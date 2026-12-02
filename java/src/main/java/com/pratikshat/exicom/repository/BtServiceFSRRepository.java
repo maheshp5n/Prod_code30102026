@@ -1,6 +1,6 @@
 package com.pratikshat.exicom.repository;
 
-import java.util.Map;import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.Map;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -33,8 +33,8 @@ public interface BtServiceFSRRepository extends JpaRepository<BtFsr, Long>,BtSer
 //			+ "WHERE fsr.`id`=:id",nativeQuery = true)
 //	Map<String,Object> getSingleServiceFSR(@Param("id") Long id);
 	
-	@Query("select new com.pratikshat.exicom.model.response.BtServiceFSRResponse(fsr) from BtFsr fsr left join fsr.btServiceAppointment sa left join fsr.btSiteType siteTpe"
-			+ "left join fsr.btSiteEnvironmentalConditions ser left join fsr.btCoolingMethod cm left join fsr.btPowerPlantMake ppm left join fsr.btPendingReasonCustomerBucket prcb"
+	@Query("select new com.pratikshat.exicom.model.response.BtServiceFSRResponse(fsr) from BtFsr fsr left join fsr.btServiceAppointment sa left join fsr.btSiteType siteTpe "
+			+ "left join fsr.btSiteEnvironmentalConditions ser left join fsr.btCoolingMethod cm left join fsr.btPowerPlantMake ppm left join fsr.btPendingReasonCustomerBucket prcb "
 			+ "left join fsr.btSolutionImparted si where fsr.id=:id")
 	BtServiceFSRResponse getByServiceFSRId(@Param("id") long id);
 	

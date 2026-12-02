@@ -3,19 +3,19 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LocalConveyanceExpense implements java.io.Serializable,OldPresist<LocalConveyanceExpense>{
 
 	@Id
-	@GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
 	
 	String manualId;
@@ -209,9 +209,9 @@ public class LocalConveyanceExpense implements java.io.Serializable,OldPresist<L
 	
 	
 
-	@javax.persistence.Transient transient LocalConveyanceExpense old;
+	@jakarta.persistence.Transient transient LocalConveyanceExpense old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LocalConveyanceExpense)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

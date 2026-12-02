@@ -1,16 +1,16 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
 @Entity
 @EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BtCustomerWccReject implements java.io.Serializable, OldPresist<BtCustomerWccReject> {
 	
 	@Id
-	@GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int id;
 	String wccCustomerRejectList;
 	
@@ -39,9 +39,9 @@ public class BtCustomerWccReject implements java.io.Serializable, OldPresist<BtC
 	}
 
 
-	@javax.persistence.Transient transient BtCustomerWccReject old;
+	@jakarta.persistence.Transient transient BtCustomerWccReject old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		this.old=(BtCustomerWccReject)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

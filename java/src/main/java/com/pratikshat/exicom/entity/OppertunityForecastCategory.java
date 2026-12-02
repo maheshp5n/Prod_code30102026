@@ -1,13 +1,13 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class OppertunityForecastCategory implements java.io.Serializable,OldPresist<OppertunityForecastCategory>{
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long oppertunityForecastCategoryId;
 	
 	String oppertunityForecastCategoryName;
@@ -56,9 +56,9 @@ public class OppertunityForecastCategory implements java.io.Serializable,OldPres
 	
 
 
-	@javax.persistence.Transient transient OppertunityForecastCategory old;
+	@jakarta.persistence.Transient transient OppertunityForecastCategory old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(OppertunityForecastCategory)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -11,7 +11,7 @@
 			spring-boot-starter-parent
 		</artifactId>
 		<version>
-			2.7.18
+			3.3.6
 		</version>
 		<relativePath />
 		<!-- lookup parent from repository -->
@@ -110,8 +110,8 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-ui</artifactId>
-			<version>1.7.0</version>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>2.6.0</version>
 		</dependency>
 
 
@@ -122,15 +122,8 @@
 			<version>3.15 </version>
 		</dependency>
 		<dependency>
-			<groupId>
-				javax.mail
-			</groupId>
-			<artifactId>
-				mail
-			</artifactId>
-			<version>
-				1.4.5
-			</version>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>

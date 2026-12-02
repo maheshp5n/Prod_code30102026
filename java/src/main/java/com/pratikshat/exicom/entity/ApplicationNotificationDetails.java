@@ -3,17 +3,17 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 import com.pratikshat.exicom.interceptor.ApplicationNotificationListener;
 
 
 @Entity
-@javax.persistence.EntityListeners(ApplicationNotificationListener.class)
+@jakarta.persistence.EntityListeners(ApplicationNotificationListener.class)
 public class ApplicationNotificationDetails implements java.io.Serializable,OldPresist<ApplicationNotificationDetails>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -97,9 +97,9 @@ public class ApplicationNotificationDetails implements java.io.Serializable,OldP
 	}
 	
 
-	@javax.persistence.Transient transient ApplicationNotificationDetails old;
+	@jakarta.persistence.Transient transient ApplicationNotificationDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ApplicationNotificationDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

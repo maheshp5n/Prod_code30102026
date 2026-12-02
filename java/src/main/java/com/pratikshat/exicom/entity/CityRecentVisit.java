@@ -3,13 +3,13 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CityRecentVisit implements java.io.Serializable,OldPresist<CityRecentVisit>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -77,9 +77,9 @@ public class CityRecentVisit implements java.io.Serializable,OldPresist<CityRece
 		this.visitDate = visitDate;
 	}
 
-	@javax.persistence.Transient transient CityRecentVisit old;
+	@jakarta.persistence.Transient transient CityRecentVisit old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CityRecentVisit)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

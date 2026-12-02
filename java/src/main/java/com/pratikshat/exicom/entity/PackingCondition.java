@@ -2,11 +2,11 @@ package com.pratikshat.exicom.entity;
 
 
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class PackingCondition implements java.io.Serializable,OldPresist<PackingCondition>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int id;
 	String name;
 	boolean synced;
@@ -52,9 +52,9 @@ public class PackingCondition implements java.io.Serializable,OldPresist<Packing
 	}
 	
 
-	@javax.persistence.Transient transient PackingCondition old;
+	@jakarta.persistence.Transient transient PackingCondition old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(PackingCondition)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

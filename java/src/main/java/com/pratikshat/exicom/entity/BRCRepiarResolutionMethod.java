@@ -2,14 +2,14 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepiarResolutionMethod implements java.io.Serializable,OldPresist<BRCRepiarResolutionMethod>{
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int resolutionMethodId;
 	String resolutionMethodName;
 	boolean synced;
@@ -41,9 +41,9 @@ public class BRCRepiarResolutionMethod implements java.io.Serializable,OldPresis
 	
 	
 
-	@javax.persistence.Transient transient BRCRepiarResolutionMethod old;
+	@jakarta.persistence.Transient transient BRCRepiarResolutionMethod old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepiarResolutionMethod)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

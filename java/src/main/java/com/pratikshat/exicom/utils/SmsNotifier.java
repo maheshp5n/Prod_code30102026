@@ -6,7 +6,7 @@ import java.io.InputStreamReader;
 import java.util.Date;
 import java.util.List;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import com.pratikshat.exicom.entity.SmsLog;
 import com.pratikshat.exicom.entity.SmsSetting;

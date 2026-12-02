@@ -9,8 +9,8 @@ import java.security.Principal;
 import java.util.Arrays;
 import java.util.Properties;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletResponse;
 import javax.tools.JavaCompiler;
 import javax.tools.JavaFileObject;
 import javax.tools.StandardJavaFileManager;
@@ -215,7 +215,7 @@ public class WorkflowController {
 		String source=String.format("import com.pratikshat.exicom.entity.*;\n"
 				+"import com.pratikshat.exicom.utils.*;\n"
 				+"public class %s {"
-				+"public void executeTask(javax.persistence.EntityManager em,Object object,com.pratikshat.exicom.entity.LoginUser user) throws Exception{%s}"
+				+"public void executeTask(jakarta.persistence.EntityManager em,Object object,com.pratikshat.exicom.entity.LoginUser user) throws Exception{%s}"
 				+ "}", className,ongenral==null?"":ongenral);
 		
 		return source;

@@ -1,13 +1,13 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class MSLRequestStatus implements java.io.Serializable,OldPresist<MSLRequestStatus>{
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long statusId;
 	
 	String statusName;
@@ -40,9 +40,9 @@ public class MSLRequestStatus implements java.io.Serializable,OldPresist<MSLRequ
 	
 	
 
-	@javax.persistence.Transient transient MSLRequestStatus old;
+	@jakarta.persistence.Transient transient MSLRequestStatus old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(MSLRequestStatus)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

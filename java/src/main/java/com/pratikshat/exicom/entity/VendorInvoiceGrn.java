@@ -3,14 +3,14 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class VendorInvoiceGrn implements java.io.Serializable,OldPresist<VendorInvoiceGrn>{
 	@Id
 	@OneToOne(fetch=FetchType.LAZY)
@@ -104,9 +104,9 @@ public class VendorInvoiceGrn implements java.io.Serializable,OldPresist<VendorI
 	
 	
 
-	@javax.persistence.Transient transient VendorInvoiceGrn old;
+	@jakarta.persistence.Transient transient VendorInvoiceGrn old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(VendorInvoiceGrn)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

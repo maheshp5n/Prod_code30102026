@@ -3,19 +3,19 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
-@javax.persistence.EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
+@jakarta.persistence.EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
 public class BtMSLRequest extends Auditable<EmployeeDetails> implements Serializable,OldPresist<BtMSLRequest>{
 
 	
@@ -85,9 +85,9 @@ public class BtMSLRequest extends Auditable<EmployeeDetails> implements Serializ
 		this.mslRequestStatus = mslRequestStatus;
 	}
 	
-	@javax.persistence.Transient transient BtMSLRequest old;
+	@jakarta.persistence.Transient transient BtMSLRequest old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BtMSLRequest)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

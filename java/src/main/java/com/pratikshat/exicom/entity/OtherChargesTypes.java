@@ -1,16 +1,16 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class OtherChargesTypes implements java.io.Serializable,OldPresist<OtherChargesTypes>{
 
 	@Id
@@ -67,9 +67,9 @@ public class OtherChargesTypes implements java.io.Serializable,OldPresist<OtherC
 	
 	
 
-	@javax.persistence.Transient transient OtherChargesTypes old;
+	@jakarta.persistence.Transient transient OtherChargesTypes old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(OtherChargesTypes)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

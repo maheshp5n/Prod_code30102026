@@ -3,13 +3,13 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CircleDetails implements java.io.Serializable,OldPresist<CircleDetails>{
 	@Id
 	String circleName;
@@ -246,9 +246,9 @@ public class CircleDetails implements java.io.Serializable,OldPresist<CircleDeta
 
 
 
-	@javax.persistence.Transient transient CircleDetails old;
+	@jakarta.persistence.Transient transient CircleDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CircleDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

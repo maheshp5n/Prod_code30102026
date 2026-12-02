@@ -1,9 +1,9 @@
 package com.pratikshat.exicom.repository;
 
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -13,8 +13,8 @@ import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.interceptor.WorkflowExecuter;
 
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
 
 public class BtProductsRepositoryCustomeImpl implements BtProductsRepositoryCustome {
 

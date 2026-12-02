@@ -2,8 +2,8 @@ package com.pratikshat.exicom.workingtemplate;
 
 import java.util.ArrayList;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 

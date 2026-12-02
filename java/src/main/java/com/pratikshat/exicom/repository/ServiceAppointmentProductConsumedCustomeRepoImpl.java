@@ -8,9 +8,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.Query;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.Query;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,8 +48,8 @@ import com.pratikshat.exicom.model.request.ServiceAppointmentProductConsumedRequ
 
 @org.springframework.stereotype.Repository
 public class ServiceAppointmentProductConsumedCustomeRepoImpl implements ServiceAppointmentProductConsumedCustomeRepo {
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager entityManager;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager entityManager;
 	
 	@Autowired
 	ProductLineItemRepository dbLineItemRepo;
@@ -69,7 +69,7 @@ public class ServiceAppointmentProductConsumedCustomeRepoImpl implements Service
 		
 		ServiceAppointment serviceAppointment = null;
 		try {
-			javax.persistence.Query serviceAppointmentQuery=entityManager.createQuery("select srp from ServiceAppointment srp left join srp.ownerDetails onr left join srp.status st left join srp.claimStatus clst where srp.serviceAppointmentId=?1",com.pratikshat.exicom.entity.ServiceAppointment.class);
+			jakarta.persistence.Query serviceAppointmentQuery=entityManager.createQuery("select srp from ServiceAppointment srp left join srp.ownerDetails onr left join srp.status st left join srp.claimStatus clst where srp.serviceAppointmentId=?1",com.pratikshat.exicom.entity.ServiceAppointment.class);
 			serviceAppointmentQuery.setParameter(1, consumedProduct.getServiceAppointmentNumber());
 			serviceAppointment=(ServiceAppointment)serviceAppointmentQuery.getSingleResult();
 		}catch(NoResultException ex) {
@@ -99,7 +99,7 @@ public class ServiceAppointmentProductConsumedCustomeRepoImpl implements Service
 		
 		String productType = null;
 		try {
-			javax.persistence.Query productTypeQuery=entityManager.createQuery("select pr.productType from Products pr where pr.productPartCode=?1",String.class);
+			jakarta.persistence.Query productTypeQuery=entityManager.createQuery("select pr.productType from Products pr where pr.productPartCode=?1",String.class);
 			productTypeQuery.setParameter(1, consumedProduct.getPartCode());
 			productType=(String)productTypeQuery.getSingleResult();	
 		}catch(NoResultException ex) {
@@ -118,7 +118,7 @@ public class ServiceAppointmentProductConsumedCustomeRepoImpl implements Service
 		if(productType.equalsIgnoreCase("Component")&&consumedProduct.getProductLineItem().size()>0) throw new com.pratikshat.exicom.exception.BadRequestException("Component can not have serial number");
 		ServiceRecource _serviceResource = null;
 		try {
-			javax.persistence.Query serviceResourceQuery=entityManager.createQuery("select sr from ServiceAppointment srp join srp.serviceResource sr join sr.location lco where srp.serviceAppointmentId=?1",com.pratikshat.exicom.entity.ServiceRecource.class);
+			jakarta.persistence.Query serviceResourceQuery=entityManager.createQuery("select sr from ServiceAppointment srp join srp.serviceResource sr join sr.location lco where srp.serviceAppointmentId=?1",com.pratikshat.exicom.entity.ServiceRecource.class);
 			serviceResourceQuery.setParameter(1, consumedProduct.getServiceAppointmentNumber());
 			_serviceResource=(ServiceRecource)serviceResourceQuery.getSingleResult();
 		}catch(NoResultException ex) {
@@ -131,7 +131,7 @@ public class ServiceAppointmentProductConsumedCustomeRepoImpl implements Service
 		
 		com.pratikshat.exicom.entity.LocationProductItem items = null;
 		try {
-			javax.persistence.Query locationProductItemQuery=entityManager.createQuery("select litem from LocationProductItem litem join litem.product pr join litem.location loc where loc=?1 and pr.productPartCode=?2",com.pratikshat.exicom.entity.LocationProductItem.class);
+			jakarta.persistence.Query locationProductItemQuery=entityManager.createQuery("select litem from LocationProductItem litem join litem.product pr join litem.location loc where loc=?1 and pr.productPartCode=?2",com.pratikshat.exicom.entity.LocationProductItem.class);
 			locationProductItemQuery.setParameter(1, _serviceResource.getLocation());
 			locationProductItemQuery.setParameter(2,consumedProduct.getPartCode());
 			items=(com.pratikshat.exicom.entity.LocationProductItem)locationProductItemQuery.getSingleResult();

@@ -6,11 +6,11 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
@@ -251,7 +251,7 @@ public class BtCaseCustomRepositoryImpl implements BtCaseCustomRepository {
 					"select cs from BtServiceAppointment sa join sa.caseDetails cs left join cs.caseReason rs left join cs.caseType ct left join cs.btAssets ast left join cs.businessDomain bsd left join ast.products prd left join cs.site st where sa.serviceAppointmentId=?1",
 					BtCase.class).setParameter(1, id).getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("Case details not found");
 		}
 		return BtCase;

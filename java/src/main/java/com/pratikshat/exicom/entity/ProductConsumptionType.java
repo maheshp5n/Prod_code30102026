@@ -1,9 +1,9 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Id;
+import jakarta.persistence.Id;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ProductConsumptionType implements java.io.Serializable,OldPresist<ProductConsumptionType>{
 	
 	@Id
@@ -31,9 +31,9 @@ public class ProductConsumptionType implements java.io.Serializable,OldPresist<P
 	}
 	
 
-	@javax.persistence.Transient transient ProductConsumptionType old;
+	@jakarta.persistence.Transient transient ProductConsumptionType old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ProductConsumptionType)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

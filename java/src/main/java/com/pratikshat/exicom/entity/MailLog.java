@@ -3,14 +3,14 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class MailLog implements java.io.Serializable,OldPresist<MailLog>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -124,9 +124,9 @@ public class MailLog implements java.io.Serializable,OldPresist<MailLog>{
 	
 	
 
-	@javax.persistence.Transient transient MailLog old;
+	@jakarta.persistence.Transient transient MailLog old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(MailLog)org.apache.commons.lang.SerializationUtils.clone(this);
 	}
