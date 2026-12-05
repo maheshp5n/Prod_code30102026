@@ -668,9 +668,12 @@ public class BtServiceAppointmentServiceImpl implements BtServiceAppointmentServ
 							if (!list.contains(appointment.getStatus().getStatusId())) {
 								Date visitDate = null;
 								System.out.println("inside status");
-								if (request.get("visitDate") != null) {
+								if (request.get("visitDate") != null && !request.get("visitDate").toString().trim().isEmpty()) {
 
 									visitDate = DateConverter.convertToDate(request.get("visitDate").toString());
+									if (visitDate == null) {
+										throw new BadRequestException("Invalid visit date");
+									}
 
 									if (visitDate.getTime() - appointment.getCreatedDate().getTime() < 0) {
 										throw new BadRequestException(
@@ -898,9 +901,12 @@ public class BtServiceAppointmentServiceImpl implements BtServiceAppointmentServ
 					if (!list.contains(appointment.getStatus().getStatusId())) {
 						System.out.println("inside status");
 						Date visitDate = null;
-						if (request.get("visitDate") != null) {
+						if (request.get("visitDate") != null && !request.get("visitDate").toString().trim().isEmpty()) {
 
 							visitDate = DateConverter.convertToDate(request.get("visitDate").toString());
+							if (visitDate == null) {
+								throw new BadRequestException("Invalid visit date");
+							}
 
 							if (visitDate.getTime() - appointment.getCreatedDate().getTime() < 0) {
 								throw new BadRequestException(

@@ -152,17 +152,19 @@ export class CreateManageinventoryComponent implements OnInit {
       this.spinner.hide();
       // this.productList = data;
       // const pro=new ProductsForList();
-      this.productList = data;
-      data.forEach(e=>{
+      const nextProducts = [...(data || [])];
+      (data || []).forEach(e=>{
         let pro=new ProductsForList();
         pro.productPartCode=e.productPartCode;
         pro.productDescription=e.productDescription;
         pro.bothvalues=e.productPartCode+' '+e.productDescription;
-        this.productList.push(pro);
+        nextProducts.push(pro);
       })
+      this.productList = nextProducts;
     }, err => {
       this.spinner.hide();
-      this.message=err.error.message;
+      this.popupNgClass = 'alert alert-danger center center-block';
+      this.message = err?.error?.message || err?.message || 'Failed to load products';
       this.popupSuccessModel.show();
     })
   }

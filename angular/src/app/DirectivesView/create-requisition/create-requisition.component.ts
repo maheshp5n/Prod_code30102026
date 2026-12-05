@@ -365,12 +365,12 @@ export class CreateRequisitionComponent implements OnInit {
   onProductCreated($event: Product) {
     this.productsForList.productPartCode = $event.partCode;
     this.productsForList.productDescription = $event.productDescription;
-    this._productList.unshift(this.productsForList);
+    this._productList = [this.productsForList, ...(this._productList || [])];
   }
   onWarehouseCreated($event: WarehousedetailsRequest) {
     this.warehouseForList.warehouseId = $event.warehouseId;
     this.warehouseForList.warehouseName = $event.warehouseName;
-    this.warehouseList.unshift(this.warehouseForList);
+    this.warehouseList = [this.warehouseForList, ...(this.warehouseList || [])];
   }
 
   popupClose() {

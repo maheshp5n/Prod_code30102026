@@ -96,7 +96,7 @@ export class CreateNewServiceAppointmentsComponent implements OnInit {
      }
 
      if(this.serviceAppointmentResponse.assetsSapSerialNumber!=null&&this.serviceAppointmentResponse.assetsSapSerialNumber!=undefined&&this.serviceAppointmentResponse.assetsSapSerialNumber!=''){
-      this.assetList.push({assetsSerialNumber:this.serviceAppointmentResponse.assetsSapSerialNumber,partCode:this.serviceAppointmentResponse.assetsPartCode,productDescription:this.serviceAppointmentResponse.assetDescription});
+      this.assetList = [...(this.assetList || []), {assetsSerialNumber:this.serviceAppointmentResponse.assetsSapSerialNumber,partCode:this.serviceAppointmentResponse.assetsPartCode,productDescription:this.serviceAppointmentResponse.assetDescription}];
     }
       if(this.serviceAppointmentResponse.caseReason=="Installation"){
         // console.log("yes");
@@ -220,7 +220,7 @@ export class CreateNewServiceAppointmentsComponent implements OnInit {
     this.assetService.getListForInstallationSmall(key.term).subscribe(data=>{
       this.assetList=data.content;
       if(this.serviceAppointmentResponse.assetsSapSerialNumber!=null&&this.serviceAppointmentResponse.assetsSapSerialNumber!=undefined&&this.serviceAppointmentResponse.assetsSapSerialNumber!=''){
-        this.assetList.push({assetsSerialNumber:this.serviceAppointmentResponse.assetsSapSerialNumber,partCode:this.serviceAppointmentResponse.assetsPartCode,productDescription:this.serviceAppointmentResponse.assetDescription});
+        this.assetList = [...(this.assetList || []), {assetsSerialNumber:this.serviceAppointmentResponse.assetsSapSerialNumber,partCode:this.serviceAppointmentResponse.assetsPartCode,productDescription:this.serviceAppointmentResponse.assetDescription}];
       }
     });
   }

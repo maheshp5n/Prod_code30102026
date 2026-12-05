@@ -534,7 +534,7 @@ export class BtCreatecontactsComponent implements OnInit {
     const temp = new ServiceCenterForList();
     temp.legalEntityId = $event.legalentityId;
     temp.legalEntityName = $event.legalEntityName;
-    this.legalEntityList.push(temp);
+    this.legalEntityList = [...(this.legalEntityList || []), temp];
   }
 
   createAcountModelhide() {

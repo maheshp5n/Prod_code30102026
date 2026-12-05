@@ -20,7 +20,7 @@
                 <div class="control-label">
                     Vendor Invoice Date
                 </div>
-                <input  class="form-control"onkeydown="return false" [(ngModel)]="venReq.vendorInvoiceDate" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"
+                <input  class="form-control" onkeydown="return false" [(ngModel)]="venReq.vendorInvoiceDate" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"
                   name="venInvDate"  [maxDate]="today" [dateCustomClasses]="dateCustomClasses" placeholder="Pick Date" autocomplete="off">&nbsp;
                 <span class="fa fa-calendar errspan"></span>
             </div>
@@ -79,7 +79,7 @@
                 <div class="control-label">
                     PO Date
                 </div>
-                <input class="form-control" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"name="poDate"  formControlName="poDate"
+                <input class="form-control" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" name="poDate"  formControlName="poDate"
                     [maxDate]="today" [dateCustomClasses]="dateCustomClasses" >&nbsp;
                 <span class="fa fa-calendar errspan"></span>
             </div>

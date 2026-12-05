@@ -247,7 +247,7 @@
           Date Of Visit
         </div>
 
-        <input [disabled]="isSchENG"  type="text" onkeydown="return false"class="form-control" bsDatepicker  [dateCustomClasses]="dateCustomClasses" 
+        <input [disabled]="isSchENG"  type="text" onkeydown="return false" class="form-control" bsDatepicker  [dateCustomClasses]="dateCustomClasses" 
         [(ngModel)]="serviceAppointmentResponse.visitDate"
           [bsConfig]="{dateInputFormat: 'YYYY-MM-DD',adaptivePosition: true}"
           [maxDate]="today" [minDate]="_datetoday3" autocomplete="off">

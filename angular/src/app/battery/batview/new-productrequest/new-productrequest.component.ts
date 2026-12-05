@@ -19,7 +19,7 @@ export class NewProductrequestComponent implements OnInit {
   _location: LocationResponse = new LocationResponse();
   dateCustomClasses: DatepickerDateCustomClasses[];
   locationId: number;
-  today = new Date();
+  today = new Date(new Date().setHours(0, 0, 0, 0));
   productItemList: Array<ProductsForList> = [];
   locationForList: Array<LocationForList> = [];
   partcodeDescription: string;
@@ -194,9 +194,17 @@ export class NewProductrequestComponent implements OnInit {
       this.showAlert('Source Warehouse Details Not Found');
       return;
     }
-    if (this.createPrReq.needByTime == null || this.createPrReq.needByTime == undefined) {
+    if (!this.createPrReq.needByTime || (this.createPrReq.needByTime instanceof Date && isNaN(this.createPrReq.needByTime.getTime()))) {
       this.showAlert('Expected Date Not Found');
       return;
+    }
+    if (!(this.createPrReq.needByTime instanceof Date)) {
+      const parsedNeedBy = new Date(this.createPrReq.needByTime as any);
+      if (isNaN(parsedNeedBy.getTime())) {
+        this.showAlert('Expected Date Not Found');
+        return;
+      }
+      this.createPrReq.needByTime = parsedNeedBy;
     }
     if (this.createPrReq.description != null && this.createPrReq.description.length > 500) {
       this.showAlert('Description Must Be Less Than 500 Characters');

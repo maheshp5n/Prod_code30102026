@@ -122,7 +122,7 @@ public class BtProductRequestRepositoryCustomeImpl implements BtProductRequestRe
 			query.append(" and pr.bt_product_request_status like ? ");
 			params.add("%"+request.get("productRequestStatus").toString()+"%");
 		}
-		if(request.get("productRequestFromDate")!=null&&request.get("productRequestToDate")!=null) {
+		if(request.get("productRequestFromDate")!=null&&!request.get("productRequestFromDate").toString().trim().isEmpty()&&request.get("productRequestToDate")!=null&&!request.get("productRequestToDate").toString().trim().isEmpty()) {
 			query.append(" and (pr.need_by_date_time between ? and ?)");
 			params.add(DateConverter.convertToDate(request.get("productRequestFromDate").toString()));
 			params.add(DateConverter.convertToDate(request.get("productRequestToDate").toString()));
@@ -326,7 +326,7 @@ public class BtProductRequestRepositoryCustomeImpl implements BtProductRequestRe
 					query.append(" and pr.dummy_status like ? ");
 					params.add("%"+request.get("productRequestStatus").toString()+"%");
 				}
-				if(request.get("productRequestFromDate")!=null&&request.get("productRequestToDate")!=null) {
+				if(request.get("productRequestFromDate")!=null&&!request.get("productRequestFromDate").toString().trim().isEmpty()&&request.get("productRequestToDate")!=null&&!request.get("productRequestToDate").toString().trim().isEmpty()) {
 					query.append(" and (pr.need_by_date_time between ? and ?)");
 					params.add(DateConverter.convertToDate(request.get("productRequestFromDate").toString()));
 					params.add(DateConverter.convertToDate(request.get("productRequestToDate").toString()));

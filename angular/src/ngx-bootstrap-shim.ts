@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import {
   Component,
   Directive,
@@ -7,14 +7,19 @@ import {
   forwardRef,
   HostBinding,
   HostListener,
+  Inject,
   Injectable,
   Input,
   ModuleWithProviders,
   NgModule,
+  NgZone,
+  OnChanges,
+  OnDestroy,
   OnInit,
   Optional,
   Output,
   Renderer2,
+  SimpleChanges,
   TemplateRef,
   Type,
   ViewContainerRef
@@ -61,7 +66,12 @@ export class AccordionConfig {}
 export class AlertConfig {}
 
 @Injectable()
-export class BsDatepickerConfig {}
+export class BsDatepickerConfig {
+  dateInputFormat = 'YYYY-MM-DD';
+  containerClass = 'theme-green';
+  adaptivePosition = false;
+  showWeekNumbers = false;
+}
 
 @Injectable()
 export class CarouselConfig {}
@@ -217,16 +227,131 @@ export class BsDropdownMenuDirective implements OnInit {
   }
 }
 
+const DP_MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DP_MONTH_FULL = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+];
+const DP_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function dpPad2(n: number): string {
+  return n < 10 ? `0${n}` : String(n);
+}
+
+function dpDayKey(date: Date): number {
+  return date.getFullYear() * 10000 + date.getMonth() * 100 + date.getDate();
+}
+
+function dpIsSameDay(a: Date, b: Date): boolean {
+  return a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate();
+}
+
+function dpBuildValidDate(year: number, month: number, day: number): Date | null {
+  if (month < 0 || month > 11 || day < 1 || day > 31) {
+    return null;
+  }
+  const d = new Date(year, month, day, 12, 0, 0, 0);
+  if (d.getFullYear() !== year || d.getMonth() !== month || d.getDate() !== day) {
+    return null;
+  }
+  return d;
+}
+
+function dpParseDate(value: any, format?: string): Date | null {
+  if (value === null || value === undefined || value === '') {
+    return null;
+  }
+  if (value instanceof Date) {
+    return isNaN(value.getTime()) ? null : value;
+  }
+  if (typeof value === 'number') {
+    const d = new Date(value);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  if (typeof value !== 'string') {
+    return null;
+  }
+  const raw = value.trim();
+  if (!raw) {
+    return null;
+  }
+
+  const fmt = (format || 'YYYY-MM-DD').toUpperCase();
+  const ymd = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+  if (ymd) {
+    return dpBuildValidDate(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]));
+  }
+
+  const dmyOrMdy = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+  if (dmyOrMdy) {
+    const p1 = Number(dmyOrMdy[1]);
+    const p2 = Number(dmyOrMdy[2]);
+    const y = Number(dmyOrMdy[3]);
+    if (fmt.startsWith('MM') || fmt === 'L') {
+      return dpBuildValidDate(y, p1 - 1, p2);
+    }
+    return dpBuildValidDate(y, p2 - 1, p1);
+  }
+
+  const parsed = new Date(raw);
+  return isNaN(parsed.getTime()) ? null : parsed;
+}
+
+function dpFormatDate(date: Date | null, format?: string): string {
+  if (!date || isNaN(date.getTime())) {
+    return '';
+  }
+  const fmt = format || 'YYYY-MM-DD';
+  const y = String(date.getFullYear());
+  const yy = y.slice(-2);
+  const m = String(date.getMonth() + 1);
+  const mm = dpPad2(date.getMonth() + 1);
+  const d = String(date.getDate());
+  const dd = dpPad2(date.getDate());
+
+  if (fmt === 'L') {
+    return `${mm}/${dd}/${y}`;
+  }
+
+  return fmt.replace(/YYYY|YY|MM|M|DD|D/g, (token) => {
+    switch (token) {
+      case 'YYYY': return y;
+      case 'YY': return yy;
+      case 'MM': return mm;
+      case 'M': return m;
+      case 'DD': return dd;
+      case 'D': return d;
+      default: return token;
+    }
+  });
+}
+
 @Directive({
   selector: '[bsDatepicker]',
-  exportAs: 'bsDatepicker'
+  exportAs: 'bsDatepicker',
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => BsDatepickerDirective),
+      multi: true
+    }
+  ]
 })
-export class BsDatepickerDirective {
+export class BsDatepickerDirective implements ControlValueAccessor, OnChanges, OnDestroy {
   @Input() bsConfig: any;
-  @Input() bsValue: any;
+  @Input() set bsValue(value: any) {
+    const parsed = dpParseDate(value, this.getInputFormat());
+    this._selectedDate = parsed;
+    this.syncInputDisplay();
+  }
+  get bsValue(): any {
+    return this._selectedDate;
+  }
   @Input() minDate: any;
   @Input() maxDate: any;
-  @Input() dateCustomClasses: any;
+  @Input() dateCustomClasses: DatepickerDateCustomClasses[];
   @Input() dateTooltipTexts: any;
   @Input() datesDisabled: any;
   @Input() datesEnabled: any;
@@ -235,17 +360,699 @@ export class BsDatepickerDirective {
   @Input() placement: any;
   @Input() container: any;
   @Input() triggers: any;
-  @Input() outsideClick: any;
+  @Input() outsideClick = true;
+  @Input() isDisabled = false;
   @Output() bsValueChange = new EventEmitter<any>();
+  @Output() onShown = new EventEmitter<any>();
+  @Output() onHidden = new EventEmitter<any>();
 
-  show(): void {}
-  hide(): void {}
-  toggle(): void {}
+  private _selectedDate: Date | null = null;
+  private viewYear = new Date().getFullYear();
+  private viewMonth = new Date().getMonth();
+  private viewMode: 'day' | 'month' | 'year' = 'day';
+  private popupEl: HTMLElement | null = null;
+  private docMouseDownUnlisten: (() => void) | null = null;
+  private docKeyDownUnlisten: (() => void) | null = null;
+  private windowResizeUnlisten: (() => void) | null = null;
+  private windowScrollUnlisten: (() => void) | null = null;
+  private cvaDisabled = false;
+  private hasRawValue = false;
+  private lastRawValue: any = null;
+  private onChange: (value: any) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  get isOpen(): boolean {
+    return !!this.popupEl;
+  }
+
+  constructor(
+    private element: ElementRef<HTMLInputElement>,
+    private renderer: Renderer2,
+    private ngZone: NgZone,
+    @Inject(DOCUMENT) private document: Document,
+    @Optional() private defaultConfig: BsDatepickerConfig
+  ) {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['bsConfig']) {
+      if (this.hasRawValue) {
+        this._selectedDate = dpParseDate(this.lastRawValue, this.getInputFormat());
+      }
+      this.syncInputDisplay();
+    }
+    if (this.popupEl) {
+      this.renderPopup();
+      this.positionPopup();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.hide();
+  }
+
+  writeValue(value: any): void {
+    this.hasRawValue = true;
+    this.lastRawValue = value;
+    this._selectedDate = dpParseDate(value, this.getInputFormat());
+    if (this._selectedDate) {
+      this.viewYear = this._selectedDate.getFullYear();
+      this.viewMonth = this._selectedDate.getMonth();
+    }
+    this.syncInputDisplay();
+    if (this.popupEl) {
+      this.renderPopup();
+    }
+  }
+
+  registerOnChange(fn: (value: any) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.cvaDisabled = !!isDisabled;
+    this.renderer.setProperty(this.element.nativeElement, 'disabled', this.cvaDisabled);
+    if (this.cvaDisabled) {
+      this.hide();
+    }
+  }
+
+  @HostListener('click', ['$event'])
+  onHostClick(event: Event): void {
+    if (event && typeof event.stopPropagation === 'function') {
+      event.stopPropagation();
+    }
+    if (!this.isInputDisabled()) {
+      this.show();
+    }
+  }
+
+  @HostListener('focus')
+  onHostFocus(): void {
+    if (!this.isInputDisabled() && !this.isOpen) {
+      this.show();
+    }
+  }
+
+  @HostListener('keydown', ['$event'])
+  onHostKeydown(event: KeyboardEvent): void {
+    if (!event) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      this.hide();
+    } else if (event.key === 'ArrowDown' && !this.isInputDisabled()) {
+      event.preventDefault();
+      this.show();
+    }
+  }
+
+  @HostListener('input', ['$event'])
+  onHostInput(event: Event): void {
+    const raw = (event.target as HTMLInputElement)?.value ?? '';
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      this._selectedDate = null;
+      this.onChange(null);
+      this.bsValueChange.emit(null);
+      if (this.popupEl) {
+        this.renderPopup();
+      }
+      return;
+    }
+    if (/^(\d{4}[-/]\d{2}[-/]\d{2}|\d{2}[-/]\d{2}[-/]\d{4})$/.test(trimmed)) {
+      const parsed = dpParseDate(trimmed, this.getInputFormat());
+      if (parsed && !this.isDateDisabled(parsed)) {
+        this.commitSelection(parsed, false);
+      }
+    }
+  }
+
+  @HostListener('blur')
+  onHostBlur(): void {
+    this.onTouched();
+    this.syncInputDisplay();
+  }
+
+  show(): void {
+    if (this.isInputDisabled()) {
+      return;
+    }
+    if (!this.popupEl) {
+      const initial = this._selectedDate || this.getInitialViewDate();
+      this.viewYear = initial.getFullYear();
+      this.viewMonth = initial.getMonth();
+      this.viewMode = 'day';
+
+      const containerEl = this.document.createElement('bs-datepicker-container');
+      containerEl.setAttribute('role', 'dialog');
+      containerEl.setAttribute('aria-label', 'calendar');
+      containerEl.className = 'bottom';
+      containerEl.style.position = 'fixed';
+      containerEl.style.zIndex = '2250';
+      containerEl.style.display = 'block';
+      containerEl.addEventListener('mousedown', (e) => e.stopPropagation());
+      containerEl.addEventListener('click', (e) => e.stopPropagation());
+
+      this.document.body.appendChild(containerEl);
+      this.popupEl = containerEl;
+      this.registerGlobalListeners();
+      this.onShown.emit(this);
+    }
+    this.renderPopup();
+    this.positionPopup();
+  }
+
+  hide(): void {
+    this.unregisterGlobalListeners();
+    if (this.popupEl) {
+      if (this.popupEl.parentNode) {
+        this.popupEl.parentNode.removeChild(this.popupEl);
+      }
+      this.popupEl = null;
+      this.onHidden.emit(this);
+    }
+  }
+
+  toggle(): void {
+    if (this.isOpen) {
+      this.hide();
+    } else {
+      this.show();
+    }
+  }
+
+  private isInputDisabled(): boolean {
+    return Boolean(this.isDisabled || this.cvaDisabled || this.element.nativeElement.disabled);
+  }
+
+  private getInputFormat(): string {
+    return this.bsConfig?.dateInputFormat || this.defaultConfig?.dateInputFormat || 'YYYY-MM-DD';
+  }
+
+  private getThemeClass(): string {
+    return this.bsConfig?.containerClass || this.defaultConfig?.containerClass || 'theme-green';
+  }
+
+  private getInitialViewDate(): Date {
+    const today = new Date();
+    const min = dpParseDate(this.minDate, this.getInputFormat());
+    const max = dpParseDate(this.maxDate, this.getInputFormat());
+    if (min && dpDayKey(today) < dpDayKey(min)) {
+      return min;
+    }
+    if (max && dpDayKey(today) > dpDayKey(max)) {
+      return max;
+    }
+    return today;
+  }
+
+  private syncInputDisplay(): void {
+    const formatted = dpFormatDate(this._selectedDate, this.getInputFormat());
+    if (this.element?.nativeElement && this.element.nativeElement.value !== formatted) {
+      this.renderer.setProperty(this.element.nativeElement, 'value', formatted);
+    }
+  }
+
+  private isDateDisabled(date: Date): boolean {
+    const key = dpDayKey(date);
+    const min = dpParseDate(this.minDate, this.getInputFormat());
+    if (min && key < dpDayKey(min)) {
+      return true;
+    }
+    const max = dpParseDate(this.maxDate, this.getInputFormat());
+    if (max && key > dpDayKey(max)) {
+      return true;
+    }
+    if (Array.isArray(this.daysDisabled) && this.daysDisabled.includes(date.getDay())) {
+      return true;
+    }
+    if (Array.isArray(this.datesDisabled) && this.datesDisabled.some((d) => {
+      const parsed = dpParseDate(d, this.getInputFormat());
+      return parsed ? dpDayKey(parsed) === key : false;
+    })) {
+      return true;
+    }
+    if (Array.isArray(this.datesEnabled) && this.datesEnabled.length > 0 && !this.datesEnabled.some((d) => {
+      const parsed = dpParseDate(d, this.getInputFormat());
+      return parsed ? dpDayKey(parsed) === key : false;
+    })) {
+      return true;
+    }
+    return false;
+  }
+
+  private customClassesFor(date: Date): string[] {
+    if (!Array.isArray(this.dateCustomClasses)) {
+      return [];
+    }
+    const key = dpDayKey(date);
+    const classes: string[] = [];
+    for (const entry of this.dateCustomClasses) {
+      const entryDate = dpParseDate(entry?.date, this.getInputFormat());
+      if (entryDate && dpDayKey(entryDate) === key) {
+        if (Array.isArray(entry.classes)) {
+          classes.push(...entry.classes);
+        } else if (typeof entry.classes === 'string') {
+          classes.push(...entry.classes.split(/\s+/).filter(Boolean));
+        }
+      }
+    }
+    return classes;
+  }
+
+  private commitSelection(rawDate: Date | null, closeAfter: boolean): void {
+    let chosen: Date | null = null;
+    if (rawDate) {
+      const now = new Date();
+      if (dpIsSameDay(rawDate, now)) {
+        chosen = new Date(
+          rawDate.getFullYear(),
+          rawDate.getMonth(),
+          rawDate.getDate(),
+          now.getHours(),
+          now.getMinutes(),
+          now.getSeconds(),
+          0
+        );
+      } else {
+        chosen = new Date(rawDate.getFullYear(), rawDate.getMonth(), rawDate.getDate(), 12, 0, 0, 0);
+      }
+      this.viewYear = chosen.getFullYear();
+      this.viewMonth = chosen.getMonth();
+    }
+
+    this.hasRawValue = false;
+    this.lastRawValue = chosen;
+    this._selectedDate = chosen;
+    this.syncInputDisplay();
+    this.ngZone.run(() => {
+      this.onChange(chosen);
+      this.onTouched();
+      this.bsValueChange.emit(chosen);
+    });
+
+    if (closeAfter) {
+      this.hide();
+    } else if (this.popupEl) {
+      this.renderPopup();
+    }
+  }
+
+  private renderPopup(): void {
+    if (!this.popupEl) {
+      return;
+    }
+    this.popupEl.innerHTML = '';
+
+    const wrapper = this.document.createElement('div');
+    wrapper.className = `bs-datepicker ${this.getThemeClass()}`;
+
+    const container = this.document.createElement('div');
+    container.className = 'bs-datepicker-container';
+
+    const head = this.buildHeader();
+    const body = this.buildBody();
+    const footer = this.buildFooter();
+
+    container.appendChild(head);
+    container.appendChild(body);
+    container.appendChild(footer);
+    wrapper.appendChild(container);
+    this.popupEl.appendChild(wrapper);
+  }
+
+  private buildHeader(): HTMLElement {
+    const head = this.document.createElement('div');
+    head.className = 'bs-datepicker-head';
+
+    const prevBtn = this.document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'previous';
+    prevBtn.setAttribute('aria-label', 'Previous');
+    prevBtn.innerHTML = '<span>&lsaquo;</span>';
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.stepNavigation(-1);
+    });
+
+    const centerGroup = this.document.createElement('div');
+    centerGroup.style.display = 'flex';
+    centerGroup.style.gap = '4px';
+
+    if (this.viewMode === 'day') {
+      const monthBtn = this.document.createElement('button');
+      monthBtn.type = 'button';
+      monthBtn.className = 'current';
+      monthBtn.textContent = DP_MONTH_FULL[this.viewMonth];
+      monthBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.viewMode = 'month';
+        this.renderPopup();
+        this.positionPopup();
+      });
+
+      const yearBtn = this.document.createElement('button');
+      yearBtn.type = 'button';
+      yearBtn.className = 'current';
+      yearBtn.textContent = String(this.viewYear);
+      yearBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.viewMode = 'year';
+        this.renderPopup();
+        this.positionPopup();
+      });
+
+      centerGroup.appendChild(monthBtn);
+      centerGroup.appendChild(yearBtn);
+    } else if (this.viewMode === 'month') {
+      const yearBtn = this.document.createElement('button');
+      yearBtn.type = 'button';
+      yearBtn.className = 'current';
+      yearBtn.textContent = String(this.viewYear);
+      yearBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.viewMode = 'year';
+        this.renderPopup();
+        this.positionPopup();
+      });
+      centerGroup.appendChild(yearBtn);
+    } else {
+      const startYear = Math.floor(this.viewYear / 16) * 16;
+      const rangeBtn = this.document.createElement('button');
+      rangeBtn.type = 'button';
+      rangeBtn.className = 'current';
+      rangeBtn.textContent = `${startYear} - ${startYear + 15}`;
+      rangeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.viewMode = 'day';
+        this.renderPopup();
+        this.positionPopup();
+      });
+      centerGroup.appendChild(rangeBtn);
+    }
+
+    const nextBtn = this.document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'next';
+    nextBtn.setAttribute('aria-label', 'Next');
+    nextBtn.innerHTML = '<span>&rsaquo;</span>';
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      this.stepNavigation(1);
+    });
+
+    head.appendChild(prevBtn);
+    head.appendChild(centerGroup);
+    head.appendChild(nextBtn);
+    return head;
+  }
+
+  private stepNavigation(delta: number): void {
+    if (this.viewMode === 'day') {
+      const next = new Date(this.viewYear, this.viewMonth + delta, 1);
+      this.viewYear = next.getFullYear();
+      this.viewMonth = next.getMonth();
+    } else if (this.viewMode === 'month') {
+      this.viewYear += delta;
+    } else {
+      this.viewYear += delta * 16;
+    }
+    this.renderPopup();
+    this.positionPopup();
+  }
+
+  private buildBody(): HTMLElement {
+    const body = this.document.createElement('div');
+    body.className = 'bs-datepicker-body';
+
+    if (this.viewMode === 'day') {
+      body.appendChild(this.buildDaysTable());
+    } else if (this.viewMode === 'month') {
+      body.appendChild(this.buildMonthsTable());
+    } else {
+      body.appendChild(this.buildYearsTable());
+    }
+    return body;
+  }
+
+  private buildDaysTable(): HTMLElement {
+    const table = this.document.createElement('table');
+    table.className = 'days weeks';
+    table.setAttribute('role', 'grid');
+
+    const thead = this.document.createElement('thead');
+    const headRow = this.document.createElement('tr');
+    for (const dayName of DP_WEEKDAYS) {
+      const th = this.document.createElement('th');
+      th.textContent = dayName;
+      headRow.appendChild(th);
+    }
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = this.document.createElement('tbody');
+    const firstOfMonth = new Date(this.viewYear, this.viewMonth, 1);
+    const startOffset = firstOfMonth.getDay();
+    const gridStart = new Date(this.viewYear, this.viewMonth, 1 - startOffset, 12, 0, 0, 0);
+    const today = new Date();
+
+    for (let weekIdx = 0; weekIdx < 6; weekIdx++) {
+      const tr = this.document.createElement('tr');
+      for (let colIdx = 0; colIdx < 7; colIdx++) {
+        const cellDate = new Date(
+          gridStart.getFullYear(),
+          gridStart.getMonth(),
+          gridStart.getDate() + weekIdx * 7 + colIdx,
+          12, 0, 0, 0
+        );
+        const td = this.document.createElement('td');
+        td.setAttribute('role', 'gridcell');
+
+        const span = this.document.createElement('span');
+        span.textContent = String(cellDate.getDate());
+
+        const isOtherMonth = cellDate.getMonth() !== this.viewMonth;
+        const isDisabled = this.isDateDisabled(cellDate);
+        const isSelected = !!(this._selectedDate && dpIsSameDay(cellDate, this._selectedDate));
+        const isToday = dpIsSameDay(cellDate, today);
+
+        if (isOtherMonth) {
+          span.classList.add('is-other-month');
+        }
+        if (isToday) {
+          span.classList.add('today');
+        }
+        if (isSelected) {
+          span.classList.add('selected');
+        }
+        if (isDisabled) {
+          span.classList.add('disabled');
+        }
+        for (const cls of this.customClassesFor(cellDate)) {
+          span.classList.add(cls);
+        }
+
+        if (!isDisabled) {
+          span.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            this.commitSelection(cellDate, true);
+          });
+        }
+
+        td.appendChild(span);
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+
+    table.appendChild(tbody);
+    return table;
+  }
+
+  private buildMonthsTable(): HTMLElement {
+    const table = this.document.createElement('table');
+    table.className = 'months';
+    const tbody = this.document.createElement('tbody');
+
+    for (let row = 0; row < 4; row++) {
+      const tr = this.document.createElement('tr');
+      for (let col = 0; col < 3; col++) {
+        const mIdx = row * 3 + col;
+        const td = this.document.createElement('td');
+        const span = this.document.createElement('span');
+        span.textContent = DP_MONTH_SHORT[mIdx];
+        if (mIdx === this.viewMonth && this._selectedDate?.getFullYear() === this.viewYear) {
+          span.classList.add('selected');
+        }
+        span.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          this.viewMonth = mIdx;
+          this.viewMode = 'day';
+          this.renderPopup();
+          this.positionPopup();
+        });
+        td.appendChild(span);
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    return table;
+  }
+
+  private buildYearsTable(): HTMLElement {
+    const table = this.document.createElement('table');
+    table.className = 'years';
+    const tbody = this.document.createElement('tbody');
+    const startYear = Math.floor(this.viewYear / 16) * 16;
+
+    for (let row = 0; row < 4; row++) {
+      const tr = this.document.createElement('tr');
+      for (let col = 0; col < 4; col++) {
+        const y = startYear + row * 4 + col;
+        const td = this.document.createElement('td');
+        const span = this.document.createElement('span');
+        span.textContent = String(y);
+        if (y === this.viewYear) {
+          span.classList.add('selected');
+        }
+        span.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          this.viewYear = y;
+          this.viewMode = 'month';
+          this.renderPopup();
+          this.positionPopup();
+        });
+        td.appendChild(span);
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    return table;
+  }
+
+  private buildFooter(): HTMLElement {
+    const footer = this.document.createElement('div');
+    footer.className = 'bs-datepicker-footer';
+
+    const todayBtn = this.document.createElement('button');
+    todayBtn.type = 'button';
+    todayBtn.textContent = 'Today';
+    const now = new Date();
+    const todayDisabled = this.isDateDisabled(now);
+    todayBtn.disabled = todayDisabled;
+    if (!todayDisabled) {
+      todayBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        this.commitSelection(new Date(), true);
+      });
+    }
+
+    const clearBtn = this.document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.textContent = 'Clear';
+    clearBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      this.commitSelection(null, true);
+    });
+
+    footer.appendChild(todayBtn);
+    footer.appendChild(clearBtn);
+    return footer;
+  }
+
+  private positionPopup(): void {
+    if (!this.popupEl || !this.element?.nativeElement) {
+      return;
+    }
+    const inputRect = this.element.nativeElement.getBoundingClientRect();
+    const popupRect = this.popupEl.getBoundingClientRect();
+    const popupHeight = popupRect.height || 320;
+    const popupWidth = popupRect.width || 280;
+    const vw = this.document.documentElement.clientWidth || window.innerWidth;
+    const vh = this.document.documentElement.clientHeight || window.innerHeight;
+
+    const spaceBelow = vh - inputRect.bottom;
+    const placeAbove = spaceBelow < popupHeight + 8 && inputRect.top > popupHeight + 8;
+    const top = placeAbove
+      ? Math.max(8, inputRect.top - popupHeight - 4)
+      : Math.min(vh - popupHeight - 8, inputRect.bottom + 4);
+    const left = Math.max(8, Math.min(vw - popupWidth - 8, inputRect.left));
+
+    this.popupEl.classList.toggle('top', placeAbove);
+    this.popupEl.classList.toggle('bottom', !placeAbove);
+    this.popupEl.style.top = `${top}px`;
+    this.popupEl.style.left = `${left}px`;
+  }
+
+  private registerGlobalListeners(): void {
+    this.unregisterGlobalListeners();
+    this.ngZone.runOutsideAngular(() => {
+      const onDocMouseDown = (event: MouseEvent) => {
+        if (!this.outsideClick || !this.popupEl) {
+          return;
+        }
+        const target = event.target as Node | null;
+        if (target && (this.element.nativeElement.contains(target) || this.popupEl.contains(target))) {
+          return;
+        }
+        this.ngZone.run(() => this.hide());
+      };
+      const onDocKeyDown = (event: KeyboardEvent) => {
+        if (event.key === 'Escape' && this.popupEl) {
+          this.ngZone.run(() => this.hide());
+        }
+      };
+      const onWinChange = () => {
+        if (this.popupEl) {
+          this.positionPopup();
+        }
+      };
+
+      this.document.addEventListener('mousedown', onDocMouseDown, true);
+      this.document.addEventListener('keydown', onDocKeyDown, true);
+      window.addEventListener('resize', onWinChange, true);
+      window.addEventListener('scroll', onWinChange, true);
+
+      this.docMouseDownUnlisten = () => this.document.removeEventListener('mousedown', onDocMouseDown, true);
+      this.docKeyDownUnlisten = () => this.document.removeEventListener('keydown', onDocKeyDown, true);
+      this.windowResizeUnlisten = () => window.removeEventListener('resize', onWinChange, true);
+      this.windowScrollUnlisten = () => window.removeEventListener('scroll', onWinChange, true);
+    });
+  }
+
+  private unregisterGlobalListeners(): void {
+    this.docMouseDownUnlisten?.();
+    this.docMouseDownUnlisten = null;
+    this.docKeyDownUnlisten?.();
+    this.docKeyDownUnlisten = null;
+    this.windowResizeUnlisten?.();
+    this.windowResizeUnlisten = null;
+    this.windowScrollUnlisten?.();
+    this.windowScrollUnlisten = null;
+  }
 }
 
 @Directive({
   selector: '[bsDaterangepicker]',
-  exportAs: 'bsDaterangepicker'
+  exportAs: 'bsDaterangepicker',
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => BsDaterangepickerDirective),
+      multi: true
+    }
+  ]
 })
 export class BsDaterangepickerDirective extends BsDatepickerDirective {}
 

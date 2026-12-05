@@ -17,7 +17,7 @@ export class BtNewproductrequestdirectiveComponent implements OnInit {
   _location: LocationResponse = new LocationResponse();
   dateCustomClasses: DatepickerDateCustomClasses[]; 
   locationId : number;
-  today = new Date();
+  today = new Date(new Date().setHours(0, 0, 0, 0));
   destinationLocationName : string;
   productReqId : number;
 
@@ -28,7 +28,8 @@ export class BtNewproductrequestdirectiveComponent implements OnInit {
         this.destinationLocationName = location.productRequestDestinationLocationName;
         this.editProdReq.productRequestId = location.productRequestId; 
         this.editProdReq.sourceLocationId = location.productRequestSourceLocationId;  
-        this.editProdReq.needByTime = location.productRequestNeedByDateTime;
+        const parsedNeedBy = location.productRequestNeedByDateTime ? new Date(location.productRequestNeedByDateTime) : null;
+        this.editProdReq.needByTime = parsedNeedBy && !isNaN(parsedNeedBy.getTime()) ? parsedNeedBy : null;
         this.editProdReq.description = location.productRequestDescription;
     }
   }

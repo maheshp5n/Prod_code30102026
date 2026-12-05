@@ -710,18 +710,19 @@ searchProducts(key) {
 
     this._assetsService.getSmallForList(key.term).subscribe(data=>{
       this.assets=data;
-      this.assetList=[];
+      const nextAssets: BTAssetsForList[] = [];
       
       // NA option nahi - battery ke liye
-      data.forEach(e=>{
+      (data || []).forEach(e=>{
         let assetsList=new BTAssetsForList();
         assetsList.id=e.id;
         assetsList.serialNumber=e.serialNumber;
         assetsList.productPartCode=e.productPartCode;
         assetsList.productDescription=e.productDescription;
         assetsList.asstPartCode=e.serialNumber+'-'+e.productPartCode;
-        this.assetList.push(assetsList);
+        nextAssets.push(assetsList);
       })
+      this.assetList = nextAssets;
     });
 }
 

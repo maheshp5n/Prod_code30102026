@@ -13,7 +13,8 @@ import {
   OnInit,
   Renderer2
 } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 function isEnabled(value: any): boolean {
   return value !== false && value !== 'false' && value !== null && value !== undefined;
@@ -419,7 +420,12 @@ export class AppSidebarFormComponent {}
         [class.open]="isOpen(item)"
         [ngClass]="item?.class"
         [appHtmlAttr]="item?.attributes">
-        <a class="nav-link nav-dropdown-toggle" href="#" (click)="toggleDropdown($event, item)">
+        <a
+          class="nav-link nav-dropdown-toggle"
+          href="javascript:void(0)"
+          role="button"
+          [attr.aria-expanded]="isOpen(item)"
+          (click)="toggleDropdown($event, item)">
           <i *ngIf="item?.icon" [ngClass]="item.icon"></i>
           <span>{{ item?.name }}</span>
           <span *ngIf="item?.badge" class="badge" [ngClass]="badgeClass(item)">{{ item.badge.text }}</span>
@@ -460,26 +466,53 @@ export class AppSidebarFormComponent {}
     </ng-template>
   `
 })
-export class AppSidebarNavComponent {
+export class AppSidebarNavComponent implements OnDestroy {
   @Input() navItems: Array<any> = [];
   @Input() perfectScrollbar: any;
   @Input() disabled: any;
 
-  private openItems = new Set<any>();
+  private dropdownStates = new Map<string, boolean>();
+  private routerSub: Subscription;
+  private lastUrl: string;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    this.lastUrl = this.stripUrl(this.router.url);
+    this.routerSub = this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        const nextUrl = this.stripUrl(event.urlAfterRedirects || event.url);
+        if (nextUrl !== this.lastUrl) {
+          this.lastUrl = nextUrl;
+          this.dropdownStates.clear();
+        }
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.routerSub?.unsubscribe();
+  }
+
+  private itemKey(item: any): string {
+    return `${item?.id ?? ''}|${item?.orderId ?? ''}|${item?.name ?? ''}|${this.linkFor(item)}`;
+  }
+
+  private stripUrl(rawUrl: any): string {
+    return String(rawUrl || '').split(/[?#]/)[0];
+  }
 
   toggleDropdown(event: Event, item: any): void {
     event.preventDefault();
-    if (this.openItems.has(item)) {
-      this.openItems.delete(item);
-    } else {
-      this.openItems.add(item);
-    }
+    event.stopPropagation();
+    const key = this.itemKey(item);
+    this.dropdownStates.set(key, !this.isOpen(item));
   }
 
   isOpen(item: any): boolean {
-    return this.openItems.has(item) || this.hasActiveChild(item);
+    const key = this.itemKey(item);
+    if (this.dropdownStates.has(key)) {
+      return this.dropdownStates.get(key)!;
+    }
+    return this.hasActiveChild(item);
   }
 
   hasActiveChild(item: any): boolean {
@@ -491,7 +524,8 @@ export class AppSidebarNavComponent {
     if (!url || this.isExternal(url)) {
       return false;
     }
-    return this.router.url === url || this.router.url.startsWith(`${url}/`);
+    const currentPath = this.stripUrl(this.router.url);
+    return currentPath === url || currentPath.startsWith(`${url}/`);
   }
 
   isExternal(url: any): boolean {

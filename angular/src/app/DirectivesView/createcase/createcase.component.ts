@@ -339,7 +339,7 @@ get SiteSeviceResourceID():number{
     // console.log(this.res.yf  zxf,' and id=',res.caseReasonId)
     // this.getCaseReason(this.res.caseTypeId);
     if(res.assetsSerialNumber!=null&&res.assetsSerialNumber!=undefined&&res.assetsSerialNumber!=''){
-      this.assetList.push({assetsSerialNumber:res.assetsSerialNumber,partCode:res.assetsPartCode,productDescription:res.assetDescription});
+      this.assetList = [...(this.assetList || []), {assetsSerialNumber:res.assetsSerialNumber,partCode:res.assetsPartCode,productDescription:res.assetDescription}];
     }
     if(res.siteId!=null&&res.siteId!=undefined){
       
@@ -426,23 +426,10 @@ get SiteSeviceResourceID():number{
              this.spinner.show();
              this.accountservice.getContactList(data.accountSapNumber).subscribe(data => {
                this.spinner.hide();
-               this.ContactOfAccount = [];
-               data.forEach((ct) => {
-                 let _ct = new ContactForList();
-                 // this.res.contactPersonId=ct.contactid;
-                 _ct.firstName = ct.contactFirstName;
-                 _ct.lastName = ct.contactLastName;
-                 _ct.middleName = ct.contactMiddleName;
-                 _ct.fullName = ct.contactFirstName + ' ' + ct.contactMiddleName + ' ' + ct.contactLastName+' '+ct.contactMobileNumber;
-                //  _ct.phoneNumber = ct.contactPhoneNumber;
-                 _ct.phoneNumber=ct.contactMobileNumber;
-                 _ct.contactId = ct.contactid;
-                 this.ContactOfAccount.push(_ct);
-              }, (error => {
-                 this.spinner.hide();
-                 this.message = error.error.essage;
-                 this.popupSuccessModel.show();})
-               );
+               this.ContactOfAccount = this.mapAccountContacts(data, true);
+             }, error => {
+               this.spinner.hide();
+               this.showErrorMessage(error, 'Failed to load contacts');
              }); }
          });
         this.res.isAssignByAssignmentRule = true;
@@ -853,35 +840,24 @@ get SiteSeviceResourceID():number{
     this.contatactService.getcontactsForList().subscribe(data => {
       this.spinner.hide();
       //  this.res.contactPersonId=null;
-      this.ContactOfAccount = [];
-      data.forEach((ct) => {
+      const contacts: ContactForList[] = [];
+      (data || []).forEach((ct) => {
         let _ct = new ContactForList();
         _ct.contactId = ct.contactId;
         _ct.accountSapNumber = ct.accountSapNumber;
-        _ct.contactId = ct.contactId;
         _ct.emailId = ct.emailId;
         _ct.firstName = ct.firstName;
         _ct.lastName = ct.lastName;
         _ct.middleName = ct.middleName;
-        _ct.phoneNumber = ct.phoneNumber;
-        _ct.fullName = ct.firstName + ' ' + ct.middleName + ' ' + ct.lastName+''+ct.contactMobileNumber;
-        _ct.phoneNumber=ct.contactMobileNumber;
-        this.ContactOfAccount.push(_ct);
-
-      },
-        (error => {
-          this.spinner.hide();
-          this.message = error.error.essage;
-          this.popupSuccessModel.show();
-          // setTimeout(() => {
-          //   this.popupSuccessModel.hide();
-          // }, 2000
-          // );
-        })
-
-      );
-
-    })
+        _ct.fullName = ct.firstName + ' ' + ct.middleName + ' ' + ct.lastName + '' + ct.contactMobileNumber;
+        _ct.phoneNumber = ct.contactMobileNumber;
+        contacts.push(_ct);
+      });
+      this.ContactOfAccount = contacts;
+    }, error => {
+      this.spinner.hide();
+      this.showErrorMessage(error, 'Failed to load contacts');
+    });
   }
 
   reg = new RegExp('^[0-9]$')
@@ -1031,10 +1007,7 @@ get SiteSeviceResourceID():number{
         },
           (error) => {
             this.spinner.hide();
-            this.message = error.error.message;
-            this.popupSuccessModel.show();
-
-
+            this.showErrorMessage(error, 'Failed to create case');
           }
         );
       } else {
@@ -1080,9 +1053,7 @@ get SiteSeviceResourceID():number{
         },
           (error) => {
             this.spinner.hide();
-            this.message = error.error.message;
-            this.popupSuccessModel.show();
-
+            this.showErrorMessage(error, 'Failed to update case');
           }
         );
 
@@ -1223,7 +1194,7 @@ get SiteSeviceResourceID():number{
   }
   onEntityCreated($event) {
     this.legalEntityList.legalEntityName = $event.legalEntityName;
-    this.leaglEntityList.unshift(this.legalEntityList);
+    this.leaglEntityList = [this.legalEntityList, ...(this.leaglEntityList || [])];
   }
 
   leagaltiEntitySelected($event: TypeaheadMatch) {
@@ -1255,6 +1226,7 @@ get SiteSeviceResourceID():number{
       
       this.problem = new ProblemReported();
     } else {
+      this.popupNgClass = 'alert alert-danger center center-block';
       this.message = "Please select any 1 problem";
       this.popupSuccessModel.show()
     }
@@ -1268,6 +1240,7 @@ get SiteSeviceResourceID():number{
       this.problemOccured.splice(index,1);
       this.problem = new ProblemReported();
     } else {
+      this.popupNgClass = 'alert alert-danger center center-block';
       this.message = "Please select any 1 problem";
       this.popupSuccessModel.show()
      
@@ -1298,7 +1271,7 @@ get SiteSeviceResourceID():number{
     this.res.accountSapNumber = $event.accountSAPNumber;
     this.res.serviceCenterName = $event.leagalEntityName;
     this.res.serviceResourceId = $event.serviceResourceId;
-    this.siteList.push($event);
+    this.siteList = [...(this.siteList || []), $event];
     this.getSite();
     this.getSiteById(this.res.siteId);
 
@@ -1322,7 +1295,7 @@ get SiteSeviceResourceID():number{
         this.assetSerialnoCase = data.serialNumber;
         this.res.siteManualId = data.siteManualId;
         
-        this.siteList.push({siteId:data.siteId,siteManualId:data.siteManualId,siteName:data.siteName});
+        this.siteList = [...(this.siteList || []), {siteId:data.siteId,siteManualId:data.siteManualId,siteName:data.siteName}];
         this.expirydate = data.warrantyExpiryDate;
         this.assetAcountSAPNUMBER=this.assests.accountSapNumber;
         if (data.siteId !== 0) {
@@ -1357,38 +1330,17 @@ get SiteSeviceResourceID():number{
     }, (error) => {
       this.spinner.hide();
       this.res.assetsSerialNumber = null;
-      this.message = error.error.message;
-      this.popupSuccessModel.show();
-
-
+      this.showErrorMessage(error, 'Failed to load asset details');
     });
   }
   getContactByAccount(sapNumber: string) {
     this.spinner.show();
     this.accountservice.getContactList(sapNumber).subscribe(data => {
       this.spinner.hide();
-      this.ContactOfAccount = [];
-      data.forEach((ct) => {
-        let _ct = new ContactForList();
-        // this.res.contactPersonId=ct.contactid;
-        _ct.firstName = ct.contactFirstName;
-        _ct.lastName = ct.contactLastName;
-        _ct.middleName = ct.contactMiddleName;
-        _ct.fullName = ct.contactFirstName + ' ' + ct.contactMiddleName + ' ' + ct.contactLastName+''+ct.contactMobileNumber;
-        _ct.phoneNumber = ct.contactPhoneNumber;
-        _ct.contactId = ct.contactid;
-        _ct.phoneNumber=ct.contactMobileNumber;
-        this.ContactOfAccount.push(_ct);
-
-
-      }, (error => {
-        this.spinner.hide();
-        this.message = error.error.essage;
-        this.popupSuccessModel.show();
-
-      })
-
-      );
+      this.ContactOfAccount = this.mapAccountContacts(data, false);
+    }, error => {
+      this.spinner.hide();
+      this.showErrorMessage(error, 'Failed to load contacts');
     });
   }
   public getAssetsListByAccountSapNumber(sapNumber: string) {
@@ -1504,10 +1456,7 @@ get SiteSeviceResourceID():number{
         },
           (error) => {
             this.spinner.hide();
-            this.message = error.error.message;
-            this.popupSuccessModel.show();
-
-
+            this.showErrorMessage(error, 'Failed to create PRC');
           }
         );
       }
@@ -1528,8 +1477,7 @@ getExistingSite(siteId){
     }
     },error=>{
       this.spinner.hide();
-      this.message = error.error.message;
-      this.popupSuccessModel.show();
+      this.showErrorMessage(error, 'Failed to verify site');
     })
   }
    else{ 
@@ -1546,10 +1494,31 @@ getExistingSite(siteId){
    }
 },error=>{
   this.spinner.hide();
-  this.message = error.error.message;
-  this.popupSuccessModel.show();
+  this.showErrorMessage(error, 'Failed to verify asset site');
 })}
       }
+
+  private mapAccountContacts(data: any[], includeSpace: boolean): ContactForList[] {
+    const contacts: ContactForList[] = [];
+    const sep = includeSpace ? ' ' : '';
+    (data || []).forEach((ct) => {
+      const _ct = new ContactForList();
+      _ct.firstName = ct.contactFirstName;
+      _ct.lastName = ct.contactLastName;
+      _ct.middleName = ct.contactMiddleName;
+      _ct.fullName = ct.contactFirstName + ' ' + ct.contactMiddleName + ' ' + ct.contactLastName + sep + ct.contactMobileNumber;
+      _ct.phoneNumber = ct.contactMobileNumber;
+      _ct.contactId = ct.contactid;
+      contacts.push(_ct);
+    });
+    return contacts;
+  }
+
+  private showErrorMessage(error: any, fallback = 'Request failed') {
+    this.message = error?.error?.message || error?.message || fallback;
+    this.popupNgClass = 'alert alert-danger center center-block';
+    this.popupSuccessModel.show();
+  }
 
 
       // caseTypechange(reason){

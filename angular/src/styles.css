@@ -2092,8 +2092,10 @@ body::-webkit-scrollbar:hover {
   line-height: 1.35 !important;
 }
 
-.app select.form-control,
-.modal select.form-control {
+.app select.form-control:not([multiple]):not([size]),
+.modal select.form-control:not([multiple]):not([size]),
+.app select.form-control[size="1"],
+.modal select.form-control[size="1"] {
   height: 42px !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
@@ -2189,7 +2191,7 @@ body::-webkit-scrollbar:hover {
 
 .app .card-body p,
 .app .card-body .row {
-  color: #f8fafc;
+  color: #1f2937;
 }
 
 /* Softer light CRM workspace theme. */
@@ -3700,10 +3702,82 @@ body.app .wrap > div:not(.inner_table) > .row {
 body.app .card-body,
 body.app .card-body div,
 body.app .card-body p,
+body.app .card-body span:not(.badge),
+body.app .card-body b,
+body.app .card-body strong,
+body.app .card-body li,
+body.app .card-body td,
+body.app .card-body label,
+body.app .card-body small,
 body.app .card-body > .row span,
 body.app .card-body .wrap span,
-body.app .card-body label {
-  color: #1f2937 !important;
+body.app [classs="card"] td,
+body.app [classs="card"] div,
+body.app [classs="card"] span:not(.badge),
+body.app [classs="card"] label,
+body.app .panel-body,
+body.app .panel-body div,
+body.app .panel-body p,
+body.app .panel-body span:not(.badge),
+body.app .panel-body b,
+body.app .panel-body strong,
+body.app .panel-body td,
+body.app .panel-body label,
+body.app .panel-body small,
+body.app .tab-content,
+body.app .tab-content div,
+body.app .tab-content p,
+body.app .tab-content span:not(.badge),
+body.app .tab-content b,
+body.app .tab-content strong,
+body.app .tab-content td,
+body.app .tab-content label,
+body.app .tab-content small,
+body.app .table tbody td,
+body.app .table-sm tbody td,
+body.app td.wrappable {
+  color: #111827 !important;
+}
+
+body.app .card-body a,
+body.app .panel-body a,
+body.app .tab-content a,
+body.app .table tbody td a {
+  color: #0b5ed7 !important;
+}
+
+body.app .card-body .btn-outline-danger,
+body.app .card-body .btn-outline-danger * {
+  color: #dc2626 !important;
+}
+
+body.app .card-body .btn-outline-danger:hover,
+body.app .card-body .btn-outline-danger:hover * {
+  color: #ffffff !important;
+}
+
+body.app .card-body .btn-outline-secondary,
+body.app .card-body .btn-outline-secondary * {
+  color: #334155 !important;
+}
+
+body.app .card-body .btn-warning,
+body.app .card-body .btn-warning * {
+  color: #111827 !important;
+}
+
+body.app .card-body .btn-primary,
+body.app .card-body .btn-primary *,
+body.app .card-body .btn-info,
+body.app .card-body .btn-info *,
+body.app .card-body .btn-success,
+body.app .card-body .btn-success *,
+body.app .card-body .btn-danger,
+body.app .card-body .btn-danger *,
+body.app .card-body .btn-dark,
+body.app .card-body .btn-dark *,
+body.app .card-body span.badge {
+  color: #ffffff !important;
 }
 
 body.app .card-body .btn-primary,
@@ -3830,7 +3904,7 @@ body.app .card-body button:not(.btn):not([class*="btn-"]):not(.close):hover {
   background-color: #e2e8f0 !important;
 }
 
-body.app .card-body input[type="text"]:not(.form-control) {
+body.app .card-body input[type="text"]:not(.form-control):not([role="combobox"]) {
   color: #1f2937 !important;
   background-color: #ffffff !important;
   border: 1px solid #cbd5e1 !important;
@@ -3847,12 +3921,42 @@ body.app:not(.sidebar-minimized) .sidebar .nav-link {
   padding: 9px 12px !important;
 }
 
+body.app:not(.sidebar-minimized) .sidebar .sidebar-nav {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: 100%;
+}
+
 body.app:not(.sidebar-minimized) .sidebar .nav-link.nav-dropdown-toggle {
-  padding-right: 28px !important;
+  padding-right: 32px !important;
+  cursor: pointer;
+}
+
+body.app:not(.sidebar-minimized) .sidebar .nav-link.nav-dropdown-toggle:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+body.app:not(.sidebar-minimized) .sidebar .nav-dropdown > .nav-dropdown-items {
+  display: none !important;
+  max-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+body.app:not(.sidebar-minimized) .sidebar .nav-dropdown.open > .nav-dropdown-items {
+  display: block !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 2px 0 6px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
 }
 
 body.app:not(.sidebar-minimized) .sidebar .nav-dropdown-items .nav-link {
-  padding-left: 18px !important;
+  padding-left: 28px !important;
+  margin: 2px 10px 2px 14px !important;
+  font-size: 13px !important;
 }
 
 body.app .sidebar .nav-link i,
@@ -3937,5 +4041,488 @@ body.app .card-header .dropdown-menu *,
 body.app .card-header .dropdown-item {
   color: #1f2937 !important;
 }
+
+/* Global fix 1: Keep multi-select / dual-listbox selects (Problem Type, Problem Reported, etc.) tall and readable */
+body.app select.form-control[multiple],
+body.app .modal select.form-control[multiple],
+body.app select.form-control[size]:not([size="1"]),
+body.app .modal select.form-control[size]:not([size="1"]) {
+  height: auto !important;
+  min-height: 220px !important;
+  max-height: 300px !important;
+  padding: 6px 8px !important;
+  line-height: 1.45 !important;
+  overflow-y: auto !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+}
+
+body.app select.form-control[multiple] option,
+body.app .modal select.form-control[multiple] option,
+body.app select.form-control[size]:not([size="1"]) option,
+body.app .modal select.form-control[size]:not([size="1"]) option {
+  padding: 4px 8px !important;
+  border-radius: 3px;
+}
+
+body.app .row:has(select[multiple].form-control) {
+  align-items: center;
+}
+
+body.app .row:has(select[multiple].form-control) > .col-md-2 {
+  margin-top: 18px !important;
+  text-align: center !important;
+}
+
+/* Global fix 2: Modal stacking, header contrast, and visible error/success alert popups everywhere */
+body.app .card:has(.modal.show) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+  overflow: visible !important;
+  z-index: 1055 !important;
+  position: relative !important;
+}
+
+body.app .modal-content > .modal-header {
+  background-image: none !important;
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+}
+
+body.app .modal-content > .modal-header h1,
+body.app .modal-content > .modal-header h2,
+body.app .modal-content > .modal-header h3,
+body.app .modal-content > .modal-header h4,
+body.app .modal-content > .modal-header h5,
+body.app .modal-content > .modal-header h6,
+body.app .modal-content > .modal-header .modal-title,
+body.app .modal-content > .modal-header .close,
+body.app .modal-content > .modal-header .close span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+body.app .modal:has(> .alert) {
+  z-index: 2050 !important;
+  padding: 80px 16px 16px !important;
+  background-color: rgba(15, 23, 42, 0.35) !important;
+}
+
+body.app .modal > .alert {
+  width: min(92vw, 540px) !important;
+  min-height: 54px !important;
+  margin: 0 auto !important;
+  padding: 16px 44px 16px 20px !important;
+  position: relative !important;
+  border-radius: 10px !important;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35) !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  text-align: center !important;
+  word-break: break-word !important;
+}
+
+body.app .modal > .alert.alert-danger,
+body.app .alert.alert-danger {
+  background-color: #fee2e2 !important;
+  border: 1px solid #f87171 !important;
+  color: #991b1b !important;
+}
+
+body.app .modal > .alert.alert-danger strong,
+body.app .modal > .alert.alert-danger *,
+body.app .alert.alert-danger strong {
+  color: #991b1b !important;
+}
+
+body.app .modal > .alert.alert-success,
+body.app .alert.alert-success {
+  background-color: #dcfce7 !important;
+  border: 1px solid #4ade80 !important;
+  color: #166534 !important;
+}
+
+body.app .modal > .alert.alert-success strong,
+body.app .modal > .alert.alert-success *,
+body.app .alert.alert-success strong {
+  color: #166534 !important;
+}
+
+body.app .modal > .alert > button.close {
+  position: absolute !important;
+  top: 8px !important;
+  right: 10px !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  opacity: 0.75 !important;
+  background: transparent !important;
+}
+
+body.app .modal > .alert > button.close,
+body.app .modal > .alert > button.close span {
+  color: inherit !important;
+}
+
+/* Global fix 3: Keep all ng-select controls single-bordered and selected values visible everywhere */
+body.app .ng-select.form-control,
+body.app .modal .ng-select.form-control,
+body.app .card-body .ng-select.form-control {
+  background: transparent !important;
+  border: 0 none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+body.app .ng-select .ng-select-container,
+body.app .card-body .ng-select .ng-select-container,
+body.app .modal .ng-select .ng-select-container,
+body.app .m-card .ng-select .ng-select-container {
+  background-color: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  min-height: 38px !important;
+  color: #1f2937 !important;
+}
+
+body.app .ng-select.ng-select-single .ng-select-container {
+  height: auto !important;
+  min-height: 38px !important;
+}
+
+body.app .ng-select.ng-select-single .ng-select-container .ng-value-container {
+  padding: 4px 6px 4px 10px !important;
+  min-height: 36px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+body.app .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-value {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.app .ng-select .ng-select-container .ng-value-container .ng-input > input,
+body.app .card-body .ng-select .ng-select-container .ng-value-container .ng-input > input,
+body.app .modal .ng-select .ng-select-container .ng-value-container .ng-input > input,
+body.app .m-card .ng-select .ng-select-container .ng-value-container .ng-input > input {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  color: #1f2937 !important;
+}
+
+body.app .ng-select .ng-select-container .ng-value-container .ng-value,
+body.app .ng-select .ng-select-container .ng-value-container .ng-value *,
+body.app .card-body .ng-select .ng-select-container .ng-value-container .ng-value,
+body.app .card-body .ng-select .ng-select-container .ng-value-container .ng-value *,
+body.app .modal .ng-select .ng-select-container .ng-value-container .ng-value,
+body.app .modal .ng-select .ng-select-container .ng-value-container .ng-value * {
+  color: #1f2937 !important;
+  opacity: 1 !important;
+}
+
+body.app .ng-select .ng-select-container .ng-value-container .ng-placeholder {
+  color: #64748b !important;
+}
+
+body.app .ng-dropdown-panel,
+body.app .ng-dropdown-panel .ng-dropdown-panel-items {
+  z-index: 2100 !important;
+  background-color: #ffffff !important;
+}
+
+body.app .ng-dropdown-panel .ng-dropdown-panel-items .ng-option,
+body.app .ng-dropdown-panel .ng-dropdown-panel-items .ng-option * {
+  color: #1f2937 !important;
+}
+
+/* Global fix 4: Crisp Search/Reset & outline button separation, borders, and alignment */
+body.app .btn:not(.navbar-toggler):not(.close):not(.btn-block) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  vertical-align: middle;
+}
+
+body.app .btn.btn-md:not(.btn-sm):not(.btn-lg),
+body.app .card-header .btn:not(.btn-sm):not(.btn-lg):not(.btn-block),
+body.app [classs="card"] .card-header .btn:not(.btn-sm):not(.btn-lg):not(.btn-block) {
+  min-height: 38px;
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+
+body.app .btn-sm {
+  min-height: 28px;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+}
+
+body.app .card-header .btn:not([style*="float"]) + .btn:not([style*="float"]):not(.btn-block),
+body.app .card-body .btn:not([style*="float"]) + .btn:not([style*="float"]):not(.btn-block),
+body.app [classs="card"] .btn:not([style*="float"]) + .btn:not([style*="float"]):not(.btn-block),
+body.app .modal-footer .btn + .btn:not(.btn-block),
+body.app .modal-body .btn:not([style*="float"]) + .btn:not([style*="float"]):not(.btn-block) {
+  margin-left: 8px !important;
+}
+
+body.app .btn-group > .btn + .btn {
+  margin-left: 0 !important;
+}
+
+body.app .btn-outline-info {
+  background-color: #ffffff !important;
+  border: 1px solid #0ea5e9 !important;
+  color: #0284c7 !important;
+}
+
+body.app .btn-outline-info i,
+body.app .btn-outline-info em {
+  color: #0284c7 !important;
+}
+
+body.app .btn-outline-info:hover,
+body.app .btn-outline-info:focus {
+  background-color: #0ea5e9 !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+body.app .btn-outline-info:hover *,
+body.app .btn-outline-info:focus * {
+  color: #ffffff !important;
+}
+
+body.app .btn-outline-primary {
+  background-color: #ffffff !important;
+  border: 1px solid #4f46e5 !important;
+  color: #4338ca !important;
+}
+
+body.app .btn-outline-primary i,
+body.app .btn-outline-primary em {
+  color: #4338ca !important;
+}
+
+body.app .btn-outline-primary:hover,
+body.app .btn-outline-primary:focus {
+  background-color: #4f46e5 !important;
+  border-color: #4338ca !important;
+  color: #ffffff !important;
+}
+
+body.app .btn-outline-primary:hover *,
+body.app .btn-outline-primary:focus * {
+  color: #ffffff !important;
+}
+
+body.app .btn-outline-secondary {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+body.app .btn-outline-secondary:hover,
+body.app .btn-outline-secondary:focus {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+/* Global .errspan calendar/input overlay icon should never block clicks into input */
+.errspan {
+  pointer-events: none !important;
+}
+
+/* Datepicker popup visibility, contrast & stacking order above cards/modals/dropdowns */
+bs-datepicker-container,
+bs-daterangepicker-container {
+  z-index: 2250 !important;
+}
+
+.bs-datepicker,
+bs-datepicker-container .bs-datepicker {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22) !important;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.bs-datepicker .bs-datepicker-head {
+  background: #1d70b8 !important;
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px !important;
+  height: auto !important;
+  min-width: 272px;
+}
+
+.bs-datepicker .bs-datepicker-head:after {
+  display: none !important;
+}
+
+.bs-datepicker .bs-datepicker-head button {
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 2px 8px !important;
+}
+
+.bs-datepicker .bs-datepicker-head button:hover:not([disabled]) {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.bs-datepicker .bs-datepicker-head button[disabled] {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+.bs-datepicker .bs-datepicker-body {
+  background: #ffffff !important;
+  padding: 10px !important;
+  border: none !important;
+  min-width: 272px;
+  min-height: auto !important;
+}
+
+.bs-datepicker .bs-datepicker-body table,
+.bs-datepicker .bs-datepicker-body table.days,
+.bs-datepicker .bs-datepicker-body table.months,
+.bs-datepicker .bs-datepicker-body table.years {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+.bs-datepicker .bs-datepicker-body table thead th,
+.bs-datepicker .bs-datepicker-body table th {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  padding: 6px 2px !important;
+  border: none !important;
+  text-align: center !important;
+  text-transform: none !important;
+}
+
+.bs-datepicker .bs-datepicker-body table tbody td,
+.bs-datepicker .bs-datepicker-body table td {
+  background: transparent !important;
+  color: #1e293b !important;
+  border: none !important;
+  padding: 2px !important;
+  text-align: center !important;
+}
+
+.bs-datepicker .bs-datepicker-body table td span {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b !important;
+  background: transparent;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bs-datepicker .bs-datepicker-body table.months td span,
+.bs-datepicker .bs-datepicker-body table.years td span {
+  width: auto !important;
+  min-width: 58px;
+  height: 36px;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+}
+
+.bs-datepicker .bs-datepicker-body table td span:hover:not(.disabled):not(.selected) {
+  background-color: #e0f2fe !important;
+  color: #0f172a !important;
+}
+
+.bs-datepicker .bs-datepicker-body table td span.today:not(.selected) {
+  border: 1px solid #1d70b8 !important;
+  color: #1d70b8 !important;
+  font-weight: 700 !important;
+}
+
+.bs-datepicker .bs-datepicker-body table td span.selected {
+  background-color: #1d70b8 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.bs-datepicker .bs-datepicker-body table td span.is-other-month {
+  color: #94a3b8 !important;
+}
+
+.bs-datepicker .bs-datepicker-body table td span.disabled {
+  color: #cbd5e1 !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  text-decoration: none;
+}
+
+.bs-datepicker .bs-datepicker-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.bs-datepicker .bs-datepicker-footer button {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #1e293b !important;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bs-datepicker .bs-datepicker-footer button:hover {
+  background: #e0f2fe !important;
+  border-color: #1d70b8 !important;
+  color: #0f172a !important;
+}
+
+
 
 

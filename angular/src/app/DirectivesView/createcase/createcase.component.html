@@ -182,7 +182,7 @@
           Date Of Visit
         </div>
         <input type="text" class="form-control" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"
-          value="{{res.dateOfVisit | date:'yyyy-MM-dd'}}" [maxDate]="today"[dateCustomClasses]="dateCustomClasses" autocomplete="off">
+          value="{{res.dateOfVisit | date:'yyyy-MM-dd'}}" [maxDate]="today" [dateCustomClasses]="dateCustomClasses" autocomplete="off">
         <span class="fa fa-calendar errspan"></span>
       </div>
     </div>
@@ -196,7 +196,7 @@
           Date Of Visit
         </div>
         <input type="text" class="form-control" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"
-          value="{{res.dateOfVisit | date:'yyyy-MM-dd'}}" [maxDate]="today"[dateCustomClasses]="dateCustomClasses">
+          value="{{res.dateOfVisit | date:'yyyy-MM-dd'}}" [maxDate]="today" [dateCustomClasses]="dateCustomClasses">
         <span class="fa fa-calendar errspan"></span>
       </div> -->
     </div>
@@ -487,7 +487,7 @@
         <div class="control-label">
           PO Date
         </div>
-        <input type="text"onkeydown="return false"  class="form-control"  [maxDate]="today" [dateCustomClasses]="dateCustomClasses"
+        <input type="text" onkeydown="return false"  class="form-control"  [maxDate]="today" [dateCustomClasses]="dateCustomClasses"
         bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" [(ngModel)]="res.podate" autocomplete="off">
         <span class="fa fa-calendar errspan"></span>
       </div>

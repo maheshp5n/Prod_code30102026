@@ -15,10 +15,8 @@
 html,
 body,
 .app {
-  background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #1e293b) !important;
-  background-size: 400% 400% !important;
-  animation: gradientBG 15s ease infinite !important;
-  color: #e2e8f0 !important;
+  background: #eef3fb !important;
+  color: #1f2937 !important;
   font-family: 'Inter', sans-serif !important;
   min-height: 100vh;
 }
@@ -118,9 +116,9 @@ h6,
 }
 
 .breadcrumb {
-  background: rgba(255, 255, 255, 0.05) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
   backdrop-filter: blur(10px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid #d8e2f0 !important;
   border-radius: 12px !important;
   margin: 20px 24px 0 24px !important;
   padding: 12px 20px !important;
@@ -129,11 +127,11 @@ h6,
 .breadcrumb-item,
 .breadcrumb-item a,
 .breadcrumb-item.active {
-  color: #e2e8f0 !important;
+  color: #1e293b !important;
 }
 
 .breadcrumb-item+.breadcrumb-item::before {
-  color: #94a3b8 !important;
+  color: #64748b !important;
 }
 
 /* 4. Ultra-Modern Glass Cards */
@@ -263,7 +261,8 @@ h6,
   }
 }
 
-select.form-control {
+select.form-control:not([multiple]):not([size]),
+select.form-control[size="1"] {
   background-color: #ffffff !important;
   color: #0f172a !important;
   height: 42px !important;
@@ -312,7 +311,7 @@ app-dashboardreport .table-card-title {
 /* Tables */
 table,
 .table {
-  color: #e2e8f0 !important;
+  color: #1f2937 !important;
   width: 100%;
 }
 
@@ -367,15 +366,19 @@ table th,
 .card td,
 .card th,
 .card li,
-.card a,
+.card b,
+.card strong,
 .card-body,
 .card-body div,
 .card-body span,
 .card-body p,
 .card-body label,
 .card-body td,
-.card-body th {
-  color: #e2e8f0 !important;
+.card-body th,
+.card-body b,
+.card-body strong,
+.card-body li {
+  color: #111827 !important;
 }
 
 /* Data values in detail tables */
@@ -443,39 +446,39 @@ button.btn-block.text-left,
 
 /* ----- Related tab card headers - "Contacts (0)", "Sites (0)" etc. ----- */
 .card-header a,
-.card-header td,
 .card-header td a,
-.card-header table td,
 .card-header table td a {
-  color: #ffffff !important;
+  color: #0b5ed7 !important;
   font-weight: 600 !important;
 }
 
+.card-header td,
+.card-header table td,
 .card-header span,
 .card-header div,
 .card-header strong {
-  color: #f1f5f9 !important;
+  color: #1e293b !important;
 }
 
 .card-header small,
 .card-header .text-muted {
-  color: #94a3b8 !important;
+  color: #475569 !important;
 }
 
-/* Override ALL inline color:black */
+/* Keep explicit inline color:black readable dark on light cards */
 [style*="color: black"],
 [style*="color:black"],
 [style*="color: Black"],
 [style*="color:Black"] {
-  color: #ffffff !important;
+  color: #111827 !important;
 }
 
-/* Override ALL inline light gray backgrounds on buttons */
+/* Light gray accordion/section buttons */
 [style*="background-color: rgb(243, 242, 242)"],
 [style*="background-color:rgb(243, 242, 242)"],
 [style*="background-color: rgb(243,242,242)"] {
-  background-color: rgba(99, 102, 241, 0.2) !important;
-  color: #ffffff !important;
+  background-color: #eef2ff !important;
+  color: #0f172a !important;
 }
 
 /* Override ALL inline light thead backgrounds */
@@ -506,13 +509,9 @@ button.btn-block.text-left,
 .card-body a,
 .card-body .table a,
 .card .table-sm a,
-.card-body .table-sm a {
-  color: #4f46e5 !important;
-}
-
-/* But card-header links should be white (for "Contacts (0)" etc.) */
+.card-body .table-sm a,
 .card-header a {
-  color: #ffffff !important;
+  color: #0b5ed7 !important;
 }
 
 /* Detail/Related tab menu */
@@ -551,14 +550,14 @@ ul.menue a:hover {
 /* Horizontal rules inside cards */
 .card hr,
 .card-body hr {
-  border-top-color: rgba(255, 255, 255, 0.1) !important;
+  border-top-color: #e2e8f0 !important;
 }
 
 /* Angle/chevron icons */
 .card-body .fa-angle-down,
 .card-body .fa-angle-right,
 .card-body i[class*="fa-angle"] {
-  color: #e2e8f0 !important;
+  color: #0f172a !important;
 }
 
 /* Pagination links */
@@ -739,65 +738,88 @@ button.btn-block.text-left em {
 
 /* Stronger global version of the account detail readability rules.
    This wins over component-level detail page CSS loaded after global styles. */
-body .app .main .card ul.menue a,
-body .app .main .card .menue > li > a {
+body.app .main .card ul.menue a,
+body.app .main .card .menue > li > a,
+body.app .main [classs="card"] ul.menue a,
+body.app .main [classs="card"] .menue > li > a {
   color: #475569 !important;
   font-weight: 600 !important;
 }
 
-body .app .main .card ul.menue a.active,
-body .app .main .card ul.menue a:hover,
-body .app .main .card .menue > li > a.active,
-body .app .main .card .menue > li > a:hover {
+body.app .main .card ul.menue a.active,
+body.app .main .card ul.menue a:hover,
+body.app .main .card .menue > li > a.active,
+body.app .main .card .menue > li > a:hover,
+body.app .main [classs="card"] ul.menue a.active,
+body.app .main [classs="card"] ul.menue a:hover {
   color: #111827 !important;
 }
 
-body .app .main .card td.wrappable,
-body .app .main .card .table tbody td.wrappable,
-body .app .main .card .table-sm tbody td.wrappable,
-body .app .main .card .table tbody td,
-body .app .main .card .table-sm tbody td {
+body.app .main .card td.wrappable,
+body.app .main .card .table tbody td.wrappable,
+body.app .main .card .table-sm tbody td.wrappable,
+body.app .main .card .table tbody td,
+body.app .main .card .table-sm tbody td,
+body.app .main .card tbody td,
+body.app .main [classs="card"] tbody td,
+body.app .main .panel-body td,
+body.app .main .panel-body tbody td,
+body.app .main .tab-content tbody td {
   color: #111827 !important;
   font-weight: 500 !important;
 }
 
-body .app .main .card td.wrappable small,
-body .app .main .card .table td small,
-body .app .main .card .table-sm td small,
-body .app .main .card .card-body small {
+body.app .main .card td.wrappable small,
+body.app .main .card .table td small,
+body.app .main .card .table-sm td small,
+body.app .main .card .card-body small,
+body.app .main .panel-body small,
+body.app .main .tab-content small {
   color: #334155 !important;
   font-weight: 500 !important;
 }
 
-body .app .main .card .card-body > .row > div > div,
-body .app .main .card .card-body > .row > div > span,
-body .app .main .card .card-header table td,
-body .app .main .card .card-header table span,
-body .app .main .card .card-header table strong {
+body.app .main .card .card-body > .row > div > div,
+body.app .main .card .card-body > .row > div > span,
+body.app .main .card .card-body > .row > div > b,
+body.app .main .card .card-body > .row > div > strong,
+body.app .main .card .card-body span,
+body.app .main .card .card-body b,
+body.app .main .card .card-body strong,
+body.app .main .card .card-header table td,
+body.app .main .card .card-header table span,
+body.app .main .card .card-header table strong,
+body.app .main .panel-body div,
+body.app .main .panel-body span,
+body.app .main .panel-body b,
+body.app .main .panel-body strong,
+body.app .main .panel-body label {
   color: #111827 !important;
 }
 
-body .app .main .card a,
-body .app .main .card .table a,
-body .app .main .card .card-body a {
+body.app .main .card a,
+body.app .main .card .table a,
+body.app .main .card .card-body a,
+body.app .main .panel-body a,
+body.app .main .tab-content a {
   color: #0b5ed7 !important;
   font-weight: 500;
 }
 
-body .app .main .card .card-body button.btn-default,
-body .app .main .card .card-body button.btn-block.btn-default,
-body .app .main .card button.btn-block.text-left,
-body .app .main .card .card-body .btn.btn-sm.btn-default.btn-block {
+body.app .main .card .card-body button.btn-default,
+body.app .main .card .card-body button.btn-block.btn-default,
+body.app .main .card button.btn-block.text-left,
+body.app .main .card .card-body .btn.btn-sm.btn-default.btn-block {
   background-color: #eef2ff !important;
   border: 1px solid #8b96c5 !important;
   color: #0f172a !important;
 }
 
-body .app .main .card .card-body button.btn-default i,
-body .app .main .card .card-body button.btn-block.btn-default i,
-body .app .main .card button.btn-block.text-left i,
-body .app .main .card .card-body button.btn-default em,
-body .app .main .card .card-body button.btn-block.btn-default em,
-body .app .main .card button.btn-block.text-left em {
+body.app .main .card .card-body button.btn-default i,
+body.app .main .card .card-body button.btn-block.btn-default i,
+body.app .main .card button.btn-block.text-left i,
+body.app .main .card .card-body button.btn-default em,
+body.app .main .card .card-body button.btn-block.btn-default em,
+body.app .main .card button.btn-block.text-left em {
   color: #0f172a !important;
 }

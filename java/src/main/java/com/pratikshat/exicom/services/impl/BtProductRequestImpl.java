@@ -98,9 +98,15 @@ public class BtProductRequestImpl implements BtProductRequestService {
 			pr.setDestinationLocation(sr.getLocation());
 			pr.setDummyStatus("Draft");
 			
-			System.out.println("Date Given by user" +request.get("needByTime"));
-			
-			pr.setNeedByDateTime(DateConverter.convertToDate(request.get("needByTime").toString()));
+			Object rawNeedBy = request.get("needByTime") != null ? request.get("needByTime") : request.get("needByDateTime");
+			if (rawNeedBy == null || rawNeedBy.toString().trim().isEmpty()) {
+				throw new BadRequestException("Please provide expected date");
+			}
+			Date needByDate = DateConverter.convertToDate(rawNeedBy.toString());
+			if (needByDate == null) {
+				throw new BadRequestException("Invalid expected date format");
+			}
+			pr.setNeedByDateTime(needByDate);
 			pr.setOwner(new EmployeeDetails(user.getUsername()));
 			pr.setOwnerDetails(new EmployeeDetails(user.getUsername()));
 			pr.setSourceLocation(new Location(Long.parseLong(request.get("sourceLocationId").toString())));
@@ -156,9 +162,15 @@ public class BtProductRequestImpl implements BtProductRequestService {
 		if(!requestPr.getBtProductRequestStatus().equalsIgnoreCase("Draft"))
 			throw new BadRequestException("Can not edit request, Request is not in Draft mode");
 		requestPr.setSourceLocation(new Location(Long.parseLong(request.get("sourceLocationId").toString())));
-		if(request.get("needByTime")!=null)
-			requestPr.setNeedByDateTime(DateConverter.convertToDate(request.get("needByTime").toString()));
-		requestPr.setDescription(request.get("description").toString());
+		Object rawNeedBy = request.get("needByTime") != null ? request.get("needByTime") : request.get("needByDateTime");
+		if (rawNeedBy != null && !rawNeedBy.toString().trim().isEmpty()) {
+			Date needByDate = DateConverter.convertToDate(rawNeedBy.toString());
+			if (needByDate == null) {
+				throw new BadRequestException("Invalid expected date format");
+			}
+			requestPr.setNeedByDateTime(needByDate);
+		}
+		requestPr.setDescription(request.get("description") == null ? "" : request.get("description").toString());
 		btprRepo.updateDetails(requestPr, user);
 		
 		//return btprRepo.getById(requestPr.getId());
