@@ -19,7 +19,7 @@
                     [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" [maxDate]="today"  
                     [(ngModel)]="_invoiceRequest.vendorInvoiceDate" autocomplete="off"> -->
 
-                    <input  class="form-control"onkeydown="return false" [(ngModel)]="_invoiceRequest.vendorInvoiceDate" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"
+                    <input  class="form-control" onkeydown="return false" [(ngModel)]="_invoiceRequest.vendorInvoiceDate" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"
                     name="venInvDate"  [maxDate]="today" [dateCustomClasses]="dateCustomClasses" placeholder="Pick Date" autocomplete="off" (change)="datepickss(_invoiceRequest.vendorInvoiceDate)">&nbsp;
                   <span class="fa fa-calendar errspan"></span>
             </div>

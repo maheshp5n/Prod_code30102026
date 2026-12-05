@@ -1,30 +1,30 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ServiceAppoinmentProductConsumed implements java.io.Serializable,OldPresist<ServiceAppoinmentProductConsumed>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
 	String manualId;
 	boolean synked;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	ServiceAppointment serviceAppointment;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	Products product;
-	@javax.persistence.ManyToOne(fetch=FetchType.EAGER)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.EAGER)
 	ProductConsumptionType consumptionType;
 	float quantity;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails createdBy;
 	java.util.Date createdDate;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date modifiedDate;
 	@Column(length =1000)
@@ -174,9 +174,9 @@ public class ServiceAppoinmentProductConsumed implements java.io.Serializable,Ol
 	
 	
 
-	@javax.persistence.Transient transient ServiceAppoinmentProductConsumed old;
+	@jakarta.persistence.Transient transient ServiceAppoinmentProductConsumed old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ServiceAppoinmentProductConsumed)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -16,7 +16,7 @@ export class CreatelegalentityComponent implements OnInit {
   public _isEditMode: boolean;
   istrue: boolean;
   popupNgClass: string = 'alert alert-danger center center-block';
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   @Input()
   set isEditMode(isEditMode: boolean) {
     this._isEditMode = isEditMode;

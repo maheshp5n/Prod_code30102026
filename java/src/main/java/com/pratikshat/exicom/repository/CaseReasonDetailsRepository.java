@@ -45,6 +45,6 @@ public interface CaseReasonDetailsRepository extends JpaRepository<com.pratiksha
 	
 	
 	@Query("select cr from CaseReasonDetails cr join cr.vertical vt join cr.caseType ct where cr.caseReasonDetailsName=:caseReasonDetailsName and vt.businessDomainId=:businessDomainId and ct.caseTypeId=:caseTypeId")
-	CaseReasonDetails getCaseresonbyNameAndCase(@Param("caseReasonDetailsName") String caseReasonDetailsName,int businessDomainId ,long  caseTypeId);
+	CaseReasonDetails getCaseresonbyNameAndCase(@Param("caseReasonDetailsName") String caseReasonDetailsName, @Param("businessDomainId") int businessDomainId ,@Param("caseTypeId") long  caseTypeId);
 	
 }

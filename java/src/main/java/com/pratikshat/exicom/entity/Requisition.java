@@ -3,17 +3,17 @@ package com.pratikshat.exicom.entity;
 import java.util.Date;
 import java.util.Set;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class Requisition implements java.io.Serializable,OldPresist<Requisition>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
 	String manualId;
 	
@@ -164,9 +164,9 @@ public class Requisition implements java.io.Serializable,OldPresist<Requisition>
 	
 	
 
-	@javax.persistence.Transient transient Requisition old;
+	@jakarta.persistence.Transient transient Requisition old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(Requisition)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

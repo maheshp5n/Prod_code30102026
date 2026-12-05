@@ -22,7 +22,7 @@ import { UserService } from '../../../services/user.services';
       HttpClientModule,
       BsDropdownModule,
       NgxSpinnerModule,
-      PopoverModule.forRoot(),
+      PopoverModule,
       BtActionhistoryModule
   
     ],

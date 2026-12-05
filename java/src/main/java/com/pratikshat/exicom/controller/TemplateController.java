@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,7 +47,7 @@ public class TemplateController {
 	@GetMapping("{templateid}")
 	TemplateResponse getTemplate(@CurrentUser LoginUser user,@PathVariable("templateid")Long templateid) {
 		if(dbProfile.hasObjectAccess(user.getUsername(), "TemplateDetails", "viewAllRights")||dbProfile.hasObjectAccess(user.getUsername(), "TemplateDetails", "viewRights")) {
-			return dbTemplate.getById(templateid);
+			return dbTemplate.fetchDetailsById(templateid);
 		}
 		return new TemplateResponse();
 	}

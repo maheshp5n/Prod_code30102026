@@ -35,7 +35,7 @@ export class BatSAExpensedetailsComponent implements OnInit {
   _cFlag: string;
 
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createExpSAModel') createExpSAModel: ModalDirective;
+  @ViewChild('createExpSAModel', { static: false }) createExpSAModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',

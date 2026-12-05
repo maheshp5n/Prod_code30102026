@@ -5,7 +5,6 @@ import java.util.Map;
 
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.model.request.CircleDetailsRequest;
-
 import com.pratikshat.exicom.model.response.CircleDetailsResponse;
 
 public interface CircleDetailsRepositoryCustome {

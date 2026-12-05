@@ -1,10 +1,10 @@
 package com.pratikshat.exicom.repository;
 
+import org.springframework.stereotype.Repository;
+
 import com.pratikshat.exicom.entity.BtAssets;
 import com.pratikshat.exicom.entity.BtProducts;
 import com.pratikshat.exicom.model.response.AssetsResponse;
-
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Map;

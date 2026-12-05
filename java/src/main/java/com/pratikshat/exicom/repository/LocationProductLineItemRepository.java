@@ -5,12 +5,12 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
 import com.pratikshat.exicom.entity.LocationProductItem;
 import com.pratikshat.exicom.entity.LocationProductLineItems;
 import com.pratikshat.exicom.entity.ProductLineItemProductState;
 import com.pratikshat.exicom.entity.Products;
+
+import java.util.List;
 @Repository
 public interface LocationProductLineItemRepository extends JpaRepository<LocationProductLineItems, Long> {
 	int countByLocationProductItem_ProductAndItemSerialNumber(Products product,String serialNumber);

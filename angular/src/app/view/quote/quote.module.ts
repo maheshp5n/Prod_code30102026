@@ -21,7 +21,7 @@ import { PagefilterService } from '../../services/pagefilterservice';
     ModalModule,
     BsDropdownModule,
     NgxSpinnerModule,
-    CreateNewQuoteModule,BsDatepickerModule.forRoot()
+    CreateNewQuoteModule,BsDatepickerModule
   ],
   declarations: [QuoteComponent, SearchfiltPipe],
   exports: [SearchfiltPipe],

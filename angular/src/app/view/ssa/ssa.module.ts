@@ -20,7 +20,7 @@ import { ssaService } from '../../services/ssa.services';
       ModalModule, FormsModule,
       BsDropdownModule,
       NgxSpinnerModule,
-      createSSAModule,OrderModule, PopoverModule.forRoot()
+      createSSAModule,OrderModule, PopoverModule
       /* AgGridModule.withComponents([])*/
     ],
     declarations: [SsaComponent,SearchfiltPipe],

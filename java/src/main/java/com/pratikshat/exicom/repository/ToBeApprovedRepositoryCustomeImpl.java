@@ -12,10 +12,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.Query;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -78,8 +78,8 @@ import com.pratikshat.exicom.utils.SmsNotifier;
 @Repository
 public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepositoryCustome {
 
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager em;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager em;
 
 	@Autowired
 	JdbcTemplate jdbc;
@@ -100,6 +100,10 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 	
 	@Value("${feedbackurl}")
 	String feedbackurl;
+	
+	// Constants for audit fields
+	private static final String LAST_MODIFIED_BY_FIELD = "lastModifiedBy";
+	private static final String LAST_MODIFIED_DATE_FIELD = "lastModifiedDate";
 
 	@Override
 	@Transactional(isolation = Isolation.READ_UNCOMMITTED, propagation = Propagation.REQUIRES_NEW, rollbackFor = {
@@ -135,7 +139,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 					.createQuery("select apr from ToBeApproved apr join apr.assignedTo asg where apr.id=?1",
 							com.pratikshat.exicom.entity.ToBeApproved.class)
 					.setParameter(1, appRequest.getApprovalId()).getSingleResult();
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("No data found");
 		}
 		__assignedUser = _toBeApproved.getAssignedTo().getEmailId();
@@ -166,7 +170,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 							.setParameter(1,
 									new com.pratikshat.exicom.entity.Approval(_toBeApproved.getApprovalRuleId()))
 							.setParameter(2, _toBeApproved.getStage()).getSingleResult();
-				} catch (javax.persistence.NoResultException ex) {
+				} catch (jakarta.persistence.NoResultException ex) {
 					throw new BadRequestException("Invalid Request stapes not match");
 				}
 				EmployeeDetails employeeDetails = null;
@@ -304,7 +308,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 						com.pratikshat.exicom.entity.ApprovalSteps.class)
 						.setParameter(1, new com.pratikshat.exicom.entity.Approval(_toBeApproved.getApprovalRuleId()))
 						.setParameter(2, _toBeApproved.getStage()).getSingleResult();
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("Invalid Request stapes not match");
 			}
 
@@ -313,42 +317,44 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 			String lastModifiedDateColumnName = "";
 
 			// FIND LAST MODIFIER COLUMN NAME
-			try {
-				Field[] _fields = Class.forName("com.pratikshat.exicom.entity." + _toBeApproved.getObjectName())
-						.getDeclaredFields();
-				for (Field fld : _fields) {
-					if (fld.getName().toLowerCase().contains("modified")
-							&& fld.getType().getName().contains("EmployeeDetails")) {
-						lastModifiedByColumnName = fld.getName();
-					}
-					if (fld.getName().toLowerCase().contains("modified") && fld.getType().getName().contains("Date"))
-						lastModifiedDateColumnName = fld.getName();
-				}
+			try {// Fetch class dynamically
+				Class<?> targetClass = Class.forName("com.pratikshat.exicom.entity." + _toBeApproved.getObjectName());
 
-				EmployeeDetails lastMofifier = null;
-				Date lastMofiedDate = null;
-				String lastMofifierQuery = String.format("select obj.%s from %s obj where obj.%s=?1",
-						lastModifiedByColumnName, _stapes.getApproval().getObjectClassName(),
-						_stapes.getApproval().getObjectIdFiledName());
-				String lastModifierDateQuery = String.format("select obj.%s from %s obj where obj.%s=?1",
-						lastModifiedDateColumnName, _stapes.getApproval().getObjectClassName(),
-						_stapes.getApproval().getObjectIdFiledName());
+				// Queries for last modified info
+				String lastModifierQuery = String.format(
+				        "SELECT obj.%s FROM %s obj WHERE obj.%s = :id",
+				        LAST_MODIFIED_BY_FIELD,
+				        _stapes.getApproval().getObjectClassName(),
+				        _stapes.getApproval().getObjectIdFiledName()
+				);
 
-				lastMofifier = em.createQuery(lastMofifierQuery, EmployeeDetails.class)
-						.setParameter(1, _toBeApproved.getObjectId()).getSingleResult();
-				lastMofiedDate = em.createQuery(lastModifierDateQuery, Date.class)
-						.setParameter(1, _toBeApproved.getObjectId()).getSingleResult();
-				logger.info(lastModifierDateQuery);
-				logger.info(lastMofifierQuery);
+				String lastModifiedDateQuery = String.format(
+				        "SELECT obj.%s FROM %s obj WHERE obj.%s = :id",
+				        LAST_MODIFIED_DATE_FIELD,
+				        _stapes.getApproval().getObjectClassName(),
+				        _stapes.getApproval().getObjectIdFiledName()
+				);
 
-				if (!emp.getEmailId().equalsIgnoreCase(lastMofifier.getEmailId())) {
+				// Execute queries
+				EmployeeDetails lastModifier = em.createQuery(lastModifierQuery, EmployeeDetails.class)
+				        .setParameter("id", _toBeApproved.getObjectId())
+				        .getSingleResult();
+
+				Date lastModifiedDate = em.createQuery(lastModifiedDateQuery, Date.class)
+				        .setParameter("id", _toBeApproved.getObjectId())
+				        .getSingleResult();
+
+				logger.info("Last modifier query: {}", lastModifierQuery);
+				logger.info("Last modified date query: {}", lastModifiedDateQuery);
+
+				if (!emp.getEmailId().equalsIgnoreCase(lastModifier.getEmailId())) {
 					ObjectLog dLog = new ObjectLog();
 					dLog.setCreatedDate(new Date());
 					dLog.setKeyName(lastModifiedByColumnName);
 					dLog.setLoggedBy(emp);
 					dLog.setObjectId(String.valueOf(_toBeApproved.getObjectId()));
 					dLog.setObjectName(_stapes.getApproval().getObjectClassName());
-					dLog.setOldValue(lastMofifier.getEmailId());
+					dLog.setOldValue(lastModifier.getEmailId());
 					dLog.setValue(emp.getEmailId());
 					em.persist(dLog);
 				}
@@ -359,10 +365,9 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 				sLog.setLoggedBy(emp);
 				sLog.setObjectId(String.valueOf(_toBeApproved.getObjectId()));
 				sLog.setObjectName(_stapes.getApproval().getObjectClassName());
-				sLog.setOldValue(formatter.format(lastMofiedDate));
+				sLog.setOldValue(formatter.format(lastModifiedDate));
 				sLog.setValue(formatter.format(new Date()));
-				em.persist(sLog);
-			} catch (Exception ex) {
+				em.persist(sLog);} catch (Exception ex) {
 				ex.printStackTrace();
 			}
 
@@ -370,8 +375,8 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 					_stapes.getObjectFiledName(), _stapes.getApproval().getObjectClassName(),
 					_stapes.getApproval().getObjectIdFiledName());
 			String updateQueryhql = String.format("update %s obj set obj.%s=?1,obj.%s=?2,obj.%s=?3 where obj.%s=?4",
-					_stapes.getApproval().getObjectClassName(), _stapes.getObjectFiledName(), lastModifiedByColumnName,
-					lastModifiedDateColumnName, _stapes.getApproval().getObjectIdFiledName());
+					_stapes.getApproval().getObjectClassName(), _stapes.getObjectFiledName(), LAST_MODIFIED_BY_FIELD,
+					LAST_MODIFIED_DATE_FIELD, _stapes.getApproval().getObjectIdFiledName());
 
 			logger.info(queryOldValue);
 			logger.info(updateQueryhql);
@@ -720,7 +725,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 						com.pratikshat.exicom.entity.ApprovalSteps.class)
 						.setParameter(1, new com.pratikshat.exicom.entity.Approval(_toBeApproved.getApprovalRuleId()))
 						.setParameter(2, _toBeApproved.getStage()).getSingleResult();
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("Invalid Request steps not match");
 			}
 			String idOldValue = "";
@@ -729,53 +734,60 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 
 			// FIND LAST MODIFIER COLUMN NAME
 			try {
-				Field[] _fields = Class.forName("com.pratikshat.exicom.entity." + _toBeApproved.getObjectName())
-						.getDeclaredFields();
-				for (Field fld : _fields) {
-					if (fld.getName().toLowerCase().contains("modified")
-							&& fld.getType().getName().contains("EmployeeDetails")) {
-						lastModifiedByColumnName = fld.getName();
-					}
-					if (fld.getName().toLowerCase().contains("modified") && fld.getType().getName().contains("Date"))
-						lastModifiedDateColumnName = fld.getName();
+				
+
+				// Fetch class dynamically
+				Class<?> targetClass = Class.forName("com.pratikshat.exicom.entity." + _toBeApproved.getObjectName());
+
+				// Queries for last modified info
+				String lastModifierQuery = String.format(
+				        "SELECT obj.%s FROM %s obj WHERE obj.%s = :id",
+				        LAST_MODIFIED_BY_FIELD,
+				        _stapes.getApproval().getObjectClassName(),
+				        _stapes.getApproval().getObjectIdFiledName()
+				);
+
+				String lastModifiedDateQuery = String.format(
+				        "SELECT obj.%s FROM %s obj WHERE obj.%s = :id",
+				        LAST_MODIFIED_DATE_FIELD,
+				        _stapes.getApproval().getObjectClassName(),
+				        _stapes.getApproval().getObjectIdFiledName()
+				);
+
+				// Execute queries
+				EmployeeDetails lastModifier = em.createQuery(lastModifierQuery, EmployeeDetails.class)
+				        .setParameter("id", _toBeApproved.getObjectId())
+				        .getSingleResult();
+
+				Date lastModifiedDate = em.createQuery(lastModifiedDateQuery, Date.class)
+				        .setParameter("id", _toBeApproved.getObjectId())
+				        .getSingleResult();
+
+				logger.info("Last modifier query: {}", lastModifierQuery);
+				logger.info("Last modified date query: {}", lastModifiedDateQuery);
+
+				// Log change if modifier changed
+				if (!emp.getEmailId().equalsIgnoreCase(lastModifier.getEmailId())) {
+				    ObjectLog dLog = new ObjectLog();
+				    dLog.setCreatedDate(new Date());
+				    dLog.setKeyName(LAST_MODIFIED_BY_FIELD);
+				    dLog.setLoggedBy(emp);
+				    dLog.setObjectId(String.valueOf(_toBeApproved.getObjectId()));
+				    dLog.setObjectName(_stapes.getApproval().getObjectClassName());
+				    dLog.setOldValue(lastModifier.getEmailId());
+				    dLog.setValue(emp.getEmailId());
+				    em.persist(dLog);
 				}
 
-				EmployeeDetails lastMofifier = null;
-				Date lastMofiedDate = null;
-				String lastMofifierQuery = String.format("select obj.%s from %s obj where obj.%s=?1",
-						lastModifiedByColumnName, _stapes.getApproval().getObjectClassName(),
-						_stapes.getApproval().getObjectIdFiledName());
-				String lastModifierDateQuery = String.format("select obj.%s from %s obj where obj.%s=?1",
-						lastModifiedDateColumnName, _stapes.getApproval().getObjectClassName(),
-						_stapes.getApproval().getObjectIdFiledName());
-
-				logger.info(lastMofifierQuery);
-				logger.info(lastModifierDateQuery);
-
-				lastMofifier = em.createQuery(lastMofifierQuery, EmployeeDetails.class)
-						.setParameter(1, _toBeApproved.getObjectId()).getSingleResult();
-				lastMofiedDate = em.createQuery(lastModifierDateQuery, Date.class)
-						.setParameter(1, _toBeApproved.getObjectId()).getSingleResult();
-
-				if (!emp.getEmailId().equalsIgnoreCase(lastMofifier.getEmailId())) {
-					ObjectLog dLog = new ObjectLog();
-					dLog.setCreatedDate(new Date());
-					dLog.setKeyName(lastModifiedByColumnName);
-					dLog.setLoggedBy(emp);
-					dLog.setObjectId(String.valueOf(_toBeApproved.getObjectId()));
-					dLog.setObjectName(_stapes.getApproval().getObjectClassName());
-					dLog.setOldValue(lastMofifier.getEmailId());
-					dLog.setValue(emp.getEmailId());
-					em.persist(dLog);
-				}
+				// Always log date update
 				SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
 				ObjectLog sLog = new ObjectLog();
 				sLog.setCreatedDate(new Date());
-				sLog.setKeyName(lastModifiedDateColumnName);
+				sLog.setKeyName(LAST_MODIFIED_DATE_FIELD);
 				sLog.setLoggedBy(emp);
 				sLog.setObjectId(String.valueOf(_toBeApproved.getObjectId()));
 				sLog.setObjectName(_stapes.getApproval().getObjectClassName());
-				sLog.setOldValue(formatter.format(lastMofiedDate));
+				sLog.setOldValue(formatter.format(lastModifiedDate));
 				sLog.setValue(formatter.format(new Date()));
 				em.persist(sLog);
 			} catch (Exception ex) {
@@ -789,7 +801,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 			String updateQueryhql = String.format("update %s obj set obj.%s=?1,obj.%s=?2,obj.%s=?3 where obj.%s=?4",
 					_stapes.getApproval().getObjectClassName(),
 
-					_stapes.getObjectFiledName(), lastModifiedByColumnName, lastModifiedDateColumnName,
+					_stapes.getObjectFiledName(), LAST_MODIFIED_BY_FIELD, LAST_MODIFIED_DATE_FIELD,
 					_stapes.getApproval().getObjectIdFiledName());
 			logger.info(queryOldValue);
 			logger.info(updateQueryhql);
@@ -1476,7 +1488,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 		return appRequest;
 	}
 
-	private String getApproverEmail(String role, String userMailId, javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role, String userMailId, jakarta.persistence.EntityManager _em) {
 
 		com.pratikshat.exicom.entity.EmployeeDetails emp = null;
 		emp = _em
@@ -1495,14 +1507,14 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 		return getApproverEmail(role, emp.getEmailId(), _em);
 	}
 
-	private String getApprovalManager(String currentUser, javax.persistence.EntityManager _em) {
+	private String getApprovalManager(String currentUser, jakarta.persistence.EntityManager _em) {
 		String empManager = _em.createQuery(
 				"select mng.emailId from EmployeeDetails emp join emp.approvalManager mng where emp.emailId=?1",
 				String.class).setParameter(1, currentUser).getSingleResult();
 		return empManager;
 	}
 
-	private String getManager(String currentUser, javax.persistence.EntityManager _em) {
+	private String getManager(String currentUser, jakarta.persistence.EntityManager _em) {
 		String manager = _em
 				.createQuery("select mng.emailId from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",
 						String.class)
@@ -1510,7 +1522,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 		return manager;
 	}
 
-	private void updateMSLOnFinalApproval(long objectId, String userEmaiid, javax.persistence.EntityManager _em) {
+	private void updateMSLOnFinalApproval(long objectId, String userEmaiid, jakarta.persistence.EntityManager _em) {
 		java.util.List<com.pratikshat.exicom.entity.MSLRequestItem> items = _em.createQuery(
 				"select item from MSLRequestItem item join item.mslRequest rq join rq.warehouse wr join item.products prd where rq=?1",
 				com.pratikshat.exicom.entity.MSLRequestItem.class)
@@ -1529,7 +1541,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 						.setParameter(3, new com.pratikshat.exicom.entity.EmployeeDetails(userEmaiid))
 						.setParameter(4, new java.util.Date()).setParameter(5, locationItem.getId()).executeUpdate();
 
-			} catch (javax.persistence.NoResultException ex) {
+			} catch (jakarta.persistence.NoResultException ex) {
 				locationItem = new com.pratikshat.exicom.entity.LocationProductItem();
 				locationItem.setCreatedBy(new com.pratikshat.exicom.entity.EmployeeDetails(userEmaiid));
 				locationItem.setCreatedDate(new java.util.Date());
@@ -1553,7 +1565,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 	}
 
 	public void createServiceAppointment(long objectId, String userEmaiid,
-			javax.persistence.EntityManager entityManager) throws Exception {
+			jakarta.persistence.EntityManager entityManager) throws Exception {
 
 		CaseDetails _caseDetails = null;
 		try {
@@ -1795,7 +1807,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 	}
 
 	public void addToArchiveExpenseAfterApproval(long objectId, String userEmaiid,
-			javax.persistence.EntityManager entityManager) throws Exception {
+			jakarta.persistence.EntityManager entityManager) throws Exception {
 
 		new ExpenseApprovedAmountCalculation(objectId, userEmaiid, entityManager).calculate();
 
@@ -2230,6 +2242,7 @@ public class ToBeApprovedRepositoryCustomeImpl implements ToBeApprovedRepository
 			
 		}
 		List<Map<String,Object>> fresult=null;
+		System.out.println(stQuery);
 		if(params!=null&&params.size()>0) {
 			fresult= jdbc.queryForList(stQuery,params.toArray());
 		}

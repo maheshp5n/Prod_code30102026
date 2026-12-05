@@ -45,7 +45,7 @@ export class BatCreateCircleComponent implements OnInit {
   get editCircleData(): CirclesRequest {
     return this.newcircles;
   }
-  @ViewChild('popupSuccessModel')
+  @ViewChild('popupSuccessModel', { static: false })
   popupSuccessModel: ModalDirective;
 
   newcircles: CirclesRequest = new CirclesRequest();

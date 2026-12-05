@@ -40,8 +40,8 @@ export class deliverychallanComponent implements OnInit {
   newdeliverychallan: deliverychallan = new deliverychallan();
   i: number;
   popupNgClass: string = 'alert alert-danger center center-block';
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createNewdeliverychallan') createNewdeliverychallan: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createNewdeliverychallan', { static: false }) createNewdeliverychallan: ModalDirective;
 
   ngOnInit() {
     // this.setOrder("createddate", 6);

@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ServiceOrderReturnDetailComponent } from './service-order-return-detail.component';
 
@@ -6,7 +6,7 @@ describe('ServiceOrderReturnDetailComponent', () => {
   let component: ServiceOrderReturnDetailComponent;
   let fixture: ComponentFixture<ServiceOrderReturnDetailComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ ServiceOrderReturnDetailComponent ]
     })

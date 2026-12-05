@@ -1,7 +1,8 @@
 package com.pratikshat.exicom.services;
 
-import com.pratikshat.exicom.entity.LoginUser;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.pratikshat.exicom.entity.LoginUser;
 
 import java.io.ByteArrayOutputStream;
 

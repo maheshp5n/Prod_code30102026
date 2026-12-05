@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BtCreateexpensesManagementComponent } from './bt-createexpenses-management.component';
 
@@ -6,7 +6,7 @@ describe('BtCreateexpensesManagementComponent', () => {
   let component: BtCreateexpensesManagementComponent;
   let fixture: ComponentFixture<BtCreateexpensesManagementComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BtCreateexpensesManagementComponent ]
     })

@@ -14,8 +14,8 @@ import { ServiceReportService } from '../../services/servicereport.services';
     CommonModule,
     FormsModule,
     ModalModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),   
+    BsDatepickerModule,
+    TimepickerModule,   
     NgxSpinnerModule
   ],
   declarations: [CreateServiceReportComponent],

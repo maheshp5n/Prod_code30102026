@@ -2,14 +2,14 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ClaimStatus implements java.io.Serializable,OldPresist<ClaimStatus>{
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long claimStatusId;
 	
 	String claimStatusName;
@@ -48,9 +48,9 @@ public class ClaimStatus implements java.io.Serializable,OldPresist<ClaimStatus>
 	}
 	
 	
-	@javax.persistence.Transient transient ClaimStatus old;
+	@jakarta.persistence.Transient transient ClaimStatus old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ClaimStatus)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

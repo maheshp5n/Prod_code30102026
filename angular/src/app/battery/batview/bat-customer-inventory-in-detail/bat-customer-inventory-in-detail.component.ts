@@ -35,9 +35,9 @@ export class BatCustomerInventoryInDetailComponent implements OnInit {
   openGRN = { editGRN: false }
   displayButtons = { info: { visibal: true, icon: 'fa fa-angle-down' }, sysInfo: { visibal: true, icon: 'fa fa-angle-down' } };
 
-  @ViewChild('editCustomerInventoryIn') editCustomerInventoryIn: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup: ModalDirective;
-  @ViewChild('editGRN') editGRN: ModalDirective;
+  @ViewChild('editCustomerInventoryIn', { static: false }) editCustomerInventoryIn: ModalDirective;
+  @ViewChild('confirmationPopup', { static: false }) confirmationPopup: ModalDirective;
+  @ViewChild('editGRN', { static: false }) editGRN: ModalDirective;
   grnDetail;
   constructor(private _spiner: NgxSpinnerService, private _activatedRoute: ActivatedRoute, private _btCustomerInventoryService: BtCustomerInventoryService, private _global: GlobalserviceService,
     private loginservice: Loginservices) {
@@ -127,8 +127,8 @@ export class BatCustomerInventoryInDetailComponent implements OnInit {
     this._spiner.show();
     this._btCustomerInventoryService.createPDFForBrc(this.btCusotmerInventoryInDetail.customerInventoryInId).subscribe(data => {
       const file = new Blob([data], { type: 'application/pdf' });
-      if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-        window.navigator.msSaveOrOpenBlob(file);
+      if (window.navigator && (window.navigator as any).msSaveOrOpenBlob) {
+        (window.navigator as any).msSaveOrOpenBlob(file);
       } else {
         const fileURL = URL.createObjectURL(file);
         window.open(fileURL);

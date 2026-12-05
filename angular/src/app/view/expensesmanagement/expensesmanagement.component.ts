@@ -83,13 +83,13 @@ export class ExpensesmanagementComponent implements OnInit {
   status: string;
   _cFlag: string;
 
-  @ViewChild('createexpensesmanagementModel')
+  @ViewChild('createexpensesmanagementModel', { static: false })
   createexpensesmanagementModel: ModalDirective;
-  @ViewChild('popupSuccessModel')
+  @ViewChild('popupSuccessModel', { static: false })
   popupSuccessModel: ModalDirective;
-  @ViewChild('createTourExpenseModel')
+  @ViewChild('createTourExpenseModel', { static: false })
   createTourExpenseModel: ModalDirective;
-  @ViewChild('deleteExpModel')
+  @ViewChild('deleteExpModel', { static: false })
   deleteExpModel: ModalDirective;
   
   //filter

@@ -12,7 +12,7 @@ import { ProductTransferServices } from '../../services/producttransfer.service'
 })
 export class ProductTransferLineItemDetailsComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
  
   productTransferItemId;
   locationProductRequestResponse:LocationProductTransferLineItemResponse=new LocationProductTransferLineItemResponse();

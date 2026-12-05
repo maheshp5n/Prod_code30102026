@@ -5,9 +5,9 @@ import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -34,7 +34,7 @@ import com.pratikshat.exicom.model.response.SiteDetailsResponse;
 public class SiteDetailsRepositoryCustomeImpl implements SiteDetailsRepositoryCustome {
 
 	@PersistenceContext
-	javax.persistence.EntityManager entityManager;
+	jakarta.persistence.EntityManager entityManager;
 
 	@Autowired WorkflowExecuter workflowExecuter;
 	

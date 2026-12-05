@@ -23,7 +23,7 @@ export class ServiceorderdirectiveComponent implements OnInit {
   globalcheck: boolean = false;
   @Output() created: EventEmitter<any> = new EventEmitter();
   @Output() cancled: EventEmitter<any> = new EventEmitter();
-  @ViewChild('viewTotalCountModel') viewTotalCountModel: ModalDirective;
+  @ViewChild('viewTotalCountModel', { static: false }) viewTotalCountModel: ModalDirective;
   requestTableHeaders = [
     {
       id: 1,

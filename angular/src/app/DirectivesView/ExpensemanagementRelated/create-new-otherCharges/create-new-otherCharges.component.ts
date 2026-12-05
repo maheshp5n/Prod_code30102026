@@ -77,7 +77,7 @@ get BodamntToDisbursed():number{
 
   // Tour ends
 
-  @ViewChild('popupSuccessModel')
+  @ViewChild('popupSuccessModel', { static: false })
   popupSuccessModel: ModalDirective;
 
   public _isEditMode: boolean = false;

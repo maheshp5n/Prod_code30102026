@@ -1,7 +1,9 @@
 package com.pratikshat.exicom.repository.custom.impl;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
+import org.springframework.beans.factory.annotation.Autowired;
 
 import com.pratikshat.exicom.config.MiscellaneousUtils;
 import com.pratikshat.exicom.entity.BtProductStatusChange;
@@ -10,8 +12,6 @@ import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.interceptor.WorkflowExecuter;
 import com.pratikshat.exicom.repository.custom.BtProductStatusChangeRepositoryCustom;
-
-import org.springframework.beans.factory.annotation.Autowired;
 
 public class BtProductStatusChangeRepositoryCustomImpl implements BtProductStatusChangeRepositoryCustom {
 

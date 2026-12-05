@@ -30,7 +30,7 @@ export class UserprofiledirectiveComponent implements OnInit {
     message:''
   };
   searchKey:string;
-  @ViewChild('alertModal')alertModal:ModalDirective;
+  @ViewChild('alertModal',{static:false})alertModal:ModalDirective;
   @Output() onProfileCreated:EventEmitter<ProfileRequest>=new EventEmitter<ProfileRequest>();
   @Output() onCanled:EventEmitter<string>=new EventEmitter<string>();
   @Input() set profileDetails(prop:UserProfile){

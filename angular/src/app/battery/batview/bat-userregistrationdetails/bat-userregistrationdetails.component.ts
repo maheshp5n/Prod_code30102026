@@ -15,7 +15,7 @@ import { GlobalserviceService } from '../../../globalservice.service';
 })
 export class BatUserregistrationdetailsComponent implements OnInit {
   users = new UserResponse();
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
   ngClassDetails: string = 'active';
   ngClassReleated: string = '';
   vDetails: boolean = true;

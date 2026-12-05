@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BtCreateExpenseserviceappointmentComponent } from './bt-create-expenseserviceappointment.component';
 import { FormsModule } from '@angular/forms';
-import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { BsDatepickerModule, DatepickerModule } from 'ngx-bootstrap/datepicker';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { TimepickerModule } from 'ngx-bootstrap/timepicker';
 import { NgxSpinnerModule } from 'ngx-spinner';
@@ -17,8 +17,9 @@ import { RouterModule } from '@angular/router';
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    BsDatepickerModule,
+    DatepickerModule,
+    TimepickerModule,
     RouterModule
   ],
   exports: [BtCreateExpenseserviceappointmentComponent],

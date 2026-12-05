@@ -19,7 +19,7 @@ import { InventroyProductConsumedModule } from '../../DirectivesView/inventroy-p
     FormsModule,
     ManageinventorydetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateManageinventoryModule,
     AssignToEngModule,
     ReceiveFromEngModule,

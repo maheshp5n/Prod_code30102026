@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { UntypedFormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -18,7 +18,7 @@ export class BatJobCardQcDetailComponent implements OnInit {
   ngClassDetails: string = 'active';
   ngClassReleated: string = '';
   vDetails: boolean = true;
-  uploadForm: UntypedFormGroup;
+  uploadForm: FormGroup;
   navigationMenue = {
     details: {
       ngclass: '',
@@ -35,8 +35,8 @@ export class BatJobCardQcDetailComponent implements OnInit {
   fileResponse;
   fileFound : boolean = false;
   isQcDone : boolean = true;
-  @ViewChild('editJobCardQCModel') editJobCardQCModel: ModalDirective;
-  @ViewChild('choosenFiles') choosenFiles: ModalDirective;
+  @ViewChild('editJobCardQCModel', { static: false }) editJobCardQCModel: ModalDirective;
+  @ViewChild('choosenFiles', { static: false }) choosenFiles: ModalDirective;
   displayButtons = { info: { visibal: true, icon: 'fa fa-angle-down' }, sysInfo: { visibal: true, icon: 'fa fa-angle-down' },qcEditDetails:{visibal: true, icon: 'fa fa-angle-down'} };
   constructor(private _btJobCardQcSerice: BatJObCardQcService, private _spiner: NgxSpinnerService, private _activatedRoute: ActivatedRoute,
     private _global: GlobalserviceService, private _sanitizer: DomSanitizer) {

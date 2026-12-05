@@ -30,7 +30,7 @@ public class BtCaseFileUploadServiceImpl implements BtCaseFileUploadService {
 	
 	@Override
 	public Map<String, Object> getSingle(Object id, LoginUser user) throws BadRequestException, UnauthoriseException {
-		return dbRepo.getById((Long)id);
+		return dbRepo.fetchDetailsById((Long)id);
 	}
 
 	@Deprecated

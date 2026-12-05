@@ -2,8 +2,8 @@ package com.pratikshat.exicom.controller;
 
 import java.util.List;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,8 +18,8 @@ import com.pratikshat.exicom.entity.DeliveryChallanStatus;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.model.request.DeliveryChallanRequest;
 import com.pratikshat.exicom.model.response.DeliveryChallanResponse;
-import com.pratikshat.exicom.repository.DeliveryChallanStatusRepository;
 import com.pratikshat.exicom.repository.DeliveryChallanShipmentModeRepository;
+import com.pratikshat.exicom.repository.DeliveryChallanStatusRepository;
 
 @RestController
 @RequestMapping("api/deliverychallan")

@@ -2,18 +2,19 @@ package com.pratikshat.exicom.repository;
 
 import java.sql.Time;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -39,6 +40,7 @@ import com.pratikshat.exicom.entity.ChangeCaseTypeConditions;
 import com.pratikshat.exicom.entity.ChangeCaseTypeLog;
 import com.pratikshat.exicom.entity.ClaimStatus;
 import com.pratikshat.exicom.entity.ContactDetails;
+import com.pratikshat.exicom.entity.CustomerPo;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.entity.Oppertunity;
@@ -84,6 +86,9 @@ public class CaseDetailsRepositoryCustomeImpl implements CaseDetailsRepositoryCu
 	
 	@Value("${feedbackurl}")
 	String feedbackurl;
+	
+	@Autowired
+	CustomerPoRepository customerPoRepo;
 
 	@Transactional(isolation = Isolation.SERIALIZABLE, rollbackFor = { Exception.class,RuntimeException.class,BadRequestException.class,UnauthoriseException.class}, propagation = Propagation.REQUIRES_NEW)
 	@Override
@@ -214,6 +219,8 @@ public class CaseDetailsRepositoryCustomeImpl implements CaseDetailsRepositoryCu
 				throw new com.pratikshat.exicom.exception.BadRequestException("Contact does not exist");
 			}
 			
+			CaseReasonDetails activity = null;
+			
 			try {
 				Query caseReasonQuery = entityManager.createQuery("select crd from CaseReasonDetails crd join crd.caseType cty join crd.vertical vrt where cty.caseTypeId=?1 and vrt.businessDomainId=?2",CaseReasonDetails.class);
 				caseReasonQuery.setParameter(1, caseDetails.getCaseTypeId());
@@ -224,15 +231,52 @@ public class CaseDetailsRepositoryCustomeImpl implements CaseDetailsRepositoryCu
 				for(int i=0; i<reasons.size(); i++) {
 					CaseReasonDetails reason = reasons.get(i);
 					reasonList.add(reason.getReasonId());
+					
+					if(reason.getReasonId()==caseDetails.getCaseReasonId()) {
+						activity = reason;
+					}
 				}
 				
 				
 				if(!reasonList.contains(caseDetails.getCaseReasonId())) {
 					throw new com.pratikshat.exicom.exception.BadRequestException("Wrong case reason");
 				}
+				
 			}catch(NoResultException ex) {
 				throw new com.pratikshat.exicom.exception.BadRequestException("Wrong case reason");
 			}
+			
+			// Code start for Customer PO restriction
+			CustomerPo customerPo = null;
+			if(caseDetails.getPoNumber()!=null && !caseDetails.getPoNumber().isEmpty() &&
+					caseDetails.getPoDate()!=null) {
+				
+				if(caseDetails.getPoDate().compareTo(new Date())<=0) {
+					
+					customerPo = customerPoRepo.getCustomerPoByPoNumberAndAccountAndCircleAndActivity(caseDetails.getPoNumber(),site.getAccount().getName(),site.getCircle().getCircleName(),activity.getCaseReasonDetailsName());
+					
+					if(customerPo!=null) {
+						if(customerPo.getRemainingQuantity()<=0 || customerPo.getRemainingAmount()<=0) {
+							throw new BadRequestException("PO remaining quantity/amount is less or equal to zero");
+						}
+						
+						if(customerPo.getPoValidityDate()!=null && customerPo.getPoValidityDate().isBefore(LocalDate.now())){
+							throw new BadRequestException("PO Validity expired");
+						}
+						
+						_caseDetails.setPONumber(caseDetails.getPoNumber());
+						_caseDetails.setPODate(caseDetails.getPoDate());
+						
+					}else {
+						throw new BadRequestException("PO Number is not present in the system");
+					}
+					
+				}else {
+					throw new BadRequestException("PO Date should be present or past date");
+				}
+			}
+			
+			// Code end for Customer PO restriction
 			
 			try {
 				Query caseStageQuery = entityManager.createQuery("select stg from CaseStageDetails stg join stg.caseStatus sts join stg.division vrt where sts.id=?1 and vrt.businessDomainId=?2",CaseStageDetails.class);
@@ -330,6 +374,25 @@ public class CaseDetailsRepositoryCustomeImpl implements CaseDetailsRepositoryCu
 			workflow.executeWorkflow(entityManager, _caseDetails, "INSERT", "PRE", user);
 			entityManager.persist(_caseDetails);
 			
+			//code start for Customer PO reducing the amount and quantity
+			if(customerPo!=null) {
+				int consumedQuantity = customerPo.getConsumedQuantity();
+				int remainingQuantity = customerPo.getRemainingQuantity();
+				
+				double consumedAmount = customerPo.getConsumedAmount();
+				double remainingAmount = customerPo.getRemainingAmount();
+				
+				double ratePerUnit = customerPo.getRatePerUnit();
+				
+				customerPo.setConsumedQuantity(consumedQuantity+1);
+				customerPo.setRemainingQuantity(remainingQuantity-1);
+				
+				customerPo.setConsumedAmount(consumedAmount+ratePerUnit);
+				customerPo.setRemainingAmount(remainingAmount-ratePerUnit);
+				
+				customerPoRepo.save(customerPo);
+			}
+			//code end for Customer PO reducing the amount and quantity
 			
 			Query updateManualId = entityManager.createQuery("update CaseDetails cas set cas.manualId=?1 where cas.caseId=?2");
 			SimpleDateFormat dateformatter = new SimpleDateFormat("yyyyMMdd");

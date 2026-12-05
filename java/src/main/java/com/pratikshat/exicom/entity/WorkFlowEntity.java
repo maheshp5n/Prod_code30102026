@@ -1,14 +1,14 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class WorkFlowEntity implements java.io.Serializable,OldPresist<WorkFlowEntity>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	Long id;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	ObjectDefinition object;
 	boolean active;
 	@Column(length = 10)
@@ -23,11 +23,11 @@ public class WorkFlowEntity implements java.io.Serializable,OldPresist<WorkFlowE
 	@Column(columnDefinition = "TEXT")
 	String codeSnip;
 	
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails owner;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date createdDate;
 	java.util.Date modifiedDate;
@@ -120,9 +120,9 @@ public class WorkFlowEntity implements java.io.Serializable,OldPresist<WorkFlowE
 	}
 	
 
-	@javax.persistence.Transient transient WorkFlowEntity old;
+	@jakarta.persistence.Transient transient WorkFlowEntity old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(WorkFlowEntity)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

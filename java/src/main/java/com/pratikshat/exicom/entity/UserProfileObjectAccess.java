@@ -1,13 +1,13 @@
 package com.pratikshat.exicom.entity;
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class UserProfileObjectAccess implements java.io.Serializable,OldPresist<UserProfileObjectAccess>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy=javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy=jakarta.persistence.GenerationType.IDENTITY)
 	long id;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	ObjectDefinition object;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	UserProfile userProfile;
 	boolean viewRights;
 	boolean viewAllRights;
@@ -96,9 +96,9 @@ public class UserProfileObjectAccess implements java.io.Serializable,OldPresist<
 	
 	
 
-	@javax.persistence.Transient transient UserProfileObjectAccess old;
+	@jakarta.persistence.Transient transient UserProfileObjectAccess old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(UserProfileObjectAccess)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -18,8 +18,8 @@ import { caseService } from '../../services/caseService.service';
 })
 export class VendorServiceAppointmentComponent implements OnInit {
 
-  @ViewChild('createServiceAppointmentModel') createServiceAppointmentModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createServiceAppointmentModel', { static: false }) createServiceAppointmentModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   advanceSearchResult:SAAdvanceSearchData=new SAAdvanceSearchData();
   today = new Date();
   dateCustomClasses: DatepickerDateCustomClasses[];

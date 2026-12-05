@@ -16,10 +16,10 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./createasset.component.css']
 })
 export class CreateassetComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
-  @ViewChild('accountModel') accountModel: ModalDirective;
-  @ViewChild('createSiteModel') createSiteModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
+  @ViewChild('accountModel', { static: false }) accountModel: ModalDirective;
+  @ViewChild('createSiteModel', { static: false }) createSiteModel: ModalDirective;
 
   _isEditMode: boolean
   assetRequest: AssetsRequest = new AssetsRequest();

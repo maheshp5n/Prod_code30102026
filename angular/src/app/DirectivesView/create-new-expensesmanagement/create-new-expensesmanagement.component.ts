@@ -102,9 +102,9 @@ export class CreateNewexpensesmanagementComponent implements OnInit {
   // @Output()
   // onNext: EventEmitter<string> = new EventEmitter<string>();
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('timepop') timepop: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('timepop', { static: false }) timepop: ModalDirective;
 
   ngOnInit() {
     this.getTimeList();

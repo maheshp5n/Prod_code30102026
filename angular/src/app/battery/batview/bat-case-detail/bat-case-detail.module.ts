@@ -28,10 +28,10 @@ import { BtChangeCaseTypeModule } from '../../batDirectiveView/bt-change-case-ty
     BatCaseDetailRouting,
     BsDropdownModule,
     NgxSpinnerModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
     OrderModule,ReactiveFormsModule,
-    BsDatepickerModule.forRoot(),BTCreateCaseModule,BtCreatePODModule,
+    BsDatepickerModule,BTCreateCaseModule,BtCreatePODModule,
     BtCreateServiceAppoinmentBycaseModule,BtCaseRejectModule,BtChangeCaseTypeModule
    
   ],

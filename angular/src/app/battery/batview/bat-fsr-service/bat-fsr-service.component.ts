@@ -18,7 +18,7 @@ export class BatFsrServiceComponent implements OnInit {
   isEditMode: boolean = false;
   heading: string="Field Service Report";
 
-  @ViewChild('createfsrserviceModel')
+  @ViewChild('createfsrserviceModel', { static: false })
   createfsrserviceModel: ModalDirective;
   constructor( private caseService: BtCaseserviceService, private loginService: Loginservices,) { }
 

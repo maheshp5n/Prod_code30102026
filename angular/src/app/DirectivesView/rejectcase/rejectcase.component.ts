@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
-import { HtmlAttributesDirective } from '@coreui/angular/lib/shared/layout/layout.directive';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { caseService } from '../../services/caseService.service';
@@ -12,14 +11,14 @@ import { RejectCaseRequest } from '../../services/model';
   styleUrls: ['./rejectcase.component.css']
 })
 export class RejectcaseComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
-  @ViewChild('choosenFiles') choosenFiles: ModalDirective
-  constructor(private caseservice:caseService,private spinner:NgxSpinnerService,private formBuilder: UntypedFormBuilder) { }
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
+  @ViewChild('choosenFiles',{static:false}) choosenFiles: ModalDirective
+  constructor(private caseservice:caseService,private spinner:NgxSpinnerService,private formBuilder: FormBuilder) { }
   rejectcase:RejectCaseRequest=new RejectCaseRequest();
   _isEditMode:boolean;
   fileList:any=[];
   getFile;
-  uploadForm: UntypedFormGroup;
+  uploadForm: FormGroup;
   formData = new FormData();
   message:string='';
   caseid:number;

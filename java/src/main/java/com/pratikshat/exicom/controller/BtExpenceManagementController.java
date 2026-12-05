@@ -9,8 +9,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
@@ -399,7 +399,6 @@ if(_rl.equalsIgnoreCase("COMMERCIAL")||_rl.equalsIgnoreCase("FINANCE")||_rl.equa
 				list.add(21);	// Rejected by Zonal Manager from DCT Division
 				list.add(22);	// Rejected by HOD from DCT Division
 				list.add(23);	// Rejected by Finance from DCT Division
-				list.add(25);   // Rejected by CC Head
 				if(!list.contains(statusId)) {
 					response.setMessage("You can't able to delete this record");
 					response.setStatus(HttpServletResponse.SC_BAD_REQUEST);

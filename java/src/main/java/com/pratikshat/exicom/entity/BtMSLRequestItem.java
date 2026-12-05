@@ -2,22 +2,22 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
-@javax.persistence.EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
+@jakarta.persistence.EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
 public class BtMSLRequestItem implements Serializable,OldPresist<BtMSLRequestItem>{
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	BtMSLRequest btMslRequest;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	BtProducts btProducts;
 	float oldHSL;
 	float newHSL;
@@ -81,9 +81,9 @@ public class BtMSLRequestItem implements Serializable,OldPresist<BtMSLRequestIte
 	public void setOld(BtMSLRequestItem old) {
 		this.old = old;
 	}
-	@javax.persistence.Transient transient BtMSLRequestItem old;
+	@jakarta.persistence.Transient transient BtMSLRequestItem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BtMSLRequestItem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

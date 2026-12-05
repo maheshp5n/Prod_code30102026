@@ -4,11 +4,11 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Isolation;
@@ -16,6 +16,12 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.pratikshat.exicom.entity.Accounts;
+import com.pratikshat.exicom.entity.AddressInformation;
+import com.pratikshat.exicom.entity.BoardingLoadingDetails;
+import com.pratikshat.exicom.entity.BusinessDomain;
+import com.pratikshat.exicom.entity.ContactDesignation;
+import com.pratikshat.exicom.entity.ContactDetails;
+import com.pratikshat.exicom.entity.ContactType;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.ExpenseManagementBusinessPlace;
 import com.pratikshat.exicom.entity.GlobalSearchIndex;
@@ -23,12 +29,6 @@ import com.pratikshat.exicom.entity.LegalEntity;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-import com.pratikshat.exicom.entity.AddressInformation;
-import com.pratikshat.exicom.entity.BoardingLoadingDetails;
-import com.pratikshat.exicom.entity.BusinessDomain;
-import com.pratikshat.exicom.entity.ContactDesignation;
-import com.pratikshat.exicom.entity.ContactDetails;
-import com.pratikshat.exicom.entity.ContactType;
 import com.pratikshat.exicom.model.request.Contacts;
 
 public class ContactDetailsCustomeRepositoryImpl implements ContactDetailsCustomeRepository {

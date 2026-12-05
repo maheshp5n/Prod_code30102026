@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class FaultObserved implements java.io.Serializable,OldPresist<FaultObserved>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int id;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	BusinessDomain domain;
 	String faultObserved;
 	boolean synced;
@@ -74,9 +74,9 @@ public class FaultObserved implements java.io.Serializable,OldPresist<FaultObser
 	
 	
 
-	@javax.persistence.Transient transient FaultObserved old;
+	@jakarta.persistence.Transient transient FaultObserved old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(FaultObserved)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,7 +34,6 @@ import com.pratikshat.exicom.entity.ClaimStatus;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.LPTransferReceiveItem;
 import com.pratikshat.exicom.entity.LoginUser;
-
 import com.pratikshat.exicom.entity.PendingResponsibility;
 import com.pratikshat.exicom.entity.ProductConsumptionType;
 import com.pratikshat.exicom.entity.ServiceAppointment;

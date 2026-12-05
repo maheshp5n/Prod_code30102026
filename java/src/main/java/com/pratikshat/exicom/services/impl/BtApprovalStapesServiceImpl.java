@@ -34,7 +34,7 @@ public class BtApprovalStapesServiceImpl implements BtApprovalStapesService {
 	@Override
 	public Map<String, Object> getSingle(Object id, LoginUser user) throws BadRequestException, UnauthoriseException {
 		
-		return dbRepo.getById(Long.parseLong(id.toString()));
+		return dbRepo.fetchDetailsById(Long.parseLong(id.toString()));
 	}
 
 	@Override
@@ -62,7 +62,7 @@ public class BtApprovalStapesServiceImpl implements BtApprovalStapesService {
 		stapes.setStapeName(assets.get("stapeName").toString());
 		 dbRepo.saveDetails(stapes, user);
 		 
-		 return dbRepo.getById(stapes.getId());
+		 return dbRepo.fetchDetailsById(stapes.getId());
 	}
 
 	@Override
@@ -77,7 +77,7 @@ public class BtApprovalStapesServiceImpl implements BtApprovalStapesService {
 		stapes.setStapeNumber(Integer.parseInt(assets.get("stapesNumber").toString()));
 		stapes.setStapeName(assets.get("stapeName").toString());
 		dbRepo.updateDetails(stapes, user);
-		return dbRepo.getById(stapes.getId());
+		return dbRepo.fetchDetailsById(stapes.getId());
 	}
 
 	@Override

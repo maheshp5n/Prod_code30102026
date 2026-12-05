@@ -114,7 +114,7 @@
             </div>
             <div class="col-md-6 form-group required">
                 <label class="control-label">Expected Delivery Date</label>
-                <input type="text"onkeydown="return false" bsDatepicker [dateCustomClasses]="dateCustomClasses"
+                <input type="text" onkeydown="return false" bsDatepicker [dateCustomClasses]="dateCustomClasses"
                     [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD', adaptivePosition: true}" class="form-control"
                     [minDate]="today" [(ngModel)]="_lpTransferRequest.actualDeliveryDate" autocomplete="off">
             </div>

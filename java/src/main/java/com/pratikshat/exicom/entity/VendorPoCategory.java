@@ -1,10 +1,10 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class VendorPoCategory implements java.io.Serializable,OldPresist<VendorPoCategory>{
 	@Id
 	Integer id;
@@ -30,9 +30,9 @@ public class VendorPoCategory implements java.io.Serializable,OldPresist<VendorP
 	
 	
 
-	@javax.persistence.Transient transient VendorPoCategory old;
+	@jakarta.persistence.Transient transient VendorPoCategory old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(VendorPoCategory)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

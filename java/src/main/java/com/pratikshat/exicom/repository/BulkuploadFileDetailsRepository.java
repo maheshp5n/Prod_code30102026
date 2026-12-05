@@ -12,5 +12,5 @@ import com.pratikshat.exicom.entity.BulkuploadFileDetails;
 @Repository
 public interface BulkuploadFileDetailsRepository extends JpaRepository<BulkuploadFileDetails, Long> {
 	@Query(value="select * from bulkupload_file_details where id=:id",nativeQuery=true)
-	Map<String,Object> getById(@Param("id")Long id);
+	Map<String,Object> fetchDetailsById(@Param("id")Long id);
 }

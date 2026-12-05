@@ -7,8 +7,8 @@ import {
   EventEmitter,
   Input
 } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap/modal';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import {
   CirclesRequest,
   CountryDetails,
@@ -66,7 +66,7 @@ export class CreateNewCircleComponent implements OnInit {
   get editCircleData(): CirclesRequest {
     return this.newcircles;
   }
-  @ViewChild('popupSuccessModel')
+  @ViewChild('popupSuccessModel', { static: false })
   popupSuccessModel: ModalDirective;
 
   newcircles: CirclesRequest = new CirclesRequest();

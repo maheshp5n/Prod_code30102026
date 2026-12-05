@@ -20,10 +20,10 @@ export class WcDetailsComponent implements OnInit {
   vDetails: boolean = true;
   venReq: VendorInvoiceRequest = new VendorInvoiceRequest();
   wccres: WCCResponse = new WCCResponse();
-  @ViewChild('createWCCModel') createWCCModel: ModalDirective;
-  @ViewChild('commercialModel') commercialModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('alertModal') alertModal: ModalDirective;
+  @ViewChild('createWCCModel', { static: false }) createWCCModel: ModalDirective;
+  @ViewChild('commercialModel', { static: false }) commercialModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('alertModal', { static: false }) alertModal: ModalDirective;
   alertmeta = {
     ngClass: 'alert-success',
     message: ''

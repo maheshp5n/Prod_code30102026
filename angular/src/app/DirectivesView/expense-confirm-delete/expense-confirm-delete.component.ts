@@ -18,7 +18,7 @@ export class ExpenseConfirmDeleteComponent implements OnInit {
   private baseUrllodging = 'api/tourexpense';
   private baseUrllocalCon = 'api/tourexpense';
   private baseUrlOther = 'api/tourexpense';
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   alertmeta = {
     ngClass: 'alert-success',
     message: ''

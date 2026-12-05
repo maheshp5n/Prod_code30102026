@@ -1,10 +1,10 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class PlantDetails implements java.io.Serializable,OldPresist<PlantDetails>{
 	@Id
 	String plantCode;
@@ -40,9 +40,9 @@ public class PlantDetails implements java.io.Serializable,OldPresist<PlantDetail
 	}
 	
 
-	@javax.persistence.Transient transient PlantDetails old;
+	@jakarta.persistence.Transient transient PlantDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(PlantDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class VendorContractDetails implements java.io.Serializable,OldPresist<VendorContractDetails>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -203,9 +203,9 @@ public class VendorContractDetails implements java.io.Serializable,OldPresist<Ve
 	}
 	
 
-	@javax.persistence.Transient transient VendorContractDetails old;
+	@jakarta.persistence.Transient transient VendorContractDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(VendorContractDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

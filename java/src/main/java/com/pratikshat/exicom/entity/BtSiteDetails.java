@@ -1,12 +1,14 @@
 package com.pratikshat.exicom.entity;
 
-import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import com.pratikshat.exicom.interceptor.ObjectAuditListener;
+
 import java.io.Serializable;
 
 import org.apache.commons.lang.SerializationUtils;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})

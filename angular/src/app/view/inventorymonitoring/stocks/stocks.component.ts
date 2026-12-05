@@ -31,8 +31,8 @@ export class StocksComponent implements OnInit {
     message: ''
   }
   indiname: string = '';
-  @ViewChild('alertWindow') alertWindow: ModalDirective;
-  @ViewChild('reorderModal') reorderModal: ModalDirective;
+  @ViewChild('alertWindow', { static: false }) alertWindow: ModalDirective;
+  @ViewChild('reorderModal', { static: false }) reorderModal: ModalDirective;
   constructor(private _locationService: LocationService, private _ngxSpinner: NgxSpinnerService, private _activatedroute: ActivatedRoute, private _router: Router) { }
 
   ngOnInit() {

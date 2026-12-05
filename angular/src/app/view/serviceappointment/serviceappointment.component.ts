@@ -7,6 +7,7 @@ import { Loginservices } from '../../services/login.services';
 import { ActivatedRoute } from '@angular/router';
 import { PagefilterService } from '../../services/pagefilterservice';
 import { GlobalserviceService } from '../../globalservice.service';
+import { IfStmt } from '@angular/compiler';
 import { DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker';
 import { DatePipe } from '@angular/common';
 import { caseService } from '../../services/caseService.service';
@@ -18,8 +19,8 @@ import { caseService } from '../../services/caseService.service';
 })
 export class ServiceappointmentComponent implements OnInit {
 
-  @ViewChild('createServiceAppointmentModel') createServiceAppointmentModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createServiceAppointmentModel', { static: false }) createServiceAppointmentModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   advanceSearchResult:SAAdvanceSearchData=new SAAdvanceSearchData();
   today = new Date();
   dateCustomClasses: DatepickerDateCustomClasses[];

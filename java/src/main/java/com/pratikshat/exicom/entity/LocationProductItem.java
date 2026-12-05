@@ -2,23 +2,23 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.FetchType;
+import jakarta.persistence.FetchType;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LocationProductItem implements java.io.Serializable,OldPresist<LocationProductItem>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
 	String locationProductItemId;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	Products product;
 	float quantityInOnHand;
 	String quantityUnitOfMasur;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	Location location;
 	
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	LocationProductItem parentLocationProductItem;
 	
 	float hslQuantity;
@@ -35,10 +35,10 @@ public class LocationProductItem implements java.io.Serializable,OldPresist<Loca
 	float refurbished=0;
 	float doaQuantity=0;
 	
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails createdBy;
 	java.util.Date createdDate;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date modifiedDate;
 	
@@ -313,9 +313,9 @@ public class LocationProductItem implements java.io.Serializable,OldPresist<Loca
 
 
 
-	@javax.persistence.Transient transient LocationProductItem old;
+	@jakarta.persistence.Transient transient LocationProductItem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LocationProductItem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

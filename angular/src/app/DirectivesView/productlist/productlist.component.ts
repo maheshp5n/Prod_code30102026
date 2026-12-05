@@ -58,8 +58,8 @@ export class ProductlistComponent implements OnInit {
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();
 
-  @ViewChild('selectedItemModel') selectedItemModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('selectedItemModel', { static: false }) selectedItemModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   @Input()
   set priceBookId(id: number) {
     this.id = id;

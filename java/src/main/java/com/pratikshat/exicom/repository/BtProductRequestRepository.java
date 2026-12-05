@@ -499,7 +499,7 @@ public interface BtProductRequestRepository extends JpaRepository<com.pratikshat
 			" JOIN employee_details oemp ON oemp.email_id = pr.`owner_details_email_id` "+
 			"JOIN `location` sloc ON sloc.location_id =pr.`source_location_location_id` \r\n" + 
 			"JOIN location dloc ON pr.`destination_location_location_id`=dloc.location_id where pr.id=:id",nativeQuery=true)
-	public Map<String,Object> getById(@Param("id")Long id);
+	public Map<String,Object> fetchDetailsById(@Param("id")Long id);
 	
 	@Query(value="SELECT pr.id AS productRequestId, \r\n" + 
 			"pr.`created_date` AS productRequestCreatedDate,\r\n" + 

@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProutLinItmComponent } from './prout-lin-itm.component';
 
@@ -6,7 +6,7 @@ describe('ProutLinItmComponent', () => {
   let component: ProutLinItmComponent;
   let fixture: ComponentFixture<ProutLinItmComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ ProutLinItmComponent ]
     })

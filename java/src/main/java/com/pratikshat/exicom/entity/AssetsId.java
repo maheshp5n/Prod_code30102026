@@ -2,7 +2,7 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class AssetsId implements java.io.Serializable,OldPresist<AssetsId>{
 	String serialNumber;
 	Products product;
@@ -26,9 +26,9 @@ public class AssetsId implements java.io.Serializable,OldPresist<AssetsId>{
 	
 	
 
-	@javax.persistence.Transient transient AssetsId old;
+	@jakarta.persistence.Transient transient AssetsId old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(AssetsId)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

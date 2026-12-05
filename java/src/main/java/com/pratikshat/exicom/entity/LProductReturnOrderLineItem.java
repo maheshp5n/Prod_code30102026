@@ -2,25 +2,25 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.GenerationType;
+import jakarta.persistence.GenerationType;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LProductReturnOrderLineItem implements java.io.Serializable,OldPresist<LProductReturnOrderLineItem>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = GenerationType.IDENTITY)
 	long lproLineitemId;
 	String lproLineitemManualId;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	LProductReturnOrderItem returnOrderItem;
 	String productLineItemSerialNumber;
 	float quantityReturned;
 	float quantityReceived;
 	String reasonForReturn;
 	String returnStatus;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	java.util.Date createdDate;
 	java.util.Date modifiedDate;
@@ -217,9 +217,9 @@ public class LProductReturnOrderLineItem implements java.io.Serializable,OldPres
 
 
 
-	@javax.persistence.Transient transient LProductReturnOrderLineItem old;
+	@jakarta.persistence.Transient transient LProductReturnOrderLineItem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LProductReturnOrderLineItem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

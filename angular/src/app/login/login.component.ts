@@ -11,7 +11,7 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent implements OnInit {
-  @ViewChild('fail') fail: ModalDirective;
+  @ViewChild('fail', { static: false }) fail: ModalDirective;
 
   _login: Login = new Login();
   returnurl='/';
@@ -68,8 +68,7 @@ export class LoginComponent implements OnInit {
       }
       else if (err.status == 400) {
         this.message = "Validation Failed";
-      }
-      else if (err.status == 428) {
+      }else if (err.status == 428) {
         this.message = "Password does not match Exicom Password Policy. Please change your password";
       }
       else {
@@ -102,11 +101,9 @@ export class LoginComponent implements OnInit {
       }
       else if (err.status == 400) {
         this.message = "Validation Failed";
-      }
-      else if (err.status == 428) {
+      }else if (err.status == 428) {
         this.message = "Password does not match Exicom Password Policy. Please change your password";
-      }
-      else {
+      }else {
         this.message = "Login Failed";
       }
       this.fail.show();

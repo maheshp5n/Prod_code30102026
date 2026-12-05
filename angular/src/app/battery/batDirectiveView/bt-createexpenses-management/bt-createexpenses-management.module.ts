@@ -32,9 +32,9 @@ import { BtServiceappointmentService } from '../../bat_services/bt-serviceappoin
     ModalModule,
     NgxSpinnerModule,
     BtCreatecontactsModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
-    PopoverModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
+    PopoverModule,
     RouterModule,
     NgSelectModule
   ],

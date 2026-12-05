@@ -1,10 +1,5 @@
 package com.pratikshat.exicom.repository;
 
-import com.pratikshat.exicom.entity.BtSiteDetails;
-import com.pratikshat.exicom.entity.CircleDetails;
-import com.pratikshat.exicom.entity.CustomerDeatils;
-import com.pratikshat.exicom.entity.ZoneDetails;
-
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +9,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import com.pratikshat.exicom.entity.BtSiteDetails;
+import com.pratikshat.exicom.entity.CircleDetails;
+import com.pratikshat.exicom.entity.CustomerDeatils;
+import com.pratikshat.exicom.entity.ZoneDetails;
 
 /*@Author --Deepak Punetha
   Date 01-06-2021*/

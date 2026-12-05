@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -458,9 +458,9 @@ public class BtVendorInvoiceDetailsServiceImpl implements BtVendorInvoiceDetails
 					.setParameter(2,_invoice.getId())
 					.setParameter(3,false)
 					.getSingleResult();
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("You are not authorised");
-		}catch(javax.persistence.NonUniqueResultException ex) {
+		}catch(jakarta.persistence.NonUniqueResultException ex) {
 			throw new BadRequestException("You are not authorised");
 		}
 		

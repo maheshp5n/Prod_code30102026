@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -16,9 +16,7 @@ import org.springframework.stereotype.Repository;
 
 import com.pratikshat.exicom.config.MiscellaneousUtils;
 import com.pratikshat.exicom.entity.BtProductRequest;
-
 import com.pratikshat.exicom.entity.LoginUser;
-
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.interceptor.WorkflowExecuter;
@@ -124,7 +122,7 @@ public class BtProductRequestRepositoryCustomeImpl implements BtProductRequestRe
 			query.append(" and pr.bt_product_request_status like ? ");
 			params.add("%"+request.get("productRequestStatus").toString()+"%");
 		}
-		if(request.get("productRequestFromDate")!=null&&request.get("productRequestToDate")!=null) {
+		if(request.get("productRequestFromDate")!=null&&!request.get("productRequestFromDate").toString().trim().isEmpty()&&request.get("productRequestToDate")!=null&&!request.get("productRequestToDate").toString().trim().isEmpty()) {
 			query.append(" and (pr.need_by_date_time between ? and ?)");
 			params.add(DateConverter.convertToDate(request.get("productRequestFromDate").toString()));
 			params.add(DateConverter.convertToDate(request.get("productRequestToDate").toString()));
@@ -328,7 +326,7 @@ public class BtProductRequestRepositoryCustomeImpl implements BtProductRequestRe
 					query.append(" and pr.dummy_status like ? ");
 					params.add("%"+request.get("productRequestStatus").toString()+"%");
 				}
-				if(request.get("productRequestFromDate")!=null&&request.get("productRequestToDate")!=null) {
+				if(request.get("productRequestFromDate")!=null&&!request.get("productRequestFromDate").toString().trim().isEmpty()&&request.get("productRequestToDate")!=null&&!request.get("productRequestToDate").toString().trim().isEmpty()) {
 					query.append(" and (pr.need_by_date_time between ? and ?)");
 					params.add(DateConverter.convertToDate(request.get("productRequestFromDate").toString()));
 					params.add(DateConverter.convertToDate(request.get("productRequestToDate").toString()));

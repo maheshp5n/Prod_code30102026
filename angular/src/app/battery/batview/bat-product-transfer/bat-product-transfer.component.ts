@@ -19,7 +19,7 @@ import { BtProductTransferResponse } from '../../bt_model';
 export class BatProductTransferComponent implements OnInit {
 
 
-  @ViewChild('transferRecieve') transferRecieve: ModalDirective;
+  @ViewChild('transferRecieve', { static: false }) transferRecieve: ModalDirective;
   searchkey: string;
   today = new Date();
   dropdownsList = [{

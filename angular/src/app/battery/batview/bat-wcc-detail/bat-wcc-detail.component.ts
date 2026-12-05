@@ -21,11 +21,11 @@ export class BatWccDetailComponent implements OnInit {
   vDetails: boolean = true;
   venReq: VendorInvoiceRequest = new VendorInvoiceRequest();
   wccres: WCCResponse = new WCCResponse();
-  @ViewChild('createWCCModel') createWCCModel: ModalDirective;
-  @ViewChild('commercialModel') commercialModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('alertModal') alertModal: ModalDirective;
-  @ViewChild('approvalModule')approvalModule:ModalDirective;
+  @ViewChild('createWCCModel', { static: false }) createWCCModel: ModalDirective;
+  @ViewChild('commercialModel', { static: false }) commercialModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('alertModal', { static: false }) alertModal: ModalDirective;
+  @ViewChild('approvalModule',{static:false})approvalModule:ModalDirective;
 
   alertmeta = {
     ngClass: 'alert-success',

@@ -16,8 +16,8 @@ import { PagefilterService } from '../../services/pagefilterservice';
 export class BatteryFSRCBMSLiLonbatteryComponent implements OnInit {
 
   public message: string = '';
-  @ViewChild('createBFSRModel') createBFSRModel: ModalDirective;
- @ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
+  @ViewChild('createBFSRModel', { static: false }) createBFSRModel: ModalDirective;
+ @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();
 

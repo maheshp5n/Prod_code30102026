@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -32,7 +32,6 @@ import com.pratikshat.exicom.model.response.ServiceResourseResponse;
 import com.pratikshat.exicom.repository.CircleDetailsRepository;
 import com.pratikshat.exicom.repository.SSARepository;
 import com.pratikshat.exicom.repository.UserProfileRepository;
-import com.sun.net.httpserver.HttpServer;
 
 @RestController
 @RequestMapping("api/circle")

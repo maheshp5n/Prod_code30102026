@@ -15,7 +15,7 @@ import { BtserviceresourseService } from '../../bat_services/btserviceresourse.s
 })
 export class BatServiceresourceComponent implements OnInit {
 
-  @ViewChild('createServiceResourceModel') createServiceResourceModel: ModalDirective;
+  @ViewChild('createServiceResourceModel', { static: false }) createServiceResourceModel: ModalDirective;
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   // tslint:disable-next-line: no-output-on-prefix

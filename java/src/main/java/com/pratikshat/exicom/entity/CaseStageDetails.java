@@ -2,17 +2,17 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CaseStageDetails implements java.io.Serializable,OldPresist<CaseStageDetails>{
 	@Id
-	@GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int id;
 	
 	String caseStageName;
@@ -90,9 +90,9 @@ public class CaseStageDetails implements java.io.Serializable,OldPresist<CaseSta
 		return String.valueOf(id);
 	}
 
-	@javax.persistence.Transient transient CaseStageDetails old;
+	@jakarta.persistence.Transient transient CaseStageDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CaseStageDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

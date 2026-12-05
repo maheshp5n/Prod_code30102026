@@ -1,11 +1,11 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
@@ -54,7 +54,7 @@ public class BtSiteType implements java.io.Serializable,OldPresist<BtSiteType>{
 		this.activation = activation;
 	}
 
-	@javax.persistence.Transient transient BtSiteType old;
+	@jakarta.persistence.Transient transient BtSiteType old;
 	@Override
 	public void old() {
 		old=(BtSiteType)org.apache.commons.lang.SerializationUtils.clone(this);

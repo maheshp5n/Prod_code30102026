@@ -3,8 +3,8 @@ package com.pratikshat.exicom.repository;
 import java.sql.SQLException;
 import java.util.Date;
 
-import javax.persistence.NoResultException;
-import javax.persistence.Query;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Isolation;
@@ -29,8 +29,8 @@ import com.pratikshat.exicom.model.request.BRCRepariInventoryProductConsumedRequ
 @org.springframework.transaction.annotation.Transactional
 public class BRCRepairInventoryReceiveRepositoryCustomeImpl implements BRCRepairInventoryReceiveRepositoryCustome {
 
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager entityManager;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager entityManager;
 	@Autowired
 	com.pratikshat.exicom.interceptor.WorkflowExecuter workflow;
 	
@@ -139,7 +139,7 @@ public class BRCRepairInventoryReceiveRepositoryCustomeImpl implements BRCRepair
 		entityManager.persist(_receive);
 		workflow.executeWorkflow(entityManager, _receive, "INSERT", "POST", user);
 
-		javax.persistence.Query updateId=entityManager.createQuery("update BRCRepairInventoryReceive rc set rc.receivingName=?1 where rc.receivingId=?2");
+		jakarta.persistence.Query updateId=entityManager.createQuery("update BRCRepairInventoryReceive rc set rc.receivingName=?1 where rc.receivingId=?2");
 		java.text.SimpleDateFormat dateFormatter=new java.text.SimpleDateFormat("yyyyMMdd");
 		String name=String.format("MI-%s-%s",dateFormatter.format(new java.util.Date()),com.pratikshat.exicom.config.MiscellaneousUtils.fillZero(String.valueOf(_receive.getReceivingId()),5));
 		updateId.setParameter(1,name);

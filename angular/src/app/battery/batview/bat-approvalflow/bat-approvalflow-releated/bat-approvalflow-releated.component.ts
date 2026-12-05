@@ -15,7 +15,7 @@ export class BatApprovalflowReleatedComponent implements OnInit {
   initt:any;
   stapesdata=[];
   
-  @ViewChild('stapes')stapes:ModalDirective;
+  @ViewChild('stapes',{static:false})stapes:ModalDirective;
 
   stapedata;
   constructor(private batdtaservice:BatApprovalDataFlowService,private approvalflowservice:BtApprovalService) { }

@@ -1,18 +1,18 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.PostLoad;
-import javax.persistence.Transient;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.Transient;
 
 import org.apache.commons.lang.SerializationUtils;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
-@javax.persistence.EntityListeners(ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(ObjectAuditListener.class)
 public class BtServicePayout implements  java.io.Serializable,OldPresist<BtServicePayout>{
 	
 	@Id

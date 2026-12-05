@@ -17,9 +17,9 @@ import { BtProductreturnorderDetailsDataTransfer } from './bat-product-return-de
   styleUrls: ['./bat-product-return-detail.component.scss']
 })
 export class BatProductReturnDetailComponent implements OnInit {
-  @ViewChild('receiveOrder') receiveOrder: ModalDirective;
-  @ViewChild('confirmationPopup') confirmationPopup:ModalDirective;
-  @ViewChild('addReturnItems') addReturnItems:ModalDirective;
+  @ViewChild('receiveOrder', { static: false }) receiveOrder: ModalDirective;
+  @ViewChild('confirmationPopup',{static:false}) confirmationPopup:ModalDirective;
+  @ViewChild('addReturnItems',{static:false}) addReturnItems:ModalDirective;
   openModels = { receiveOrder: false };
   openItemReturnModel = {addReturnItems : false};
   productReturnOrderResponse: LpReturnOrderResponse = new LpReturnOrderResponse(); 

@@ -1,22 +1,22 @@
 package com.pratikshat.exicom.entity;
 
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class WarehouseProductStockLineItems implements java.io.Serializable,OldPresist<WarehouseProductStockLineItems>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
 	String lineItemSerialNumber;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	WarehouseProductStock product;
 	String status;
 	boolean synked;
 	java.util.Date createdDate;
 	java.util.Date modifiedDate;
-	@javax.persistence.ManyToOne
+	@jakarta.persistence.ManyToOne
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne
+	@jakarta.persistence.ManyToOne
 	EmployeeDetails modifiedBy;
 	/**
 	 * @return the id
@@ -128,9 +128,9 @@ public class WarehouseProductStockLineItems implements java.io.Serializable,OldP
 	}
 	
 
-	@javax.persistence.Transient transient WarehouseProductStockLineItems old;
+	@jakarta.persistence.Transient transient WarehouseProductStockLineItems old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(WarehouseProductStockLineItems)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

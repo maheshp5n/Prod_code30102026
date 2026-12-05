@@ -10,3 +10,9 @@
 //public interface BtCustomerWccFilesUploadRepository extends JpaRepository<BtCustomerWccFilesUpload, Long>,BtCustomerWccFilesUploadRepositoryCustom {
 //
 //}
+//package com;
+
+
+
+
+

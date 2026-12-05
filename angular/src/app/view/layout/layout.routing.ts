@@ -1071,8 +1071,15 @@ const routes: Routes = [
       {
         path: 'bat_zone',
         loadChildren: () => import('../zone/zone.module').then(m => m.ZoneModule)
+      },
+      {
+        path: 'wcc_customer',
+        loadChildren: () => import('../wcc-cust/wcc-cust.module').then(m => m.WccCustModule)
+      },
+      {
+        path: 'wcc_customer/:id',
+        loadChildren: () => import('../wcc-cust-details/wcc-cust-details.module').then(m => m.WccCustDetailsModule)
       }
-
     ]
   }
 ];

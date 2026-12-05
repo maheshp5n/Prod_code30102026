@@ -30,8 +30,8 @@ import { BtcontactsService } from '../../bat_services/btcontacts.service';
     CommonModule,
     FormsModule,
     ModalModule, TypeaheadModule, BtCreateLegalEntityModule, BtCreateAssetModule, BtCreatecontactsModule,
-    NgxSpinnerModule, BsDatepickerModule.forRoot(), BtCreateSitemodule,
-    TimepickerModule.forRoot(),
+    NgxSpinnerModule, BsDatepickerModule, BtCreateSitemodule,
+    TimepickerModule,
     RouterModule,NgSelectModule
 
   ],

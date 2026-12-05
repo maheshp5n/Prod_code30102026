@@ -1,17 +1,18 @@
 package com.pratikshat.exicom.repository;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.pratikshat.exicom.entity.BtAssets;
 import com.pratikshat.exicom.entity.BtAssetsPurchaseDetails;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-import org.springframework.beans.factory.annotation.Autowired;
 
-import javax.persistence.PersistenceContext;
-import javax.persistence.EntityManager;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.NoResultException;
 import java.util.Date;
 
 public class BtAssetsPurchaseDetailsRepositoryCustomeImpl implements BtAssetsPurchaseDetailsRepositoryCustome{

@@ -17,7 +17,7 @@ import { BAT_BoardingLoadingService } from '../../bat_services/bt-boadigLoadging
   styleUrls: ['./bt-boading-loadgin-da.component.scss']
 })
 export class BtBoadingLoadginDaComponent implements OnInit {
-  @ViewChild('createBoardingModel') createBoardingModel: ModalDirective;
+  @ViewChild('createBoardingModel',{static:false}) createBoardingModel: ModalDirective;
 res :BoardingLoadingDetailsResponse= new BoardingLoadingDetailsResponse()
 message:string="";
 pagenumber:any=null;

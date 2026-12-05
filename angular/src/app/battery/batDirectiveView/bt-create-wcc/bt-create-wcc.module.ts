@@ -16,8 +16,8 @@ import { BtCreateWccComponent } from './bt-create-wcc.component';
       FormsModule,
       ModalModule,
       NgxSpinnerModule,NgSelectModule,
-      RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-      TimepickerModule.forRoot(),
+      RouterModule,NgxSpinnerModule, BsDatepickerModule,
+      TimepickerModule,
   
     ],
     declarations: [BtCreateWccComponent],

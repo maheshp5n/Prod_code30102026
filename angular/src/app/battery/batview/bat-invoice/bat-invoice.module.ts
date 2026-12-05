@@ -23,7 +23,7 @@ import { BtNewInvoiceModule } from '../../batDirectiveView/bt-new-invoice/bt-new
     FormsModule,
     NgxSpinnerModule,
     OrderModule, NewInvoiceModule, RouterModule,
-    GlobalSearchPipeModule,BsDatepickerModule.forRoot(),
+    GlobalSearchPipeModule,BsDatepickerModule,
     BtNewInvoiceModule
   ],
   declarations: [BatInvoiceComponent],

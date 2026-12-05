@@ -29,7 +29,7 @@ import { PopoverModule } from 'ngx-bootstrap/popover';
     BsDropdownModule,
     NgxSpinnerModule,
     CreateaccountModule,
-    CreateSiteModule,OrderModule, PopoverModule.forRoot()
+    CreateSiteModule,OrderModule, PopoverModule
     /* AgGridModule.withComponents([])*/
   ],
   declarations: [SitesComponent,SearchfiltPipe],

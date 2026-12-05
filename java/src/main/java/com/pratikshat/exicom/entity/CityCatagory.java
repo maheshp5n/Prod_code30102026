@@ -2,14 +2,14 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CityCatagory implements java.io.Serializable,OldPresist<CityCatagory>{
 	@Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int cityCategoryId;
 	String cityCatagoryName;
 	boolean synced;
@@ -65,9 +65,9 @@ public class CityCatagory implements java.io.Serializable,OldPresist<CityCatagor
 	
 	
 
-	@javax.persistence.Transient transient CityCatagory old;
+	@jakarta.persistence.Transient transient CityCatagory old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CityCatagory)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

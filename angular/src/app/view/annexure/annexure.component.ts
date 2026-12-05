@@ -15,8 +15,8 @@ import { PagefilterService } from '../../services/pagefilterservice';
 })
 export class AnnexureComponent implements OnInit {
   public message: string = '';
-  @ViewChild('createAnnexureModel') createAnnexureModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createAnnexureModel', { static: false }) createAnnexureModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

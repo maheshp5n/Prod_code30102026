@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.Query;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -27,8 +27,8 @@ import com.pratikshat.exicom.utils.MaterialTransferPackingList;
 
 public class LpTransferRepositoryCustomeImpl implements LpTransferRepositoryCustome{
 
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager em;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager em;
 	
 	@Autowired
 	FileStorageProperties fileStorageProperties;

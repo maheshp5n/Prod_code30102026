@@ -15,7 +15,7 @@ import { GlobalserviceService } from '../../globalservice.service';
     FormsModule,
     JobwarrantydetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(), 
+    ModalModule, 
     CreateJobwarrantyModule   
 ],
   declarations: [ JobwarrantydetailsComponent ],

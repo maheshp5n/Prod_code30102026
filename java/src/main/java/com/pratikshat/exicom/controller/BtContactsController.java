@@ -6,7 +6,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -22,12 +22,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pratikshat.exicom.annotation.CurrentUser;
-import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.ContactDesignation;
 import com.pratikshat.exicom.entity.ContactDetails;
 import com.pratikshat.exicom.entity.ContactType;
 import com.pratikshat.exicom.entity.ContactsRecentVisit;
 import com.pratikshat.exicom.entity.Department;
+import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;

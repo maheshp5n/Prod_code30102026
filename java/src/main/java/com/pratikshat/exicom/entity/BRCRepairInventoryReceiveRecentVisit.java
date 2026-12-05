@@ -3,11 +3,11 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepairInventoryReceiveRecentVisit implements java.io.Serializable,OldPresist<BRCRepairInventoryReceiveRecentVisit>{
 	@Id
 	long receivingId;
@@ -48,9 +48,9 @@ public class BRCRepairInventoryReceiveRecentVisit implements java.io.Serializabl
 	}
 
 
-	@javax.persistence.Transient transient BRCRepairInventoryReceiveRecentVisit old;
+	@jakarta.persistence.Transient transient BRCRepairInventoryReceiveRecentVisit old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepairInventoryReceiveRecentVisit)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

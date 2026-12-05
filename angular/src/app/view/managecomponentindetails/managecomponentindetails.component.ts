@@ -12,7 +12,7 @@ import { GlobalserviceService } from '../../globalservice.service';
   styleUrls: ['./managecomponentindetails.component.scss']
 })
 export class ManagecomponentindetailsComponent implements OnInit {
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
   
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

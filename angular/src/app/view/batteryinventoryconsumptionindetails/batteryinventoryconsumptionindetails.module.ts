@@ -14,7 +14,7 @@ import { CreateBatteryinventoryConsumptionModule } from '../../DirectivesView/cr
     FormsModule,
     Batteryinventoryconsumptionindetailsrouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateBatteryinventoryConsumptionModule
   ],
   declarations: [BatteryinventoryconsumptionindetailsComponent],

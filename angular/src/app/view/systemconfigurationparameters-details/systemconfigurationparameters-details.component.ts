@@ -11,7 +11,7 @@ import { AssetsService } from '../../services/assets.services';
   styleUrls: ['./systemconfigurationparameters-details.component.scss']
 })
 export class SystemconfigurationparametersDetailsComponent implements OnInit {
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
   
   @Output()
   onAccountCreated: EventEmitter<AssetsResponse> = new EventEmitter<AssetsResponse>();

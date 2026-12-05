@@ -21,12 +21,12 @@ import { BTAssetForLIst, BtPendingReasonValue, BtResolutionMethod, BtSAServicePa
 })
 export class BtCreateNewServiceAppointmentComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('accountModel') accountModel: ModalDirective;
-  @ViewChild('createCaseModel') createCaseModel: ModalDirective;
-  @ViewChild('createServieResourceModel') createServieResourceModel: ModalDirective;
-  @ViewChild('createAssetModel') createAssetModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('accountModel', { static: false }) accountModel: ModalDirective;
+  @ViewChild('createCaseModel', { static: false }) createCaseModel: ModalDirective;
+  @ViewChild('createServieResourceModel', { static: false }) createServieResourceModel: ModalDirective;
+  @ViewChild('createAssetModel', { static: false }) createAssetModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
 
   @Output()
   onServiceAppointmentCreated: EventEmitter<BTServiceAppointmentResponse> = new EventEmitter<BTServiceAppointmentResponse>();

@@ -12,7 +12,7 @@ import { AssetsService } from '../../services/assets.services';
 export class JobwarrantyComponent implements OnInit {
 
   public message: string = '';
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
 
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

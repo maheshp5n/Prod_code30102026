@@ -7,8 +7,8 @@ import { FieldValidation } from '../../../services/validation.services';
 import { BoardingExpenseRequest, BoardingExpenseResponse, ModeOfTravel, OwnConveyance } from '../../../services/model';
 
 import { Component, OnInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap/modal';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { BoardingExpenseService } from '../../../services/boardingExpense.service';
 import { ServiceAppointmentService } from '../../../services/serviceappointment.services';
@@ -98,15 +98,15 @@ get BordingName(): string {
   @Output()
   onExpensesAdded: EventEmitter<string> = new EventEmitter<string>();
 
-  @ViewChild('popupSuccessModel')
+  @ViewChild('popupSuccessModel', { static: false })
   popupSuccessModel: ModalDirective;
-  @ViewChild('createContactModel')
+  @ViewChild('createContactModel', { static: false })
   createContactModel: ModalDirective;
-  @ViewChild('timedisplay')
+  @ViewChild('timedisplay', { static: false })
   timedisplay: ModalDirective;
-  @ViewChild('createCityModel')
+  @ViewChild('createCityModel', { static: false })
   createCityModel: ModalDirective;
-  @ViewChild('borloddtailModel')
+  @ViewChild('borloddtailModel',{static:false})
   borloddtailModel:ModalDirective;
   public _isEditMode: boolean = false;
   public _isEditModeBoarding: boolean;

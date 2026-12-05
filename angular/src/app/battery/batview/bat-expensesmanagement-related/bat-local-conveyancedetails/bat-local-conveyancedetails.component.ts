@@ -34,7 +34,7 @@ export class BatLocalConveyancedetailsComponent implements OnInit {
   _cFlag: string;
 
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createLocalConveyanceModel') createLocalConveyanceModel: ModalDirective;
+  @ViewChild('createLocalConveyanceModel', { static: false }) createLocalConveyanceModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',

@@ -2,19 +2,19 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.FetchType;
+import jakarta.persistence.FetchType;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepairInventoryReceiveRepairItem implements java.io.Serializable,OldPresist<BRCRepairInventoryReceiveRepairItem>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long repairId;
-	@javax.persistence.OneToOne
+	@jakarta.persistence.OneToOne
 	BRCRepairInventoryReceive receiveDetails;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	ServiceRecource engineer;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	BRCRepairType type;
 	java.util.Date engineerIssuedDate;
 	java.util.Date repariDate;
@@ -22,14 +22,14 @@ public class BRCRepairInventoryReceiveRepairItem implements java.io.Serializable
 	String battryAHAfterRepair;
 	String battryEngCorrectiveAction;
 	String battryEngRemarks;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	BRCRepiarBalancedAt battryBalanceAt;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	BRCRepairBERRemark brcBERRemarks;
 	String materialSortage;
 	String cellBulged;
 	
-	@javax.persistence.OneToOne(mappedBy = "repariItem",fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.OneToOne(mappedBy = "repariItem",fetch=jakarta.persistence.FetchType.LAZY)
 	BRCRepairInventoryDispatch dispatchDetails;
 	
 	public BRCRepairInventoryReceiveRepairItem() {}
@@ -222,9 +222,9 @@ public class BRCRepairInventoryReceiveRepairItem implements java.io.Serializable
 	
 	
 
-	@javax.persistence.Transient transient BRCRepairInventoryReceiveRepairItem old;
+	@jakarta.persistence.Transient transient BRCRepairInventoryReceiveRepairItem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepairInventoryReceiveRepairItem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -111,7 +111,7 @@ export class DetailsofallComponent implements OnInit {
    PTItemAdv:boolean=false;
    PTItem:string;
    tbalehead:Array<TableHeader>=new Array<TableHeader>()
-  @ViewChild('selectedItemModel') selectedItemModel:ModalDirective;
+  @ViewChild('selectedItemModel',{static:false}) selectedItemModel:ModalDirective;
   constructor( private spinner: NgxSpinnerService, private _activatedRoute: ActivatedRoute,private siteservice:siteService,
     private _productRequestService: LocationProductRequestService,private _user: Loginservices,
     private _productService: ProductsService,private _serviceOrderService: ServiceOrderService,private pricebooservice:PriceBookService,
@@ -1059,7 +1059,7 @@ getProductReturnItems(column?,order?) {
       forPR:string;
       shortcloseHeading:string='';
       messageShort:string='';
-      @ViewChild('sureModel')sureModel:ModalDirective
+      @ViewChild('sureModel',{static:false})sureModel:ModalDirective
 
       onshortCloseItem( id?:any){
         console.log(id);

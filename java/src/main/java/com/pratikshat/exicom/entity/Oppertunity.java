@@ -1,15 +1,15 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class Oppertunity implements java.io.Serializable,OldPresist<Oppertunity>{
 	
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long oppertunityId;
 	
 	String oppertunityNumber;
@@ -205,9 +205,9 @@ public class Oppertunity implements java.io.Serializable,OldPresist<Oppertunity>
 	
 
 
-	@javax.persistence.Transient transient Oppertunity old;
+	@jakarta.persistence.Transient transient Oppertunity old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(Oppertunity)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

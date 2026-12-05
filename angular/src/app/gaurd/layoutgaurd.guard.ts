@@ -1,29 +1,47 @@
 import { state } from '@angular/animations';
 import { Injectable } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 
 @Injectable()
 export class LayoutgaurdGuard  {
   nav = [];
   constructor(private _router: Router) { }
-  canActivate() {
-    if (localStorage.getItem('login')) {
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    const loginData = localStorage.getItem('login');
+    if (loginData) {
       return true;
     }
-    this._router.navigate(['/login'],{queryParams:{returnurl:this._router.getCurrentNavigation().finalUrl}});
+    this._router.navigate(['/login'], { queryParams: { returnurl: state.url } });
     return false;
   }
-  canActivateChild() {
-    const userNav = JSON.parse(localStorage.getItem('login'));
-    const url = this._router.getCurrentNavigation().finalUrl;
-    //console.log(`URL Routing ==>${url}`);
+  canActivateChild(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    const loginData = localStorage.getItem('login');
+    if (!loginData) {
+      this._router.navigate(['/login']);
+      return false;
+    }
+    
+    const url = state.url;
+    try {
+      const userNav = JSON.parse(loginData);
+      //console.log(`URL Routing ==>${url}`);
 
-    for (let i = 0; i < userNav.nav.length; i++) {
-
-      if (url.toString().indexOf(userNav.nav[i].url) >= 0) {
+      if (!userNav || !userNav.nav || !Array.isArray(userNav.nav)) {
         return true;
       }
+
+      const normalizedRequestedUrl = this.normalizeUrl(url);
+      for (let i = 0; i < userNav.nav.length; i++) {
+        const navUrl = this.normalizeUrl(userNav.nav[i]?.url || userNav.nav[i]?.defaultUrl);
+        if (navUrl && normalizedRequestedUrl.indexOf(navUrl) >= 0) {
+          return true;
+        }
+      }
+    } catch (e) {
+      console.error('Error parsing login data:', e);
+      return false;
     }
+
     if(url.toString()==='/403' ||url.toString()==='/objectactionhistory'){
       return true;
     }
@@ -35,5 +53,25 @@ export class LayoutgaurdGuard  {
     }
     this._router.navigate(['/403']);
     return false;
+  }
+
+  private normalizeUrl(rawUrl: any): string {
+    if (rawUrl === null || rawUrl === undefined) {
+      return '';
+    }
+
+    let url = String(rawUrl).trim();
+    if (!url || url === '#') {
+      return '';
+    }
+
+    url = url.replace(/^https?:\/\/[^/]+/i, '');
+    url = url.replace(/^\/?#\/?/, '/');
+
+    if (!url.startsWith('/')) {
+      url = `/${url}`;
+    }
+
+    return url.replace(/\/{2,}/g, '/');
   }
 }

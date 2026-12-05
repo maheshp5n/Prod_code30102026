@@ -3,6 +3,11 @@ package com.pratikshat.exicom.controller;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.pratikshat.exicom.entity.BtJobCardQcCorrectiveActiontaken;
 import com.pratikshat.exicom.entity.BtJobCardQcElectricalCheck;
 import com.pratikshat.exicom.entity.BtJobCardQcElectricalremarks;
@@ -14,11 +19,6 @@ import com.pratikshat.exicom.entity.BtJobCardQcSoftwareupdation;
 import com.pratikshat.exicom.entity.BtJobCardQcSohupdation;
 import com.pratikshat.exicom.entity.BtJobCardQcVoltagegap;
 import com.pratikshat.exicom.services.BtJobCardQcDropdownService;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 
 @RestController

@@ -211,11 +211,11 @@ export class BtCreatecontactsComponent implements OnInit {
 
  
 
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('createLegalEntityModel') createLegalEntityModel: ModalDirective;
-  @ViewChild('GradeModel') GradeModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('createLegalEntityModel', { static: false }) createLegalEntityModel: ModalDirective;
+  @ViewChild('GradeModel', { static: false }) GradeModel: ModalDirective;
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createAcountModel') createAcountModel: ModalDirective;
+  @ViewChild('createAcountModel', { static: false }) createAcountModel: ModalDirective;
 
   accountCreate = new AccountCreate();
   countryReq:string='col-md-6 col-sm-6 form-group';
@@ -534,7 +534,7 @@ export class BtCreatecontactsComponent implements OnInit {
     const temp = new ServiceCenterForList();
     temp.legalEntityId = $event.legalentityId;
     temp.legalEntityName = $event.legalEntityName;
-    this.legalEntityList.push(temp);
+    this.legalEntityList = [...(this.legalEntityList || []), temp];
   }
 
   createAcountModelhide() {

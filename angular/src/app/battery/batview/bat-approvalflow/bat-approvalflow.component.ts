@@ -19,8 +19,8 @@ export class BatApprovalflowComponent implements OnInit {
     editapprovalstapes:false
   }
 
-  @ViewChild('editapprovalflow')editapprovalflow:ModalDirective;
-  @ViewChild('stapes')stapes:ModalDirective;
+  @ViewChild('editapprovalflow',{static:false})editapprovalflow:ModalDirective;
+  @ViewChild('stapes',{static:false})stapes:ModalDirective;
 
   constructor(private approval:BtApprovalService,private activatedRoute:ActivatedRoute,private global:GlobalserviceService,private _router:Router,private dataservice:BatApprovalDataFlowService) { 
     

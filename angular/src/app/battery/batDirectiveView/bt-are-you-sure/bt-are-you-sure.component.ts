@@ -15,7 +15,7 @@ export class BtAreYouSureComponent implements OnInit {
   popupNgClass: string = 'alert alert-danger center center-block';
   message:string;
   caseid:number;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   alertmeta = {
     ngClass: 'alert-success',
     message: ''

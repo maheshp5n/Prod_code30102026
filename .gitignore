@@ -1,0 +1,43 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+**/node_modules.zip
+/supporting_files
+/projects
+/java_old_09092024
+/src_old_09092024
+.README.me
+
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# e2e
+/e2e/*.js
+/e2e/*.map
+
+# System Files
+.DS_Store
+Thumbs.db
+#package-lock.json
+
+.codegpt*.rar 
+*.jar 
+**/node_modules/
+angular/.tmp-chrome-devtools/
+angular/.tmp-chrome-devtools2/
+exicom_report_maker/target/
+java/hs_err_pid*.log

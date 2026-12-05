@@ -25,12 +25,12 @@ export class BatSiteComponent implements OnInit {
    
 
   //////////////////////////////////////////////////////////////////////////////////////
-  @ViewChild('createSiteModel') createSiteModel:ModalDirective;
+  @ViewChild('createSiteModel',{static:false}) createSiteModel:ModalDirective;
 
   // @ViewChild('editSitesModel',{static:false}) editSitesModel:ModalDirective;
   // @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
 
-  @ViewChild('sitebulkupload') sitebulkupload:ElementRef;
+  @ViewChild('sitebulkupload',{static:false}) sitebulkupload:ElementRef;
 
   searchContent={
     // site_id:'',

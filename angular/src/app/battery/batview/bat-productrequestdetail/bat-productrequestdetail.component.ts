@@ -47,10 +47,10 @@ export class BatProductrequestdetailComponent implements OnInit {
     exicomTotalOkQuantity: 0,
     quantity_in_on_hand: 0
   };
-  @ViewChild('transferItem') transferItem: ModalDirective;
-  @ViewChild('receiveItem') receiveItem: ModalDirective;
-  @ViewChild('addItemModal') addItemModal: ModalDirective;
-  @ViewChild('editProductRequestModel') editProductRequestModel: ModalDirective;
+  @ViewChild('transferItem', { static: false }) transferItem: ModalDirective;
+  @ViewChild('receiveItem', { static: false }) receiveItem: ModalDirective;
+  @ViewChild('addItemModal', { static: false }) addItemModal: ModalDirective;
+  @ViewChild('editProductRequestModel', { static: false }) editProductRequestModel: ModalDirective;
 
 
   products: Array<ProductsForList> = [];

@@ -16,12 +16,12 @@ import { BTCaseResponse } from '../../bt_model';
   styleUrls: ['./bat-commercial-detail.component.scss']
 })
 export class BatCommercialDetailComponent implements OnInit {
-  @ViewChild('createInvoiceModel') createInvoiceModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('sureModel') sureModel:ModalDirective;
-  @ViewChild('rejectcasemodel') rejectcasemodel:ModalDirective;
-  @ViewChild('choosenFilesShow') choosenFilesShow:ModalDirective;
-  @ViewChild('changeCaseTypemodel') changeCaseTypemodel :ModalDirective;
+  @ViewChild('createInvoiceModel', { static: false }) createInvoiceModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('sureModel',{static:false}) sureModel:ModalDirective;
+  @ViewChild('rejectcasemodel',{static:false}) rejectcasemodel:ModalDirective;
+  @ViewChild('choosenFilesShow',{static:false}) choosenFilesShow:ModalDirective;
+  @ViewChild('changeCaseTypemodel',{static:false}) changeCaseTypemodel :ModalDirective;
   res: CaseResponse = new CaseResponse();
   req: CaseRequest = new CaseRequest();
   caseres: BTCaseResponse = new BTCaseResponse()

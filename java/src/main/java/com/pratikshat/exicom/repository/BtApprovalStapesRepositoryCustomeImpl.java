@@ -6,8 +6,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -120,12 +120,12 @@ public class BtApprovalStapesRepositoryCustomeImpl implements BtApprovalStapesRe
 	
 	private String prepareActionBody(String onApproved,String onReject) {
 		StringBuilder sb=new StringBuilder();
-		sb.append("public void onApproval(BtApprovalStapes approval,Object object,String approverAction,LoginUser user,javax.persistence.EntityManager _em)throws com.pratikshat.exicom.exception.BadRequestException,com.pratikshat.exicom.exception.UnauthoriseException{");
+		sb.append("public void onApproval(BtApprovalStapes approval,Object object,String approverAction,LoginUser user,jakarta.persistence.EntityManager _em)throws com.pratikshat.exicom.exception.BadRequestException,com.pratikshat.exicom.exception.UnauthoriseException{");
 		sb.append(onApproved);
 		
 		sb.append("}");
 		
-		sb.append("public void onRejected(BtApprovalStapes approval,Object object,String approverAction,LoginUser user,javax.persistence.EntityManager _em)throws com.pratikshat.exicom.exception.BadRequestException,com.pratikshat.exicom.exception.UnauthoriseException{");
+		sb.append("public void onRejected(BtApprovalStapes approval,Object object,String approverAction,LoginUser user,jakarta.persistence.EntityManager _em)throws com.pratikshat.exicom.exception.BadRequestException,com.pratikshat.exicom.exception.UnauthoriseException{");
 		sb.append(onReject);
 		sb.append("}");
 		

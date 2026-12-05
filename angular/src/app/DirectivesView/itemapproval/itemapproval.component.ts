@@ -20,8 +20,8 @@ export class ItemapprovalComponent implements OnInit {
   toBeApprovedSelected: ToBeApproved = new ToBeApproved();
   approvalRequest: ApprovalRequest = new ApprovalRequest();
 
-  @ViewChild('approvalModule') approvalModule: ModalDirective;
-  @ViewChild('alertModule') alertModule: ModalDirective;
+  @ViewChild('approvalModule', { static: false }) approvalModule: ModalDirective;
+  @ViewChild('alertModule', { static: false }) alertModule: ModalDirective;
   alerttypes = {
     type: 'danger',
     message: ''

@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BatteryComplaintStatus implements java.io.Serializable,OldPresist<BatteryComplaintStatus>{
 
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -48,9 +48,9 @@ public class BatteryComplaintStatus implements java.io.Serializable,OldPresist<B
 		this.synced = synced;
 	}
 
-	@javax.persistence.Transient transient BatteryComplaintStatus old;
+	@jakarta.persistence.Transient transient BatteryComplaintStatus old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BatteryComplaintStatus)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

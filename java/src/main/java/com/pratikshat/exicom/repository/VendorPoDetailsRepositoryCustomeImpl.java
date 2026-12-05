@@ -7,11 +7,11 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -183,7 +183,7 @@ public class VendorPoDetailsRepositoryCustomeImpl implements VendorPoDetailsRepo
 		
 	}
 
-	private String getApproverEmail(String role, String userMailId, javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role, String userMailId, jakarta.persistence.EntityManager _em) {
 		com.pratikshat.exicom.entity.EmployeeDetails emp = null;
 		emp = _em
 				.createQuery("select mng from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",

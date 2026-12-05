@@ -21,7 +21,7 @@ import { FieldValidation } from '../../services/validation.services';
   styleUrls: ['./create-annexure.component.scss']
 })
 export class CreateAnnexureComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   _isEditMode: boolean;
   annexureRequest: AnnexureRequest = new AnnexureRequest();

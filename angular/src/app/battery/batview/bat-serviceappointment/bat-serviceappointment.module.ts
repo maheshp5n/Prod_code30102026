@@ -19,10 +19,10 @@ import { caseService } from '../../../services/caseService.service';
     BatServiceappointmentRouting,
     FormsModule,
     BsDropdownModule,
-    ModalModule.forRoot(),
-    BsDatepickerModule.forRoot(),
+    ModalModule,
+    BsDatepickerModule,
     NgxSpinnerModule,
-    OrderModule,BsDatepickerModule.forRoot()
+    OrderModule,BsDatepickerModule
   ],
   providers: [NgxSpinnerService,Loginservices,ServiceAppointmentService,DatePipe,caseService],
   declarations: [BatServiceappointmentComponent],

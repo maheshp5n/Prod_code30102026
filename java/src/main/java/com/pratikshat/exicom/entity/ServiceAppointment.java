@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ServiceAppointment implements java.io.Serializable,OldPresist<ServiceAppointment>{
 	
 	public ServiceAppointment(long serviceAppointmentId) {
@@ -18,8 +18,8 @@ public class ServiceAppointment implements java.io.Serializable,OldPresist<Servi
 	public ServiceAppointment() {
 	}
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long serviceAppointmentId;
 	
 	String appointmentNumber;
@@ -41,7 +41,7 @@ public class ServiceAppointment implements java.io.Serializable,OldPresist<Servi
 	@Column(length=1000)
 	String remark;
 	
-	@javax.persistence.ManyToOne
+	@jakarta.persistence.ManyToOne
 	ServiceRecource serviceResource;
 	
 	@ManyToOne
@@ -503,9 +503,9 @@ public class ServiceAppointment implements java.io.Serializable,OldPresist<Servi
 		this.acknowledgedByPhone = acknowledgedByPhone;
 	}
 
-	@javax.persistence.Transient transient ServiceAppointment old;
+	@jakarta.persistence.Transient transient ServiceAppointment old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ServiceAppointment)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

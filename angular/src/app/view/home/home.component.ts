@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ChartDataSets, ChartOptions } from 'chart.js';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DashboardService } from '../../services/dashoboard.services';
 import { ReportwizardService } from '../../services/reportwizard.service';
@@ -142,7 +141,18 @@ export class HomeComponent implements OnInit {
 
   getDashboardReport() {
     this._report.getAllReport('Dashboard').subscribe(data => {
-      this.dashboardReport = data;
+      // Sort: Faulty Inventory = 1st, Ok Inventory = 2nd, rest in original order
+      const priority = ['Faulty Inventory', 'Ok Inventory', 'Aging for Open of Complaints (CM Cases Only)'];
+      this.dashboardReport = data.sort((a, b) => {
+        const aName = (a.reportName || a.name || '').trim();
+        const bName = (b.reportName || b.name || '').trim();
+        const aIdx = priority.indexOf(aName);
+        const bIdx = priority.indexOf(bName);
+        if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+        if (aIdx !== -1) return -1;
+        if (bIdx !== -1) return 1;
+        return 0;
+      });
     });
   }
 }

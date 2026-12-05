@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -30,7 +30,6 @@ import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.Location;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.entity.ServiceRecource;
-
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.model.response.BtPacking;
@@ -48,8 +47,6 @@ import com.pratikshat.exicom.services.BtProductTransferService;
 
 @Service
 public class BtProductTransferServiceImpl implements BtProductTransferService {
-
-
 
 	
 	@Autowired
@@ -84,7 +81,7 @@ public class BtProductTransferServiceImpl implements BtProductTransferService {
 	@Override
 	public Map<String, Object> getSingle(Object id, LoginUser user) throws BadRequestException, UnauthoriseException {
 		if(dbProfile.hasObjectAccess(user.getUsername(), BtProductTransfer.class, UserProfileRepository.VIEW_ALL))
-			return dbRepo.getById((Long)id);
+			return dbRepo.fetchDetailsById((Long)id);
 		else if(dbProfile.hasObjectAccess(user.getUsername(), BtProductTransfer.class, UserProfileRepository.VIEW))
 			return dbRepo.getById((Long)id, dbProfile.getLocationAndChildLocation(user.getUsername()));
 		else{
@@ -419,7 +416,5 @@ public class BtProductTransferServiceImpl implements BtProductTransferService {
 		
 		return packing;
 	}
-
-	
 	
 }

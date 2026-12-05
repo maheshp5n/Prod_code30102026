@@ -12,8 +12,8 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./repair-engineer.component.scss']
 })
 export class RepairEngineerComponent implements OnInit {
-  @ViewChild('ManageInventoryModel') ManageInventoryModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('ManageInventoryModel', { static: false }) ManageInventoryModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   message: string = '';
   ngClassManage: string;

@@ -1,21 +1,21 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 @Entity
-//@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+//@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class UserRoles implements java.io.Serializable,OldPresist<UserRoles>{
 	@Id
 	String authorities;
 	String defaultRoutingPage;
 	@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"}) 
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	UserRoles parentUserRoles;
 	@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"}) 
 	@ManyToOne(fetch=FetchType.LAZY)
@@ -63,9 +63,9 @@ public class UserRoles implements java.io.Serializable,OldPresist<UserRoles>{
 
 
 
-	@javax.persistence.Transient transient UserRoles old;
+	@jakarta.persistence.Transient transient UserRoles old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(UserRoles)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -14,7 +14,7 @@ import { BatLocationrequestdetailsComponent } from './bat-locationrequestdetails
   imports: [
     CommonModule,FormsModule,
     BatLocationrequestdetailsRouting,
-    NgxSpinnerModule,BsDatepickerModule.forRoot()
+    NgxSpinnerModule,BsDatepickerModule
   ],
   providers:[DatePipe,BtwarehouseService]
 })

@@ -2,12 +2,12 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class InternalServiceCode implements java.io.Serializable,OldPresist<InternalServiceCode>{
 	@Id
 	Integer id;
@@ -45,9 +45,9 @@ public class InternalServiceCode implements java.io.Serializable,OldPresist<Inte
 	
 	
 
-	@javax.persistence.Transient transient InternalServiceCode old;
+	@jakarta.persistence.Transient transient InternalServiceCode old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(InternalServiceCode)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker';
@@ -29,12 +29,12 @@ import { AssetForList, AssetTypeChoice, BTassetResp, BTAssetsForList, BTCaseReas
 })
 export class BTCreatecaseComponent implements OnInit {
 
-  @ViewChild('createSiteModel') createSiteModel: ModalDirective;
-  @ViewChild('createLegalEntityModel') createLegalEntityModel: ModalDirective;
- @ViewChild('createAssetModel') createAssetModel: ModalDirective;
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('chooscaseFiles') chooscaseFiles : ModalDirective;
-  @ViewChild('choosenFiless') choosenFiless: ModalDirective
+  @ViewChild('createSiteModel', { static: false }) createSiteModel: ModalDirective;
+  @ViewChild('createLegalEntityModel', { static: false }) createLegalEntityModel: ModalDirective;
+ @ViewChild('createAssetModel', { static: false }) createAssetModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('chooscaseFiles',{static:false}) chooscaseFiles : ModalDirective;
+  @ViewChild('choosenFiless',{static:false}) choosenFiless: ModalDirective
   @Output()
   onCaseCreated: EventEmitter<BTCaseResponse> = new EventEmitter<BTCaseResponse>();
   @Output()
@@ -103,7 +103,7 @@ export class BTCreatecaseComponent implements OnInit {
   contactID: any;
   mobileNo: any;
   isAssetSerialNo: boolean;
-  uploadForm: UntypedFormGroup;
+  uploadForm: FormGroup;
   // noMatchAsset: string;
   // noMatchSite:string
   id: number;
@@ -259,7 +259,7 @@ export class BTCreatecaseComponent implements OnInit {
     this.res.assetsId=caseRes.assetsId;
     this.assetAcountSAPNUMBER=caseRes.accountSapNumber;
     if(caseRes.assetsSerialNumber!=null&&caseRes.assetsSerialNumber!=undefined&&caseRes.assetsSerialNumber!=''){
-      this.assetList.push({id:caseRes.assetsId,serialNumber:caseRes.assetsSerialNumber,productPartCode:caseRes.assetsPartCode,productDescription:caseRes.assetDescription,asstPartCode:caseRes.assetsSerialNumber+caseRes.assetsPartCode});
+      this.assetList = [...(this.assetList || []), {id:caseRes.assetsId,serialNumber:caseRes.assetsSerialNumber,productPartCode:caseRes.assetsPartCode,productDescription:caseRes.assetDescription,asstPartCode:caseRes.assetsSerialNumber+caseRes.assetsPartCode}];
    
     }
     this.spinner.show()
@@ -433,7 +433,7 @@ get SiteSeviceResourceID():number{
        }else{
          this.contactfullname=this.res.contactPersonFirstName+' '+this.res.contactPersonLastName+' '+this.res.contactPersonContactNo;
        }
-       this.ContactOfAccount.push({contactId:this.res.contactPersonId,emailId:this.res.contactPersonEmailId,firstName:this.res.contactPersonFirstName,middleName:this.res.contactPersonMiddleName,lastName:this.res.contactPersonLastName,phoneNumber:this.res.contactPersonContactNo,fullName:this.contactfullname})
+       this.ContactOfAccount = [...(this.ContactOfAccount || []), {contactId:this.res.contactPersonId,emailId:this.res.contactPersonEmailId,firstName:this.res.contactPersonFirstName,middleName:this.res.contactPersonMiddleName,lastName:this.res.contactPersonLastName,phoneNumber:this.res.contactPersonContactNo,fullName:this.contactfullname}];
       this.res.contactPersonId=res.contactPersonId;   
     }
        // this.updateCOntactList();
@@ -441,10 +441,10 @@ get SiteSeviceResourceID():number{
     // this.res.caseReasonName=res.caseReasonName;
     // this.getCaseReason(this.res.caseTypeId);
     if(res.assetsSerialNumber!=null&&res.assetsSerialNumber!=undefined&&res.assetsSerialNumber!=''){
-      this.assetList.push({id:res.assetsId,serialNumber:res.assetsSerialNumber,productPartCode:res.assetsPartCode,productDescription:res.assetDescription,asstPartCode:res.assetsSerialNumber+res.assetsPartCode});
+      this.assetList = [...(this.assetList || []), {id:res.assetsId,serialNumber:res.assetsSerialNumber,productPartCode:res.assetsPartCode,productDescription:res.assetDescription,asstPartCode:res.assetsSerialNumber+res.assetsPartCode}];
     }
     if(res.siteId!=null&&res.siteId!=undefined){  
-      this.siteList.push({batterySiteId:this.res.siteId,manuaSitelId:this.res.siteManualId,siteName:this.res.siteName});
+      this.siteList = [...(this.siteList || []), {batterySiteId:this.res.siteId,manuaSitelId:this.res.siteManualId,siteName:this.res.siteName}];
       // this.updateSiteList();
     }
     
@@ -689,7 +689,7 @@ get SiteSeviceResourceID():number{
   constructor(private siteservice: BtsiteserviceService, private loginservice: Loginservices,
     private preregcaseservice:BtPreRegistrationCaseService, private _activatedRoute: ActivatedRoute, private caseservice: BtCaseserviceService, private legalEntityService: BtlegalentityService, 
     private accountservice: AccountService, private spinner: NgxSpinnerService, private datePipe: DatePipe, 
-    private contatactService: BtcontactsService,private _assetsService:BTassetserviceService,private formBuilder:UntypedFormBuilder
+    private contatactService: BtcontactsService,private _assetsService:BTassetserviceService,private formBuilder:FormBuilder
     , private _global:GlobalserviceService) {
     this.date = this.datePipe.transform(this.date, 'yyyy-MM-dd');
     this.dateCustomClasses = [
@@ -1209,19 +1209,17 @@ siteaccountsapnmbr:string;
   getAssetsListTini(key){
     this._assetsService.getSmallForList(key.term).subscribe(data=>{
       this.assets=data;
-      this.assetList=[];
-      
-      let temp=[]
-      data.forEach(e=>{
+      const nextAssets: BTAssetsForList[] = [];
+      (data || []).forEach(e=>{
         let assetsList=new BTAssetsForList();
      assetsList.id=e.id;
      assetsList.serialNumber=e.serialNumber;
      assetsList.productPartCode=e.productPartCode;
      assetsList.productDescription=e.productDescription;
      assetsList.asstPartCode=e.serialNumber+'-'+e.productPartCode;
-     this.assetList.push(assetsList);
+     nextAssets.push(assetsList);
       })
-  
+      this.assetList = nextAssets;
     });
   }
 
@@ -1230,34 +1228,24 @@ siteaccountsapnmbr:string;
     this.contatactService.getcontactsForList().subscribe(data => {
       this.spinner.hide();
       //  this.res.contactPersonId=null;
-      this.ContactOfAccount = [];
-      data.forEach((ct) => {
+      const contacts: ContactForList[] = [];
+      (data || []).forEach((ct) => {
         let _ct = new ContactForList();
         _ct.contactId = ct.contactId;
         _ct.accountSapNumber = ct.accountSapNumber;
-        _ct.contactId = ct.contactId;
         _ct.emailId = ct.emailId;
         _ct.firstName = ct.firstName;
         _ct.lastName = ct.lastName;
         _ct.middleName = ct.middleName;
-        _ct.phoneNumber = ct.phoneNumber;
         _ct.fullName = ct.firstName + ' ' + ct.middleName + ' ' + ct.lastName+''+ct.contactMobileNumber;
         _ct.phoneNumber=ct.contactMobileNumber;
-        this.ContactOfAccount.push(_ct);
-
-      },
-        (error => {
-          this.spinner.hide();
-          this.message = error.error.essage;
-          this._global.alert({type:'alert',message:this.message})
-          // setTimeout(() => {
-          //   this.popupSuccessModel.hide();
-          // }, 2000
-          // );
-        })
-
-      );
-
+        contacts.push(_ct);
+      });
+      this.ContactOfAccount = contacts;
+    }, error => {
+      this.spinner.hide();
+      this.message = error?.error?.message || error?.message || 'Failed to load contacts';
+      this._global.alert({type:'alert',message:this.message});
     })
   }
 
@@ -1463,7 +1451,7 @@ siteaccountsapnmbr:string;
        },
           (error) => {
             this.spinner.hide();
-            this.message = error.error.message;
+            this.message = error?.error?.message || error?.message || 'Failed to save case';
             this._global.alert({type:'alert',message:this.message})
 
 
@@ -1492,7 +1480,7 @@ siteaccountsapnmbr:string;
         },
           (error) => {
             this.spinner.hide();
-            this.message = error.error.message;
+            this.message = error?.error?.message || error?.message || 'Failed to update case';
             this._global.alert({type:'alert',message:this.message})
 
           }
@@ -1637,7 +1625,7 @@ siteaccountsapnmbr:string;
   }
   onEntityCreated($event) {
     this.legalEntityList.legalEntityName = $event.legalEntityName;
-    this.leaglEntityList.unshift(this.legalEntityList);
+    this.leaglEntityList = [this.legalEntityList, ...(this.leaglEntityList || [])];
   }
 
 
@@ -1709,7 +1697,7 @@ siteaccountsapnmbr:string;
     this.res.accountSapNumber = $event.accountSAPNumber;
     this.res.serviceCenterName = $event.leagalEntityName;
     this.res.serviceResourceId = $event.serviceResourceId;
-    this.siteList.push($event);
+    this.siteList = [...(this.siteList || []), $event];
     this.getSite();
     this.getSiteById(this.res.siteId);
 
@@ -1733,7 +1721,7 @@ siteaccountsapnmbr:string;
         this.res.siteManualId = data.siteManualId;
         
         // this.siteList.push({siteId:data.siteId,siteManualId:data.siteManualId,siteName:data.siteName});
-        this.siteList.push({batterySiteId:data.siteId,manuaSitelId:data.siteManualId,siteName:data.siteName});
+        this.siteList = [...(this.siteList || []), {batterySiteId:data.siteId,manuaSitelId:data.siteManualId,siteName:data.siteName}];
         // this.siteList.push({batterySiteId:data.siteId,manuaSitelId:data.siteManualId,siteName:data.siteName});
       //  this.updateSiteList();
         this.expirydate = data.warrantyExpiryDate;
@@ -1771,7 +1759,7 @@ siteaccountsapnmbr:string;
     },error => {
       this.spinner.hide();
       // this.res.assetsSerialNumber = null;
-      this.message = error.error.message;
+      this.message = error?.error?.message || error?.message || 'Failed to load asset details';
       this._global.alert({type:'alert',message:this.message})
 
 
@@ -1782,58 +1770,45 @@ siteaccountsapnmbr:string;
     // this.caseservice.getContactList(sapNumber).subscribe(data => {
       this.caseservice.getContactList(sapNumber).subscribe(data =>{
       this.spinner.hide();
-      this.ContactOfAccount = [];
-      data.forEach((ct) => {
+      const contacts: ContactForList[] = [];
+      (data || []).forEach((ct) => {
         let _ct = new ContactForList();
-        // this.res.contactPersonId=ct.contactid;
         _ct.firstName = ct.contactFirstName;
         _ct.lastName = ct.contactLastName;
         _ct.middleName = ct.contactMiddleName;
         _ct.fullName = ct.contactFirstName + ' ' + ct.contactMiddleName + ' ' + ct.contactLastName+''+ct.contactMobileNumber;
-        _ct.phoneNumber = ct.contactPhoneNumber;
         _ct.contactId = ct.contactid;
         _ct.phoneNumber=ct.contactMobileNumber;
-
-        this.ContactOfAccount.push(_ct);
-                // working hrere24_jan
-        // this.ContactOfAccount.push({contactId:this.res.contactPersonId,firstName:this.res.contactPersonFirstName,lastName:this.res.contactPersonLastName,phoneNumber:""});
-     
-
-      }, (error => {
-        this.spinner.hide();
-        this.message = error.error.essage;
-        this._global.alert({type:'alert',message:this.message})
-
-      })
-
-      );
+        contacts.push(_ct);
+      });
+      this.ContactOfAccount = contacts;
+    }, error => {
+      this.spinner.hide();
+      this.message = error?.error?.message || error?.message || 'Failed to load contacts';
+      this._global.alert({type:'alert',message:this.message});
     });
   }
   getsmallcontactonKey(key){
     if(key.target.value!=="" && key.target.value!==" "){
     this.ContactOfAccount=new Array<BtContactForlist>();
     this.caseservice.getContactSmall(this.siteaccountsapnmbr,key.target.value).subscribe(data=>{
-      this.ContactOfAccount = new Array<BtContactForlist>();
-      let temp=[]
-      data.forEach((ct) => {
+      const temp: BtContactForlist[] = [];
+      (data || []).forEach((ct) => {
         let _ct = new BtContactForlist;
-       // this.res.contactPersonId=ct.contactid;
-       ct.firstName = ct.contactFirstName;
+        _ct.firstName = ct.contactFirstName;
         _ct.lastName = ct.contactLastName;
         _ct.middleName = ct.contactMiddleName;
         _ct.fullName = ct.contactFirstName + ' ' + ct.contactMiddleName + ' ' + ct.contactLastName+''+ct.contactMobileNumber;
-        _ct.phoneNumber = ct.contactPhoneNumber;
         _ct.contactId = ct.contactid;
         _ct.phoneNumber=ct.contactMobileNumber;
         temp.push(_ct);
-        this.ContactOfAccount=temp;
       });
-    },(error => {
+      this.ContactOfAccount = temp;
+    }, error => {
       this.spinner.hide();
-      this.message = error.error.essage;
-      this._global.alert({type:'alert',message:this.message})
-
-    }))
+      this.message = error?.error?.message || error?.message || 'Failed to load contacts';
+      this._global.alert({type:'alert',message:this.message});
+    });
   }
   }
   public getAssetsListByAccountSapNumber(sapNumber: string) {
@@ -2012,7 +1987,7 @@ siteaccountsapnmbr:string;
         },
           (error) => {
             this.spinner.hide();
-            this.message = error.error.message;
+            this.message = error?.error?.message || error?.message || 'Failed to create PRC';
             this._global.alert({type:'alert',message:this.message})
 
 

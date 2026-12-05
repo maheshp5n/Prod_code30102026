@@ -14,8 +14,8 @@ import { PagefilterService } from '../../services/pagefilterservice';
   styleUrls: ['./bording-da.component.scss']
 })
 export class BordingDaComponent implements OnInit {
-  @ViewChild('createBoardingModel') createBoardingModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel:ModalDirective;
+  @ViewChild('createBoardingModel',{static:false}) createBoardingModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel:ModalDirective;
 res :BoardingLoadingDetailsResponse= new BoardingLoadingDetailsResponse()
 message:string="";
 pagenumber:any=null;

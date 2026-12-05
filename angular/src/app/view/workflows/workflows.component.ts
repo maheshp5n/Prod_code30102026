@@ -17,8 +17,8 @@ export class WorkflowsComponent implements OnInit {
   workflows: Array<WorkflowResponse> = [];
   objects: Array<ObjectDefinition> = [];
   workfowReuest: WorkflowRequest = new WorkflowRequest();
-  @ViewChild('newworkflow') newworkflow: ModalDirective;
-  @ViewChild('alertModal') alertModal: ModalDirective;
+  @ViewChild('newworkflow', { static: false }) newworkflow: ModalDirective;
+  @ViewChild('alertModal', { static: false }) alertModal: ModalDirective;
 
   formMode: boolean = false;
   outputdata: string = '';

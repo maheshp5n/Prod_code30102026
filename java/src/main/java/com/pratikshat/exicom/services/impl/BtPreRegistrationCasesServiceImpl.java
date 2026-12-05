@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+
 import com.pratikshat.exicom.entity.BtAssets;
 import com.pratikshat.exicom.entity.BtAssetsAmcdetails;
 import com.pratikshat.exicom.entity.BtAssetsTypeChoice;
@@ -868,7 +869,7 @@ public class BtPreRegistrationCasesServiceImpl implements BtPreRegistrationCases
 
 			com.pratikshat.exicom.entity.TemplateDetails templateDetails = null;
    					try {
-       				javax.persistence.Query smsTemplateQuery = em.createQuery(
+       				jakarta.persistence.Query smsTemplateQuery = em.createQuery(
        				"select tmpd from TemplateDetails tmpd where tmpd.active=?1 and tmpd.templateType=?2 and tmpd.businessDomain=?3 and tmpd.eventName=?4",
        				com.pratikshat.exicom.entity.TemplateDetails.class);
        				smsTemplateQuery.setParameter(1,true);
@@ -887,9 +888,9 @@ public class BtPreRegistrationCasesServiceImpl implements BtPreRegistrationCases
 		   		   java.util.List<com.pratikshat.exicom.entity.BtCaseProblemReported> pb=em.createQuery("select pr from BtCaseProblemReported pr join pr.caseDetails cs where cs.id=?1",com.pratikshat.exicom.entity.BtCaseProblemReported.class).setParameter(1, btCase.getId()).getResultList();
 		       			
 		                               
-		       		/*	} catch (javax.persistence.NoResultException nex) {
+		       		/*	} catch (jakarta.persistence.NoResultException nex) {
 		       				nex.printStackTrace();
-		       			} catch (javax.persistence.NonUniqueResultException e) {
+		       			} catch (jakarta.persistence.NonUniqueResultException e) {
 		       				e.printStackTrace();
 		       			}*/
 		       			java.lang.StringBuilder prob=new StringBuilder();

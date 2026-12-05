@@ -14,7 +14,7 @@ import { BtCreateNewServiceAppointmentByCaseComponent } from './bt-create-new-se
     CommonModule,
     FormsModule,
     ModalModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
     NgxSpinnerModule,    
     NgSelectModule
   ],

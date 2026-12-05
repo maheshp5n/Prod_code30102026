@@ -22,8 +22,8 @@ export class RepairDCTDetailsComponent implements OnInit {
   // req: SSARequest = new SSARequest()
   // res: SSAResponse = new SSAResponse()
   // ssares: SSAResponse = new SSAResponse()
-  @ViewChild('createRpairModel') createRpairModel: ModalDirective
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createRpairModel', { static: false }) createRpairModel: ModalDirective
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   sapId: string = '';
   message: string;
   tabledata: any

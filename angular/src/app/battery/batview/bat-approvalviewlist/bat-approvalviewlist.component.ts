@@ -15,7 +15,7 @@ import { BtApprovalService } from '../../bat_services/btapprovalservice';
 })
 export class BatApprovalviewlistComponent implements OnInit {
 
-  @ViewChild('#newapprovalflow') newapprovalflow: ModalDirective;
+  @ViewChild('#newapprovalflow', { static: false }) newapprovalflow: ModalDirective;
 
   openWindow = {
     newapprovalflow: false

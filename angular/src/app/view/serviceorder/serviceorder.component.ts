@@ -107,8 +107,8 @@ export class ServiceorderComponent implements OnInit {
     receive: false
   };
 
-  @ViewChild('serviceOrderModal') serviceOrderModal: ModalDirective;
-  @ViewChild('receiveModal') receiveModal: ModalDirective;
+  @ViewChild('serviceOrderModal', { static: false }) serviceOrderModal: ModalDirective;
+  @ViewChild('receiveModal', { static: false }) receiveModal: ModalDirective;
 _cFlag:string;
   constructor(private serviceOrderService: ServiceOrderService,
     private _ngxspinner: NgxSpinnerService,

@@ -17,8 +17,8 @@ import { BtCreateInvoiceComponent } from './bt-create-invoice.component';
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    RouterModule,NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,
 
   ],
   declarations: [BtCreateInvoiceComponent],

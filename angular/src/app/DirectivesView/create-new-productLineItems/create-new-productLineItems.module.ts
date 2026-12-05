@@ -17,7 +17,7 @@ import { RouterModule } from '@angular/router';
     ModalModule,
     NgxSpinnerModule,
     PopupSuccessModule,
-    TypeaheadModule.forRoot(),
+    TypeaheadModule,
     RouterModule
 
   ],

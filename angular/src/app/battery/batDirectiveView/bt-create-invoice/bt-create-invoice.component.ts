@@ -16,7 +16,7 @@ import { BtCommercialService } from '../../bat_services/bt-commercial.service';
   styleUrls: ['./bt-create-invoice.component.scss']
 })
 export class BtCreateInvoiceComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   _isEditMode: boolean
   message: string;

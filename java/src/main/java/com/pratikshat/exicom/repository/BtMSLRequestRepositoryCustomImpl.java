@@ -7,9 +7,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -52,7 +52,7 @@ public class BtMSLRequestRepositoryCustomImpl implements  BtMSLRequestRepository
 			try {
 				
 				 _location=entityManager.createQuery("select loc from Location loc join loc.owner onr where loc.locationId=?1",com.pratikshat.exicom.entity.Location.class).setParameter(1, mslRequest.getLocationId()).getSingleResult();	
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new com.pratikshat.exicom.exception.BadRequestException(String.format("Not a valid warehouse : %s", ex.getMessage()));
 			}
 			if(!_location.getOwner().getEmailId().equalsIgnoreCase(user.getUsername())) {
@@ -94,11 +94,11 @@ public class BtMSLRequestRepositoryCustomImpl implements  BtMSLRequestRepository
 				
 				com.pratikshat.exicom.entity.BtLocationProductItem _locationProductItem=null;
 				try {
-					javax.persistence.Query locationProductItemQuery=entityManager.createQuery("select lpt from BtLocationProductItem lpt join lpt.product prd join lpt.location loc where prd.id=?1 and loc.locationId=?2",com.pratikshat.exicom.entity.BtLocationProductItem.class);
+					jakarta.persistence.Query locationProductItemQuery=entityManager.createQuery("select lpt from BtLocationProductItem lpt join lpt.product prd join lpt.location loc where prd.id=?1 and loc.locationId=?2",com.pratikshat.exicom.entity.BtLocationProductItem.class);
 					locationProductItemQuery.setParameter(1, Long.parseLong(item.getProductPartCode()));
 					locationProductItemQuery.setParameter(2, mslRequest.getLocationId());
 					_locationProductItem=(com.pratikshat.exicom.entity.BtLocationProductItem)locationProductItemQuery.getSingleResult();
-				}catch(javax.persistence.NoResultException ex) {
+				}catch(jakarta.persistence.NoResultException ex) {
 					
 				}
 			
@@ -178,7 +178,7 @@ public class BtMSLRequestRepositoryCustomImpl implements  BtMSLRequestRepository
 			_mslRequest=entityManager.createQuery("select msl from BtMSLRequest msl join msl.warehouse loc join msl.mslRequestStatus sts join msl.owner own where msl.id=?1",com.pratikshat.exicom.entity.BtMSLRequest.class)
 					.setParameter(1, items.getMslRequestId())
 					.getSingleResult();
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			throw new com.pratikshat.exicom.exception.BadRequestException(String.format("Not a valid request %s",ex.getMessage()));
 		}
 		
@@ -196,7 +196,7 @@ public class BtMSLRequestRepositoryCustomImpl implements  BtMSLRequestRepository
 					.setParameter(1, Long.parseLong(items.getProductPartCode()))
 					.setParameter(2, items.getMslRequestId())
 					.getSingleResult();
-		}catch(javax.persistence.NoResultException ex) {}
+		}catch(jakarta.persistence.NoResultException ex) {}
 		if(exItem!=null) {
 			throw new com.pratikshat.exicom.exception.BadRequestException("Item already exists");
 		}
@@ -207,7 +207,7 @@ public class BtMSLRequestRepositoryCustomImpl implements  BtMSLRequestRepository
 					.setParameter(2, _mslRequest.getWarehouse().getLocationId())
 					.getSingleResult();
 			
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			
 		}
 		com.pratikshat.exicom.entity.BtMSLRequestItem _item=new com.pratikshat.exicom.entity.BtMSLRequestItem();
@@ -235,7 +235,7 @@ public class BtMSLRequestRepositoryCustomImpl implements  BtMSLRequestRepository
 					.setParameter(1, mslrequestid)
 					.getSingleResult();
 			
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			throw  new BadRequestException("No result found");
 		}
 		if(!_request.getOwner().getEmailId().equalsIgnoreCase(user.getUsername())) {
@@ -348,7 +348,7 @@ public class BtMSLRequestRepositoryCustomImpl implements  BtMSLRequestRepository
 		}
 	}
 
-	private String getApproverEmail(String role,String userMailId,javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role,String userMailId,jakarta.persistence.EntityManager _em) {
 
 		com.pratikshat.exicom.entity.EmployeeDetails emp=null;
 		emp=_em.createQuery("select mng from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",com.pratikshat.exicom.entity.EmployeeDetails.class)

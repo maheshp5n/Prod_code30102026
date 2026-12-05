@@ -1,21 +1,21 @@
 package com.pratikshat.exicom.repository;
 
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.pratikshat.exicom.entity.BtAssets;
 import com.pratikshat.exicom.entity.BtAssetsWarrantyDetails;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
-
-import org.springframework.beans.factory.annotation.Autowired;
-
-import javax.persistence.EntityManager;
 import com.pratikshat.exicom.interceptor.WorkflowExecuter;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
 import java.util.Date;
 
 public class BtAssetsWarrantyDetailsRepositoryCustomeImpl implements BtAssetsWarrantyDetailsRepositoryCustome{

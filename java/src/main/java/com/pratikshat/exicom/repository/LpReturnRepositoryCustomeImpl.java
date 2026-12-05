@@ -8,9 +8,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.Query;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -49,8 +49,8 @@ import com.pratikshat.exicom.utils.SmsNotifier;
 
 public class LpReturnRepositoryCustomeImpl implements LpReturnRepositoryCustome {
 	
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager em;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager em;
 	
 	@Autowired
 	ProductLineItemRepository dbProductLineItem;
@@ -77,7 +77,7 @@ public class LpReturnRepositoryCustomeImpl implements LpReturnRepositoryCustome 
 			_returnOrder=em.createQuery("select rord from LProductReturnOrder rord join rord.sourceLocation sl join rord.destinationLocation dl join dl.owner onr where rord.lprOrderid=?1",com.pratikshat.exicom.entity.LProductReturnOrder.class)
 				.setParameter(1, receiveItem.getLpReturnOrderId())
 				.getSingleResult();
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("No data found");
 		}
 		
@@ -123,7 +123,7 @@ public class LpReturnRepositoryCustomeImpl implements LpReturnRepositoryCustome 
 						.setParameter(1, item.getLpReturnOrderItemId())
 						.setParameter(2, receiveItem.getLpReturnOrderId())
 						.getSingleResult();
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("No item found");
 			}
 			slocationItem=_lrItem.getProductItem();
@@ -140,7 +140,7 @@ public class LpReturnRepositoryCustomeImpl implements LpReturnRepositoryCustome 
 				dlocationItem.setQuantityInOnHand(dlocationItem.getQuantityInOnHand()+item.getSerialNumber().size());
 				em.persist(dlocationItem);
 				
-			}catch(javax.persistence.NoResultException noex) {
+			}catch(jakarta.persistence.NoResultException noex) {
 				dlocationItem=new com.pratikshat.exicom.entity.LocationProductItem();
 				dlocationItem.setCreatedBy(user);
 				dlocationItem.setCreatedDate(new java.util.Date());
@@ -209,7 +209,7 @@ public class LpReturnRepositoryCustomeImpl implements LpReturnRepositoryCustome 
 							.setParameter(1, serialNumber)
 							.setParameter(2,_lrItem)
 							.getSingleResult();
-				}catch(javax.persistence.NoResultException ex) {
+				}catch(jakarta.persistence.NoResultException ex) {
 					throw new BadRequestException("Item serial number not found");
 				}
 				returnLineItems.setModifiedBy(user);

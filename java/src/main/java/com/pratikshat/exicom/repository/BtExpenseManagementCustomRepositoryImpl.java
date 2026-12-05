@@ -7,10 +7,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -272,7 +272,6 @@ public class BtExpenseManagementCustomRepositoryImpl implements BtExpenseManagem
 					list.add(21);	// Rejected by Zonal Manager from DCT Division
 					list.add(22);	// Rejected by HOD from DCT Division
 					list.add(23);	// Rejected by Finance from DCT Division
-					list.add(25);   // Rejected By CC Head
 					if(!list.contains(statusId)) {
 						throw new BadRequestException("You can't able to edit this record");
 					}else {
@@ -288,9 +287,9 @@ public class BtExpenseManagementCustomRepositoryImpl implements BtExpenseManagem
 								.setParameter(2,expenseManagement.getId())
 								.setParameter(3,false)
 								.getSingleResult();
-					}catch(javax.persistence.NoResultException ex) {
+					}catch(jakarta.persistence.NoResultException ex) {
 						throw new BadRequestException("You are not authorised");
-					}catch(javax.persistence.NonUniqueResultException ex) {
+					}catch(jakarta.persistence.NonUniqueResultException ex) {
 						throw new BadRequestException("You are not authorised");
 					}
 				String[] assignto=_toBeApproved.getAssignedTo().split(":",2);
@@ -470,9 +469,9 @@ private BtExpenseManagement updateExpenseOtherThanOwner(BtExpenseManagement expe
 //					.setParameter(2,expenseManagement.getId())
 //					.setParameter(3,false)
 //					.getSingleResult();
-//		}catch(javax.persistence.NoResultException ex) {
+//		}catch(jakarta.persistence.NoResultException ex) {
 //			throw new BadRequestException("You are not authorised");
-//		}catch(javax.persistence.NonUniqueResultException ex) {
+//		}catch(jakarta.persistence.NonUniqueResultException ex) {
 //			throw new BadRequestException("You are not authorised");
 //		}
 //		if(_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())||dbProfile.samroleUsers(user.getUsername(), _toBeApproved.getAssignedTo().getEmailId())){
@@ -603,7 +602,7 @@ private BtExpenseManagement updateExpenseOtherThanOwner(BtExpenseManagement expe
 			getQuery.setParameter(1, btExpenseManagementId);
 			expenseManagement = (BtExpenseManagement) getQuery.getSingleResult();
 
-		} catch (javax.persistence.NoResultException ex) {
+		} catch (jakarta.persistence.NoResultException ex) {
 			throw new BadRequestException("Expense Management does not exist");
 		}
 		if(!expenseManagement.getOwner().getEmailId().equalsIgnoreCase(user.getUsername())) {
@@ -624,7 +623,6 @@ private BtExpenseManagement updateExpenseOtherThanOwner(BtExpenseManagement expe
 		list.add(21);	// Rejected by Zonal Manager from DCT Division
 		list.add(22);	// Rejected by HOD from DCT Division
 		list.add(23);	// Rejected by Finance from DCT Division
-		list.add(25);   // Rejected By CC Head
 		if(!list.contains(statusId)) {
 			throw new BadRequestException("You can't submit this record for approval");
 		}
@@ -776,7 +774,7 @@ private BtExpenseManagement updateExpenseOtherThanOwner(BtExpenseManagement expe
 		entityManager.clear();
 		
 	}
-	private String getApproverEmail(String role, String userMailId, javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role, String userMailId, jakarta.persistence.EntityManager _em) {
 		com.pratikshat.exicom.entity.EmployeeDetails emp = null;
 		emp = _em
 				.createQuery("select mng from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",

@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -75,7 +75,6 @@ public class BtLocalConveyanceExpenseCustomImpl implements BtLocalConveyanceExpe
 			list.add(21);	// Rejected by Zonal Manager from DCT Division
 			list.add(22);	// Rejected by HOD from DCT Division
 			list.add(23);	// Rejected by Finance from DCT Division
-			list.add(25);   // Rejected By CC Head
 			if(!list.contains(statusId)) {
 				throw new BadRequestException("You can't able to edit this record");
 			}
@@ -237,7 +236,6 @@ public class BtLocalConveyanceExpenseCustomImpl implements BtLocalConveyanceExpe
 					list.add(21);	// Rejected by Zonal Manager from DCT Division
 					list.add(22);	// Rejected by HOD from DCT Division
 					list.add(23);	// Rejected by Finance from DCT Division
-					list.add(25);   // Rejected By CC Head
 					if(!list.contains(statusId)) {
 						throw new BadRequestException("You can't able to edit this record");
 					}else {
@@ -256,9 +254,9 @@ public class BtLocalConveyanceExpenseCustomImpl implements BtLocalConveyanceExpe
 								.setParameter(2,expenseManagement.getId())
 								.setParameter(3,false)
 								.getSingleResult();
-					}catch(javax.persistence.NoResultException ex) {
+					}catch(jakarta.persistence.NoResultException ex) {
 						throw new BadRequestException("You are not authorised");
-					}catch(javax.persistence.NonUniqueResultException ex) {
+					}catch(jakarta.persistence.NonUniqueResultException ex) {
 						throw new BadRequestException("You are not authorised");
 					}
 				String[] assignto=_toBeApproved.getAssignedTo().split(":",2);
@@ -298,9 +296,9 @@ public class BtLocalConveyanceExpenseCustomImpl implements BtLocalConveyanceExpe
 //								.setParameter(2,expenseManagement.getId())
 //								.setParameter(3,false)
 //								.getSingleResult();
-//					}catch(javax.persistence.NoResultException ex) {
+//					}catch(jakarta.persistence.NoResultException ex) {
 //						throw new BadRequestException("You are not authorised");
-//					}catch(javax.persistence.NonUniqueResultException ex) {
+//					}catch(jakarta.persistence.NonUniqueResultException ex) {
 //						throw new BadRequestException("You are not authorised");
 //					}
 //					if(_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -715,7 +713,6 @@ private BtLocalConveyanceExpense updateLocalConveyanceWithOwner(BtLocalConveyanc
 					list.add(21);	// Rejected by Zonal Manager from DCT Division
 					list.add(22);	// Rejected by HOD from DCT Division
 					list.add(23);	// Rejected by Finance from DCT Division
-					list.add(25);   // Rejected By CC Head
 					if(!list.contains(statusId)) {
 						throw new BadRequestException("You can't able to delete this record");
 					}

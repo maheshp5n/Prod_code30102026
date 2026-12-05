@@ -17,8 +17,8 @@ import { GlobalserviceService } from '../../globalservice.service';
 
 export class ServiceresourceComponent implements OnInit {
 
-  @ViewChild('createServiceResourceModel') createServiceResourceModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createServiceResourceModel', { static: false }) createServiceResourceModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   // tslint:disable-next-line: no-output-on-prefix
   @Output()

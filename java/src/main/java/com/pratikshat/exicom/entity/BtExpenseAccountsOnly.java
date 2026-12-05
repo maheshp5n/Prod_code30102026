@@ -2,19 +2,19 @@ package com.pratikshat.exicom.entity;
 
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BtExpenseAccountsOnly implements java.io.Serializable,OldPresist<BtExpenseAccountsOnly> {
 
 	@Id
@@ -225,9 +225,9 @@ public class BtExpenseAccountsOnly implements java.io.Serializable,OldPresist<Bt
 		this.postPark = postPark;
 	}
 	
-	@javax.persistence.Transient transient BtExpenseAccountsOnly old;
+	@jakarta.persistence.Transient transient BtExpenseAccountsOnly old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BtExpenseAccountsOnly)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

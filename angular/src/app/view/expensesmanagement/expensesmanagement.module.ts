@@ -28,7 +28,7 @@ import { ExpenseDeleteModule } from '../../DirectivesView/expense-confirm-delete
     NgxSpinnerModule,
     PopupSuccessModule,
     CreateNewexpensesmanagementModule,
-    TourdetailsModule,ExpenseDeleteModule, BsDatepickerModule.forRoot()
+    TourdetailsModule,ExpenseDeleteModule, BsDatepickerModule
   ],
   declarations: [ExpensesmanagementComponent, SearchfiltPipe],
   exports: [SearchfiltPipe],

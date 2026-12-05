@@ -14,7 +14,7 @@ import { CaseInvoiceRequest, CaseResponse } from '../../services/model';
   styleUrls: ['./createinvoice.component.scss']
 })
 export class CreateinvoiceComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   _isEditMode: boolean
   message: string;

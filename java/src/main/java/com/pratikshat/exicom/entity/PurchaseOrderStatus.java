@@ -1,10 +1,10 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class PurchaseOrderStatus implements java.io.Serializable,OldPresist<PurchaseOrderStatus>{
 	@Id
 	Integer id;
@@ -28,9 +28,9 @@ public class PurchaseOrderStatus implements java.io.Serializable,OldPresist<Purc
 	}
 	
 
-	@javax.persistence.Transient transient PurchaseOrderStatus old;
+	@jakarta.persistence.Transient transient PurchaseOrderStatus old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(PurchaseOrderStatus)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

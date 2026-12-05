@@ -17,8 +17,8 @@ import { CommercialVendorInvoiceComponent } from './commercial-vendor-invoice.co
       FormsModule,
       ModalModule,
       NgxSpinnerModule,
-      RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-      TimepickerModule.forRoot(),NgSelectModule,
+      RouterModule,NgxSpinnerModule, BsDatepickerModule,
+      TimepickerModule,NgSelectModule,
   
     ],
     declarations: [CommercialVendorInvoiceComponent],

@@ -16,8 +16,8 @@ import { PagefilterService } from '../../services/pagefilterservice';
 })
 export class ApprovalComponent implements OnInit {
   public message: string = '';
-  @ViewChild('createApprovalModel') createApprovalModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createApprovalModel', { static: false }) createApprovalModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

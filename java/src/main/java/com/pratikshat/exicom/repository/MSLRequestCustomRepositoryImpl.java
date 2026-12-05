@@ -8,9 +8,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -46,7 +46,7 @@ public class MSLRequestCustomRepositoryImpl implements MSLRequestCustomRepositor
 			com.pratikshat.exicom.entity.Location _location=null;
 			try {
 				 _location=entityManager.createQuery("select loc from Location loc join loc.owner onr where loc.locationId=?1",com.pratikshat.exicom.entity.Location.class).setParameter(1, mslRequest.getLocationId()).getSingleResult();	
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new com.pratikshat.exicom.exception.BadRequestException(String.format("Not a valid warehouse : %s", ex.getMessage()));
 			}
 			if(!_location.getOwner().getEmailId().equalsIgnoreCase(user.getUsername())) {
@@ -87,11 +87,11 @@ public class MSLRequestCustomRepositoryImpl implements MSLRequestCustomRepositor
 				
 				com.pratikshat.exicom.entity.LocationProductItem _locationProductItem=null;
 				try {
-					javax.persistence.Query locationProductItemQuery=entityManager.createQuery("select lpt from LocationProductItem lpt join lpt.product prd join lpt.location loc where prd.productPartCode=?1 and loc.locationId=?2",com.pratikshat.exicom.entity.LocationProductItem.class);
+					jakarta.persistence.Query locationProductItemQuery=entityManager.createQuery("select lpt from LocationProductItem lpt join lpt.product prd join lpt.location loc where prd.productPartCode=?1 and loc.locationId=?2",com.pratikshat.exicom.entity.LocationProductItem.class);
 					locationProductItemQuery.setParameter(1, item.getProductPartCode());
 					locationProductItemQuery.setParameter(2, mslRequest.getLocationId());
 					_locationProductItem=(com.pratikshat.exicom.entity.LocationProductItem)locationProductItemQuery.getSingleResult();
-				}catch(javax.persistence.NoResultException ex) {
+				}catch(jakarta.persistence.NoResultException ex) {
 					
 				}
 				com.pratikshat.exicom.entity.MSLRequestItem _item=new com.pratikshat.exicom.entity.MSLRequestItem();
@@ -147,7 +147,7 @@ public class MSLRequestCustomRepositoryImpl implements MSLRequestCustomRepositor
 			_mslRequest=entityManager.createQuery("select msl from MSLRequest msl join msl.warehouse loc join msl.mslRequestStatus sts join msl.owner own where msl.id=?1",com.pratikshat.exicom.entity.MSLRequest.class)
 					.setParameter(1, items.getMslRequestId())
 					.getSingleResult();
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			throw new com.pratikshat.exicom.exception.BadRequestException(String.format("Not a valid request %s",ex.getMessage()));
 		}
 		if(!_mslRequest.getOwner().getEmailId().equalsIgnoreCase(user.getUsername())) {
@@ -162,7 +162,7 @@ public class MSLRequestCustomRepositoryImpl implements MSLRequestCustomRepositor
 					.setParameter(1, items.getProductPartCode())
 					.setParameter(2, items.getMslRequestId())
 					.getSingleResult();
-		}catch(javax.persistence.NoResultException ex) {}
+		}catch(jakarta.persistence.NoResultException ex) {}
 		if(exItem!=null) {
 			throw new com.pratikshat.exicom.exception.BadRequestException("Item already exists");
 		}
@@ -172,7 +172,7 @@ public class MSLRequestCustomRepositoryImpl implements MSLRequestCustomRepositor
 					.setParameter(1,items.getProductPartCode())
 					.setParameter(2, _mslRequest.getWarehouse().getLocationId())
 					.getSingleResult();
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			
 		}
 		com.pratikshat.exicom.entity.MSLRequestItem _item=new com.pratikshat.exicom.entity.MSLRequestItem();
@@ -196,7 +196,7 @@ public class MSLRequestCustomRepositoryImpl implements MSLRequestCustomRepositor
 					.setParameter(1, mslrequestid)
 					.getSingleResult();
 			
-		}catch(javax.persistence.NoResultException ex) {
+		}catch(jakarta.persistence.NoResultException ex) {
 			throw  new BadRequestException("No result found");
 		}
 		if(!_request.getOwner().getEmailId().equalsIgnoreCase(user.getUsername())) {
@@ -304,7 +304,7 @@ public class MSLRequestCustomRepositoryImpl implements MSLRequestCustomRepositor
 		}
 		
 	}
-	private String getApproverEmail(String role,String userMailId,javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role,String userMailId,jakarta.persistence.EntityManager _em) {
 
 		com.pratikshat.exicom.entity.EmployeeDetails emp=null;
 		emp=_em.createQuery("select mng from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",com.pratikshat.exicom.entity.EmployeeDetails.class)

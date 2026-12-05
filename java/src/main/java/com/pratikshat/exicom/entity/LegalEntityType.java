@@ -2,13 +2,13 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LegalEntityType implements java.io.Serializable,OldPresist<LegalEntityType>{
 
 	@Id
@@ -43,9 +43,9 @@ public class LegalEntityType implements java.io.Serializable,OldPresist<LegalEnt
 	
 	
 
-	@javax.persistence.Transient transient LegalEntityType old;
+	@jakarta.persistence.Transient transient LegalEntityType old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LegalEntityType)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

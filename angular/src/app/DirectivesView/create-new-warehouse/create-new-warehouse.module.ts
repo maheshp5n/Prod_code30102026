@@ -17,7 +17,7 @@ import { CreateLegalEntityModule } from '../createlegalentity/createlegalentity.
     ModalModule,
     NgxSpinnerModule,
     CreateLegalEntityModule,
-    TypeaheadModule.forRoot(),
+    TypeaheadModule,
     RouterModule
   ],
   declarations: [CreateNewWarehouseComponent],

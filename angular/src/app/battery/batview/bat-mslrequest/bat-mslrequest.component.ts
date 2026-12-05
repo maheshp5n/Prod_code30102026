@@ -15,7 +15,7 @@ import { BtMslrequestService } from '../../bat_services/bt-mslrequest.service';
 })
 export class BatMslrequestComponent implements OnInit {
 
-  @ViewChild('createRequestModel') createRequestModel: ModalDirective;
+  @ViewChild('createRequestModel', { static: false }) createRequestModel: ModalDirective;
 
   message: string = ""
   recentlyView: boolean = false;

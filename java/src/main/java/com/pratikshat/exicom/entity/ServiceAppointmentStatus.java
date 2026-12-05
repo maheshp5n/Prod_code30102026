@@ -1,13 +1,13 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ServiceAppointmentStatus implements java.io.Serializable,OldPresist<ServiceAppointmentStatus>{
 	
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long statusId;
 	
 	String statusName;
@@ -41,9 +41,9 @@ public class ServiceAppointmentStatus implements java.io.Serializable,OldPresist
 	}
 
 
-	@javax.persistence.Transient transient ServiceAppointmentStatus old;
+	@jakarta.persistence.Transient transient ServiceAppointmentStatus old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ServiceAppointmentStatus)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

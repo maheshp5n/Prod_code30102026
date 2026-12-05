@@ -10,9 +10,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PostLoad;
-import javax.persistence.PostUpdate;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.PostUpdate;
 
 import org.apache.commons.lang.SerializationUtils;
 import org.springframework.data.domain.AuditorAware;
@@ -42,7 +42,7 @@ public class ObjectAuditListener {
 			Annotation[] fanotation=fld.getAnnotations();
 			for(Annotation f:fanotation) {
 				
-				if(f.toString().contains("@javax.persistence.Id()")) {
+				if(f.toString().contains("@jakarta.persistence.Id()")) {
 					idfiled=fld.getName();
 					break;
 				}

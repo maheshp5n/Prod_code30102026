@@ -83,10 +83,10 @@ export class BatContactsDetailsComponent implements OnInit {
     open: true
   };
 
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('GradeModel') GradeModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('GradeModel', { static: false }) GradeModel: ModalDirective;
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createexpensesmanagementModel') createexpensesmanagementModel: ModalDirective;
+  @ViewChild('createexpensesmanagementModel', { static: false }) createexpensesmanagementModel: ModalDirective;
 
   actionHistoryObjectAndId: ActionHistoryObjectAndId = new ActionHistoryObjectAndId();
   constructor(private _global: GlobalserviceService,private _accountService: BoardingLoadingService, private spinner: NgxSpinnerService,

@@ -2,14 +2,14 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CaseOriginDetails implements java.io.Serializable,OldPresist<CaseOriginDetails>{
 	@Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int caseOriginId;
 	String caseOrignName;
 	boolean synced;
@@ -60,9 +60,9 @@ public class CaseOriginDetails implements java.io.Serializable,OldPresist<CaseOr
 	}
 	
 
-	@javax.persistence.Transient transient CaseOriginDetails old;
+	@jakarta.persistence.Transient transient CaseOriginDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CaseOriginDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

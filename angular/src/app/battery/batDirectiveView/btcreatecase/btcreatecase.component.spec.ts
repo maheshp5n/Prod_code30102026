@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BTCreatecaseComponent } from './btcreatecase.component';
 
@@ -6,7 +6,7 @@ describe('BTCreatecaseComponent', () => {
   let component: BTCreatecaseComponent;
   let fixture: ComponentFixture<BTCreatecaseComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BTCreatecaseComponent ]
     })

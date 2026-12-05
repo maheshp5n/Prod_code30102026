@@ -21,7 +21,7 @@ import { ActionhistoryModule } from '../../DirectivesView/action-history/action-
     FormsModule,
     ServiceresourcedetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateServiceresourceModule,
     BsDropdownModule,
     RouterModule,

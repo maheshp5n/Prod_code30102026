@@ -15,7 +15,7 @@ import { BatCreateCircleComponent } from './bat-create-circle.component';
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    TypeaheadModule.forRoot(),
+    TypeaheadModule,
     PopupSuccessModule,
     RouterModule,
     NgSelectModule

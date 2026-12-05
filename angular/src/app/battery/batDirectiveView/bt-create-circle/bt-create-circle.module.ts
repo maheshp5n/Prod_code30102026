@@ -19,7 +19,7 @@ import { BtcircleService } from '../../bat_services/btcircle.service';
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    TypeaheadModule.forRoot(),
+    TypeaheadModule,
     PopupSuccessModule,
     RouterModule,
     NgSelectModule

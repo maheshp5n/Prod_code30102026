@@ -69,7 +69,7 @@ public interface BtCaseRepository extends JpaRepository<BtCase, Long>, BtCaseCus
 			+ "			LEFT JOIN `ssa` ss ON ss.`id`=site.`ssa_id`\r\n"
 			+ "			\r\n"
 			+ "			WHERE cases.`stage_id`=17 AND pod.`to_be_invoiced`=TRUE  AND  typs.`case_types_name`=:types AND res.`case_reason_details_name`=:reason AND cases.`ispoduploaded` =FALSE AND(cases.`owner_details_email_id` IN :user OR serRes.`user_email_id` IN :user)",nativeQuery = true)
-	List<Map<String, Object>> getCaseOrServiceAppointment(String types,String reason, @Param("user")List<String> user);
+	List<Map<String, Object>> getCaseOrServiceAppointment(@Param("types") String types,@Param("reason") String reason, @Param("user")List<String> user);
 	
 	@Query(value="SELECT btcase.`id` AS id, btcase.`manual_id` AS manualId,btcase.`poddate` AS PODDate,\r\n"
 			+ "							btcase.`podnumber` AS PODNumber, btcase.`podate` AS PODate , btP.`id` AS productId,\r\n"

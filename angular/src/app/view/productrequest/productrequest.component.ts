@@ -14,7 +14,7 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./productrequest.component.scss']
 })
 export class ProductrequestComponent implements OnInit {
-  @ViewChild('sureModel')sureModel:ModalDirective;
+  @ViewChild('sureModel',{static:false})sureModel:ModalDirective;
   prstatusli:Array<LPRStatus>=[]
   dropdownsList = [{
     sqId: 1,

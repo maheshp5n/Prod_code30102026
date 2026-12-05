@@ -18,8 +18,8 @@ import { CreateProoveOfDeliveryComponent } from './create-proove-of-delivery.com
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    RouterModule,NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,
     TooltipModule
 
   ],

@@ -4,7 +4,7 @@ import java.io.ByteArrayInputStream;
 import java.util.List;
 import java.util.Map;
 
-import javax.mail.Multipart;
+import jakarta.mail.Multipart;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

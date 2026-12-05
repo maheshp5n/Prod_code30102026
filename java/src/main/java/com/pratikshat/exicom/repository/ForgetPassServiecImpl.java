@@ -1,15 +1,17 @@
 package com.pratikshat.exicom.repository;
 
+import static com.pratikshat.exicom.config.MiscellaneousUtils.*;
+
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -28,8 +30,6 @@ import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.utils.Mailer;
 import com.pratikshat.exicom.utils.SmsNotifier;
-
-import static com.pratikshat.exicom.config.MiscellaneousUtils.*;
 public class ForgetPassServiecImpl implements ForgetPassServiec {
 	
 	@PersistenceContext

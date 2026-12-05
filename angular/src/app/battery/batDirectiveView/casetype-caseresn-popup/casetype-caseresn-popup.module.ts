@@ -26,8 +26,8 @@ import { BtCreatePODModule } from '../bt-create-pod/bt-create-pod.module';
     CommonModule,
     FormsModule,
     ModalModule, TypeaheadModule,
-    NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),ReactiveFormsModule,
+    NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,ReactiveFormsModule,
     RouterModule,NgSelectModule,BtCreatePODModule
 
   ],

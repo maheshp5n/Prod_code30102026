@@ -2,11 +2,11 @@ package com.pratikshat.exicom.entity;
 
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class UserLoginUpdates implements java.io.Serializable,OldPresist<UserLoginUpdates>{
 	@Id
 	String userEmailid;
@@ -41,9 +41,9 @@ public class UserLoginUpdates implements java.io.Serializable,OldPresist<UserLog
 	
 	
 
-	@javax.persistence.Transient transient UserLoginUpdates old;
+	@jakarta.persistence.Transient transient UserLoginUpdates old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(UserLoginUpdates)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

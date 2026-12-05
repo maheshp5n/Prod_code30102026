@@ -12,7 +12,7 @@ import { AccountService } from '../../services/accounts.services';
   styleUrls: ['./workorderindetails.component.scss']
 })
 export class WorkorderindetailsComponent implements OnInit {
-  @ViewChild('createWorkOrderModel') public createWorkOrderModel: ModalDirective;
+  @ViewChild('createWorkOrderModel', { static: false }) public createWorkOrderModel: ModalDirective;
   
   @Output()
   onCancle: EventEmitter<string> = new EventEmitter<string>();

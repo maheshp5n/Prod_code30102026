@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BtProductReturnReceiveComponent } from './bt-product-return-receive.component';
 
@@ -6,7 +6,7 @@ describe('BtProductReturnReceiveComponent', () => {
   let component: BtProductReturnReceiveComponent;
   let fixture: ComponentFixture<BtProductReturnReceiveComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BtProductReturnReceiveComponent ]
     })

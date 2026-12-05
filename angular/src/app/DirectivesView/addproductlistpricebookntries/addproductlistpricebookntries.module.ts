@@ -21,7 +21,7 @@ import { PriceBookService } from '../../services/pricebook.service';
     BsDropdownModule,
     NgxSpinnerModule,
     PopupSuccessModule,
-    TypeaheadModule.forRoot(),
+    TypeaheadModule,
     RouterModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

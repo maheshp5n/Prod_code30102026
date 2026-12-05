@@ -8,8 +8,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.http.HttpHeaders;
 
@@ -25,7 +25,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import org.springframework.core.io.Resource;
 
 import com.pratikshat.exicom.annotation.CurrentUser;
 import com.pratikshat.exicom.entity.EmployeeDetails;
@@ -39,6 +38,8 @@ import com.pratikshat.exicom.repository.ExpenseManagementRepository;
 import com.pratikshat.exicom.repository.ServiceAppointmentStatusRepository;
 import com.pratikshat.exicom.repository.UploadedFilesRepository;
 import com.pratikshat.exicom.services.FileStorageService;
+
+import org.springframework.core.io.Resource;
 
 
 @RestController

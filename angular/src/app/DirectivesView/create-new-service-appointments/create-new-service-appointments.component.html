@@ -243,7 +243,7 @@
         </div>
         
         <input type="text" class="form-control" bsDatepicker [bsValue]="(_visitDate)" value="{{serviceAppointmentResponse.visitDate|date:'dd-MM-yyyy'}}"
-          [bsConfig]="{adaptivePosition: true}" [maxDate]="today"[minDate]="minDate" [dateCustomClasses]="dateCustomClasses" autocomplete="off" (bsValueChange)="onVisitDatechange($event)">
+          [bsConfig]="{adaptivePosition: true}" [maxDate]="today" [minDate]="minDate" [dateCustomClasses]="dateCustomClasses" autocomplete="off" (bsValueChange)="onVisitDatechange($event)">
           <span class="fa fa-calendar errspan"></span>
       </div>
       <div class="col-md-6 col-sm-6 form-group required">

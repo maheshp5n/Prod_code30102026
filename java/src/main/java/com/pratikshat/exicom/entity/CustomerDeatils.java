@@ -2,15 +2,15 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CustomerDeatils implements java.io.Serializable,OldPresist<CustomerDeatils>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -115,9 +115,9 @@ public class CustomerDeatils implements java.io.Serializable,OldPresist<Customer
 	}
 	
 
-	@javax.persistence.Transient transient CustomerDeatils old;
+	@jakarta.persistence.Transient transient CustomerDeatils old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CustomerDeatils)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

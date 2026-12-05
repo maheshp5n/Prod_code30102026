@@ -66,9 +66,9 @@ export class CreateProductAddToPriceBookComponent implements OnInit {
   message: string;
   popupNgClass: string = 'alert alert-danger center center-block';
 
-  @ViewChild('addPriceItems') addPriceItems: ModalDirective;
-  @ViewChild('createaddProductModel') createaddProductModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('addPriceItems', { static: false }) addPriceItems: ModalDirective;
+  @ViewChild('createaddProductModel', { static: false }) createaddProductModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   _onAddProCancle: EventEmitter<string> = new EventEmitter<string>();

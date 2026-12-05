@@ -23,7 +23,7 @@ import { PagefilterService } from '../../../services/pagefilterservice';
     ModalModule,
     FormsModule,
     NgxSpinnerModule,
-    OrderModule,
+    OrderModule
   ],
   providers: [cityService, NgxSpinnerService, FieldValidation,Loginservices,PagefilterService]
   

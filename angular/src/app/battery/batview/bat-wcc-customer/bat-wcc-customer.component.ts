@@ -22,8 +22,8 @@ import { BtWccCustomerService } from '../../bat_services/bt-wcc-customer.service
 })
 export class BatWccCustomerComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('choosenFiles') choosenFiles: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('choosenFiles', { static: false }) choosenFiles: ModalDirective;
   AllCase: Page<BTCaseResponse> = new Page<BTCaseResponse>()
   AllBtWccCustomer :Page<BtCustomerWccResp>=new Page<BtCustomerWccResp>();
   searchitem: string = '';

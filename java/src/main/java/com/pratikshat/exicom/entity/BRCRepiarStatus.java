@@ -2,14 +2,14 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepiarStatus implements java.io.Serializable,OldPresist<BRCRepiarStatus>{
 
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int statusId;
 	String statusName;
 
@@ -49,9 +49,9 @@ public class BRCRepiarStatus implements java.io.Serializable,OldPresist<BRCRepia
 	}
 
 
-	@javax.persistence.Transient transient BRCRepiarStatus old;
+	@jakarta.persistence.Transient transient BRCRepiarStatus old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepiarStatus)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

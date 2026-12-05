@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BtCreateLegalentityComponent } from './bt-create-legalentity.component';
 
@@ -6,7 +6,7 @@ describe('BtCreateLegalentityComponent', () => {
   let component: BtCreateLegalentityComponent;
   let fixture: ComponentFixture<BtCreateLegalentityComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BtCreateLegalentityComponent ]
     })

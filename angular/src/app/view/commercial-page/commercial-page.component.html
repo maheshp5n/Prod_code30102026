@@ -3,8 +3,8 @@
   </ngx-spinner>
   <div classs="card">
     <div class="card-header">
-      <div class="row">
-        <div class="col-md-4">
+      <div class="row align-items-start">
+        <div class="col-md-3">
           <table style="width: 100%;">
             <tr>
               <td rowspan="2" style="width: 35px;">
@@ -42,43 +42,40 @@
             </tr>
           </table>
         </div>
-        <div class="col-md-4">
-          <!-- <input type="text" [(ngModel)]="searchitem" class="form-control form-control-sm"
-          autocomplete="off" style="font-family:Arial, FontAwesome" placeholder="&#xF002; Search this list"> -->
-        </div>
-        <div class="col-md-4 text-right">
-          <div class="btn-group">
-            <input  type="file" name="profile" (change)="onFileSelect($event)" id="getFile"
-            style="display:none" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
-          <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('getFile').click()"
-            type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp;Invoice Bulk Upload</button>&nbsp;&nbsp;
-            &nbsp; &nbsp;
-            <!-- <button type="button"  (click)="getTemplateExcel()" class="btn btn-sm btn-outline-info"><i class="fa fa-download"></i>&nbsp;Download Template </button> -->
-            <input type="file" name="profile" (change)="onFileSelect($event)" id="changecasegetFile" style="display:none"
-            accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
-          <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('changecasegetFile').click()"
-            type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp;Change Case Type</button>&nbsp;&nbsp;
-            <!-- document recieved bulupload btn -->
-            <input type="file" name="profile" (change)="onFileSelect($event)" id="docrecievedFile" style="display:none"
-            accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
-          <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('docrecievedFile').click()"
-            type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp;Document recieved Bulk upload</button>&nbsp;&nbsp;
-
-          </div>
-          <div class="btn-group">
-            <div class="col-md-4 col-sm-4"><small>
-              <a [routerLink]="[]" (click)="getTemplateExcel()" style=" text-align: center;"><i
+        <div class="col-md-9">
+          <div class="d-flex flex-wrap justify-content-end align-items-start" style="gap: 14px;">
+            <div class="d-flex flex-column align-items-center">
+              <input type="file" name="profile" (change)="onFileSelect($event)" id="poBulkFile"
+                style="display:none" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+              <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('poBulkFile').click()"
+                type='submit'><i class="fa fa-upload"></i>&nbsp;PO Bulk Upload</button>
+              <small><a [routerLink]="[]" (click)="getPOBulkTemplateExcel()"><i
                   class="fa fa-download"></i>&nbsp;Download Template</a></small>
             </div>
-            <div class="col-md-4 col-sm-4" ><small>
-              <a [routerLink]="[]" (click)="getTemplateExcelforcaseTypechang()" style=" text-align: center;"><i
+            <div class="d-flex flex-column align-items-center">
+              <input type="file" name="profile" (change)="onFileSelect($event)" id="getFile"
+                style="display:none" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+              <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('getFile').click()"
+                type='submit'><i class="fa fa-upload"></i>&nbsp;Invoice Bulk Upload</button>
+              <small><a [routerLink]="[]" (click)="getTemplateExcel()"><i
                   class="fa fa-download"></i>&nbsp;Download Template</a></small>
             </div>
-            <div class="col-md-4 col-sm-4" ><small>
-              <a [routerLink]="[]" (click)="getTemplateExcelforducRecieve()" style=" text-align: left;"><i
+            <div class="d-flex flex-column align-items-center">
+              <input type="file" name="profile" (change)="onFileSelect($event)" id="changecasegetFile" style="display:none"
+                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+              <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('changecasegetFile').click()"
+                type='submit'><i class="fa fa-upload"></i>&nbsp;Change Case Type</button>
+              <small><a [routerLink]="[]" (click)="getTemplateExcelforcaseTypechang()"><i
                   class="fa fa-download"></i>&nbsp;Download Template</a></small>
             </div>
-            
+            <div class="d-flex flex-column align-items-center">
+              <input type="file" name="profile" (change)="onFileSelect($event)" id="docrecievedFile" style="display:none"
+                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+              <button class="btn btn-sm btn-outline-info" onclick="document.getElementById('docrecievedFile').click()"
+                type='submit'><i class="fa fa-upload"></i>&nbsp;Document recieved Bulk upload</button>
+              <small><a [routerLink]="[]" (click)="getTemplateExcelforducRecieve()"><i
+                  class="fa fa-download"></i>&nbsp;Download Template</a></small>
+            </div>
           </div>
         </div>
       </div>
@@ -151,7 +148,7 @@
         <div class="col-md-3">
           <!-- <input type="text" class="form-control" placeholder="dd-MM-yy" [(ngModel)]="advancesearch.dateTimeCloseTo" placeholder="Date To (Close)"> -->
           <input type="text" class="form-control" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" 
-          [(ngModel)]="advancesearch.dateTimeCloseTo" placeholder="Date To (close)"onkeydown="return false" [maxDate]="today">
+          [(ngModel)]="advancesearch.dateTimeCloseTo" placeholder="Date To (close)" onkeydown="return false" [maxDate]="today">
           <span class="fa fa-calendar errspan"></span>
         </div>
       </div>

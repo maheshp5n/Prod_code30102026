@@ -2,14 +2,14 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class AccountsType implements java.io.Serializable,OldPresist<AccountsType>{
 	@Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	int accountTypeId;
 	String accountTypeName;
 	boolean synced;
@@ -58,9 +58,9 @@ public class AccountsType implements java.io.Serializable,OldPresist<AccountsTyp
 	
 	
 
-	@javax.persistence.Transient transient AccountsType old;
+	@jakarta.persistence.Transient transient AccountsType old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(AccountsType)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

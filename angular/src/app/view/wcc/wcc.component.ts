@@ -14,10 +14,10 @@ import { PagefilterService } from '../../services/pagefilterservice';
   styleUrls: ['./wcc.component.scss']
 })
 export class WccComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createWCCModel') createWCCModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createWCCModel', { static: false }) createWCCModel: ModalDirective;
 
-  @ViewChild('alertModal') alertModal: ModalDirective;
+  @ViewChild('alertModal', { static: false }) alertModal: ModalDirective;
   alertmeta = {
     ngClass: 'alert-success',
     message: ''

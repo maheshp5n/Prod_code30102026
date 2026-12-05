@@ -1,6 +1,5 @@
 package com.pratikshat.exicom.services.impl;
 
-import com.nimbusds.oauth2.sdk.Request;
 import com.pratikshat.exicom.entity.Accounts;
 import com.pratikshat.exicom.entity.BtSiteDetails;
 import com.pratikshat.exicom.entity.BulkUploadAction;
@@ -20,6 +19,7 @@ import com.pratikshat.exicom.repository.UserProfileRepository;
 import com.pratikshat.exicom.services.BtSiteDetailsService;
 import com.pratikshat.exicom.services.BulkuploadService;
 import com.pratikshat.exicom.utils.ExcelParser;
+
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.ss.usermodel.Row;
@@ -52,7 +52,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.PersistenceContext;
 
 /*Author -Deepak punethaa
  * date- 02-06-2021
@@ -69,7 +69,7 @@ public class BtSiteDetailsServiceImpl implements BtSiteDetailsService {
 	@Autowired
 	com.pratikshat.exicom.repository.UserProfileRepository dbProfile;
 	@PersistenceContext
-	javax.persistence.EntityManager entityManager;
+	jakarta.persistence.EntityManager entityManager;
 	@Autowired
 	JdbcTemplate jdbc;
 	@Autowired

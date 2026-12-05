@@ -18,7 +18,7 @@ import { createReportModule } from '../../DirectivesView/createreport/createrepo
     FormsModule,
     ReportwizardDetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),NgSelectModule,createReportModule
+    ModalModule,NgSelectModule,createReportModule
     
 ],
   declarations: [ReportwizardDetailsComponent],

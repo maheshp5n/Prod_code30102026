@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BatteryFSRCBMSLiLonbatterydetailsComponent } from './battery-fsrcbmsli-lonbatterydetails.component';
 
@@ -6,7 +6,7 @@ describe('BatteryFSRCBMSLiLonbatterydetailsComponent', () => {
   let component: BatteryFSRCBMSLiLonbatterydetailsComponent;
   let fixture: ComponentFixture<BatteryFSRCBMSLiLonbatterydetailsComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BatteryFSRCBMSLiLonbatterydetailsComponent ]
     })

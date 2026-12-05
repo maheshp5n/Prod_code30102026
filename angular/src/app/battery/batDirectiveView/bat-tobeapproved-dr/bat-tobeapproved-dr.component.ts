@@ -13,7 +13,7 @@ import { BTApprovalRequest, BTToBeApproved } from '../../bt_model';
 export class BatTobeapprovedDrComponent implements OnInit {
 
  
-  @ViewChild('approvalModule') approvalModule: ModalDirective;
+  @ViewChild('approvalModule', { static: false }) approvalModule: ModalDirective;
 
   _aprdata;
   btnshow:boolean=false;

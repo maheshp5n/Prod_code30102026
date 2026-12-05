@@ -25,7 +25,7 @@ import { PagefilterService } from '../../services/pagefilterservice';
     BsDropdownModule,
     NgxSpinnerModule,
     ContactcreateModule,
-    PopupSuccessModule,OrderModule,BsDatepickerModule.forRoot()
+    PopupSuccessModule,OrderModule,BsDatepickerModule
   ],
   declarations: [CommercialPageComponent,SearchfiltPipe],
   exports: [SearchfiltPipe],

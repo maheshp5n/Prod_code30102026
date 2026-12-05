@@ -3,6 +3,9 @@ package com.pratikshat.exicom.services.impl;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import com.pratikshat.exicom.entity.BtJobCardQcCorrectiveActiontaken;
 import com.pratikshat.exicom.entity.BtJobCardQcElectricalCheck;
 import com.pratikshat.exicom.entity.BtJobCardQcElectricalremarks;
@@ -24,9 +27,6 @@ import com.pratikshat.exicom.repository.BtJobCardQcSoftwareupdationRepository;
 import com.pratikshat.exicom.repository.BtJobCardQcSohupdationRepository;
 import com.pratikshat.exicom.repository.BtJobCardQcVoltagegapRepository;
 import com.pratikshat.exicom.services.BtJobCardQcDropdownService;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
 @Service
 public class BtJobCardQcDropdownServiceImpl implements BtJobCardQcDropdownService {

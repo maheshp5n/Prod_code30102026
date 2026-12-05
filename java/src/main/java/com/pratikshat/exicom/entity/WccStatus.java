@@ -1,10 +1,10 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class WccStatus implements java.io.Serializable,OldPresist<WccStatus>{
 	@Id
 	int id;
@@ -30,9 +30,9 @@ public class WccStatus implements java.io.Serializable,OldPresist<WccStatus>{
 	
 	
 
-	@javax.persistence.Transient transient WccStatus old;
+	@jakarta.persistence.Transient transient WccStatus old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(WccStatus)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

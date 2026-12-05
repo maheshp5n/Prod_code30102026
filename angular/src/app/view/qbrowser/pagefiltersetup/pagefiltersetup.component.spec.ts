@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PagefiltersetupComponent } from './pagefiltersetup.component';
 
@@ -6,7 +6,7 @@ describe('PagefiltersetupComponent', () => {
   let component: PagefiltersetupComponent;
   let fixture: ComponentFixture<PagefiltersetupComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ PagefiltersetupComponent ]
     })

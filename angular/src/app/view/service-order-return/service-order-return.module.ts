@@ -17,10 +17,10 @@ import { ServiceOrderReturnComponent } from './service-order-return.component';
     ServiceOrderReturnRouting,
     FormsModule,
     BsDropdownModule,
-    ModalModule.forRoot(),
-    BsDatepickerModule.forRoot(),
+    ModalModule,
+    BsDatepickerModule,
     NgxSpinnerModule,
-    OrderModule,BsDatepickerModule.forRoot()
+    OrderModule,BsDatepickerModule
   ],
   providers: [NgxSpinnerService,Loginservices,DatePipe],
   declarations: [ServiceOrderReturnComponent]

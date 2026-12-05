@@ -84,25 +84,23 @@
 
 
         </div>
-        <div class="row" *ngIf="_cFlag!='f'"  >
-          <div class="col-md-2"></div>
-          <div class="col-md-2 col-md-2"  style="text-align: center;margin-left: -14px;">
+        <div class="row mt-2 justify-content-end case-template-links" *ngIf="_cFlag!='f'">
+          <div class="col-auto">
             <small><a [routerLink]="[]" *ngIf="rights('CaseDetails','create')" (click)="getTemplateExcel()"><i
               class="fa fa-download"></i>&nbsp;Download Template</a></small>
           </div>
-          <div class="col-md-2 col-sm-2" style="text-align: left;">
+          <div class="col-auto">
             <small><a [routerLink]="[]" *ngIf="rights('CaseDetails','edit')" (click)="getPODTemplateExcel()"><i
-                class="fa fa-download"></i>&nbsp; POD Download Template</a></small>
-                
+                class="fa fa-download"></i>&nbsp;POD Download Template</a></small>
           </div>
-          <div class="col-md-3 col-sm-3" style="text-align: center;">
+          <div class="col-auto">
             <small><a [routerLink]="[]" *ngIf="rights('CaseDetails','edit')" (click)="getCaseRejectTemplateExcel()"><i
-                class="fa fa-download"></i>&nbsp;Reject Case Template</a></small>      
+                class="fa fa-download"></i>&nbsp;Reject Case Template</a></small>
           </div>
-          <div class="col-md-2 col-sm-2" style="text-align: left;">
-                    <small><a [routerLink]="[]"  (click)="getsiteDataTemplateExcel()" *ngIf="rights('PmSiteAssets','create')" ><i
+          <div class="col-auto">
+            <small><a [routerLink]="[]" *ngIf="rights('PmSiteAssets','create')" (click)="getsiteDataTemplateExcel()"><i
                            class="fa fa-download"></i>&nbsp;Site data Template</a></small>
-                   </div>
+          </div>
         </div>
       </div>
     </div>

@@ -13,8 +13,8 @@ import { PagefilterService } from '../../services/pagefilterservice';
   styleUrls: ['./zone.component.css']
 })
 export class ZoneComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createZoneModel') createZoneModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createZoneModel', { static: false }) createZoneModel: ModalDirective;
 
   isEditMode: boolean = false;
   heading: string;

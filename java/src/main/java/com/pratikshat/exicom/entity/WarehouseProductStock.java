@@ -1,16 +1,16 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.FetchType;
+import jakarta.persistence.FetchType;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class WarehouseProductStock implements java.io.Serializable,OldPresist<WarehouseProductStock>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long stockId;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	Products product;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	Warehouse warehouse;
 	boolean synked;
 	float okQty;
@@ -18,10 +18,10 @@ public class WarehouseProductStock implements java.io.Serializable,OldPresist<Wa
 	float scrapedQty;
 	
 	java.util.Date createdDate;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails createdBy;
 	java.util.Date modifiedDate;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	EmployeeDetails modifiedBy;
 	
 	public WarehouseProductStock() {}
@@ -164,9 +164,9 @@ public class WarehouseProductStock implements java.io.Serializable,OldPresist<Wa
 	
 	
 
-	@javax.persistence.Transient transient WarehouseProductStock old;
+	@jakarta.persistence.Transient transient WarehouseProductStock old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(WarehouseProductStock)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

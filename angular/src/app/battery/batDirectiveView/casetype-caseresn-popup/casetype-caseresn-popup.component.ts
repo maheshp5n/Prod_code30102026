@@ -13,7 +13,7 @@ import { BtCaseRejectModule } from '../bat-reject-case/bat-reject-case.module';
   styleUrls: ['./casetype-caseresn-popup.component.scss']
 })
 export class CasetypeCaseresnPopupComponent implements OnInit {
-  @ViewChild('createPD') createPD:ModalDirective;
+  @ViewChild('createPD',{static:false}) createPD:ModalDirective;
   caseReasonId: any;
   caseTypeId: string="";
   casetypeid:number

@@ -16,8 +16,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.PersistenceContext;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.persistence.PersistenceContext;
+import jakarta.servlet.http.HttpServletResponse;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
@@ -50,6 +50,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+
 import com.pratikshat.exicom.annotation.CurrentUser;
 import com.pratikshat.exicom.entity.BtSiteDetails;
 import com.pratikshat.exicom.entity.BulkUploadAction;
@@ -103,7 +104,7 @@ public class BtSiteDetailsController {
 	@Autowired
 	ServiceRecourseRepository dbServiceResource;
 	@PersistenceContext
-	javax.persistence.EntityManager entityManager;
+	jakarta.persistence.EntityManager entityManager;
 	@Autowired
 	BtCaseRepository dbCase;
 	@Autowired

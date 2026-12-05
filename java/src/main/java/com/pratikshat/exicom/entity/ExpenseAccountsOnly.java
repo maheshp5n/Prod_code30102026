@@ -3,15 +3,15 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ExpenseAccountsOnly implements java.io.Serializable,OldPresist<ExpenseAccountsOnly>{
 
 	@Id
@@ -95,9 +95,9 @@ public class ExpenseAccountsOnly implements java.io.Serializable,OldPresist<Expe
 		this.lastModifiedDate = lastModifiedDate;
 	}
 
-	@javax.persistence.Transient transient ExpenseAccountsOnly old;
+	@jakarta.persistence.Transient transient ExpenseAccountsOnly old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ExpenseAccountsOnly)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

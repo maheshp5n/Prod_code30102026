@@ -2,8 +2,8 @@ package com.pratikshat.exicom.model.response;
 
 import java.util.Date;
 
-import javax.persistence.FetchType;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
 
 import com.pratikshat.exicom.entity.DctRepair;
 import com.pratikshat.exicom.entity.Products;

@@ -6,13 +6,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.NoResultException;
-import javax.transaction.Transactional;
+import jakarta.persistence.NoResultException;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+
 import com.pratikshat.exicom.entity.BtCase;
 import com.pratikshat.exicom.entity.BtFsrOdcKitting;
 import com.pratikshat.exicom.entity.BtServiceAppointment;

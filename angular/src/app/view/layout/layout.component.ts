@@ -22,13 +22,13 @@ export class LayoutComponent implements OnInit, OnDestroy {
   public navItems = [];//exicomNavItems;
   public sidebarMinimized = true;
 
-  @ViewChild('searchResult') searchResult: ModalDirective;
+  @ViewChild('searchResult', { static: false }) searchResult: ModalDirective;
   searchKyeString: string;
-  @ViewChild('menu') menu: ModalDirective;
-  @ViewChild('changePass') changePass: ModalDirective;
-  @ViewChild('passChanged') passChanged: ModalDirective;
-  @ViewChild('customerInventoryBulk') customerInventoryBulk: ModalDirective;
-  @ViewChild('adsearchResult') adsearchResult: ModalDirective
+  @ViewChild('menu', { static: false }) menu: ModalDirective;
+  @ViewChild('changePass', { static: false }) changePass: ModalDirective;
+  @ViewChild('passChanged', { static: false }) passChanged: ModalDirective;
+  @ViewChild('customerInventoryBulk', { static: false }) customerInventoryBulk: ModalDirective;
+  @ViewChild('adsearchResult', { static: false }) adsearchResult: ModalDirective
   numberOfNotification: number = 0;
   loginData: any;
   interval;
@@ -240,17 +240,28 @@ export class LayoutComponent implements OnInit, OnDestroy {
   getMasterTab() {
     let nav = [];
     let item = JSON.parse(localStorage.getItem('login')).nav;
+    // Name mapping: rename DCT → Telecom, ESS → EV Vehicle
+    const nameMap = {
+      'DCT': 'Telecom',
+      'ESS': 'EV Vehicle'
+    };
     for (let i = 0; i < item.length; i++) {
       if (item[i].parentName == null) {
         let ch = this.getChilds(item[i].name);
         if (ch.length > 0) {
           item[i].children = ch;
         }
-        nav.push(item[i]);
+        // Apply name mapping for display
+        let navItem = { ...item[i] };
+        if (nameMap[navItem.name]) {
+          navItem.name = nameMap[navItem.name];
+        }
+        nav.push(navItem);
       }
     }
     this.navItems = nav.sort((a, b) => a.orderId - b.orderId);
   }
+
   getChilds(name: string) {
     let nav = [];
     let item = JSON.parse(localStorage.getItem('login')).nav;

@@ -22,7 +22,7 @@ import { ExpenseManagementService } from '../../services/expenses-management.ser
     PopupSuccessModule,
     RouterModule,
     NgSelectModule,
-    BsDatepickerModule.forRoot()
+    BsDatepickerModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   declarations: [CreateAccountOnlyComponent],

@@ -3,15 +3,15 @@ package com.pratikshat.exicom.repository;
 import java.util.List;
 import java.util.Map;
 
-import com.pratikshat.exicom.entity.BtProductReturnOrder;
-import com.pratikshat.exicom.repository.custom.BtProductReturnOrderRepositoryCustom;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import com.pratikshat.exicom.entity.BtProductReturnOrder;
+import com.pratikshat.exicom.repository.custom.BtProductReturnOrderRepositoryCustom;
 
 @Repository
 public interface BtProductReturnOrderRepository extends JpaRepository<BtProductReturnOrder,Long>,BtProductReturnOrderRepositoryCustom {
@@ -702,7 +702,7 @@ public interface BtProductReturnOrderRepository extends JpaRepository<BtProductR
 	+" JOIN employee_details cremp ON cremp.email_id=ro.`created_by_email_id` "
 	+" JOIN employee_details lsemp ON lsemp.email_id=ro.`last_modified_by_email_id` "
 	+" JOIN employee_details oemp ON oemp.email_id=ro.`owner_email_id` where (dloc.location_id in :locationIds or sloc.location_id in :locationIds) and (ro.manual_id like :serchkey or ro.return_order_status like :serchkey or ro.ship_to_name like :serchkey or ro.shipping_mode like :serchkey or ro.tracking_number like :serchkey or sloc.location_name like :serchkey or dloc.location_name like :serchkey)")
-    public Page<Map<String,Object>> getSerachForList(@Param("serchkey")String searchkey,List<Long>locationIds,Pageable page);
+    public Page<Map<String,Object>> getSerachForList(@Param("serchkey")String searchkey,@Param("locationIds") List<Long>locationIds,Pageable page);
 
 	@Query(value="SELECT "
 	+" ro.`id` AS id, "
@@ -749,7 +749,7 @@ public interface BtProductReturnOrderRepository extends JpaRepository<BtProductR
 	+" JOIN employee_details cremp ON cremp.email_id=ro.`created_by_email_id` "
 	+" JOIN employee_details lsemp ON lsemp.email_id=ro.`last_modified_by_email_id` "
 	+" JOIN employee_details oemp ON oemp.email_id=ro.`owner_email_id` where (dloc.location_id in :locationIds or sloc.location_id in :locationIds) and (ro.manual_id like :serchkey or ro.return_order_status like :serchkey or ro.ship_to_name like :serchkey or ro.shipping_mode like :serchkey or ro.tracking_number like :serchkey or sloc.location_name like :serchkey or dloc.location_name like :serchkey)")
-    public List<Map<String,Object>> getSerachForList(@Param("serchkey")String searchkey,List<Long>locationIds);
+    public List<Map<String,Object>> getSerachForList(@Param("serchkey")String searchkey, @Param("locationIds") List<Long>locationIds);
 
 
 }

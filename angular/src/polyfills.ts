@@ -68,10 +68,3 @@ import 'zone.js';  // Included with Angular CLI.
 /***************************************************************************************************
  * APPLICATION IMPORTS
  */
-
-
-declare global {
-  interface Navigator {
-    msSaveOrOpenBlob?: (blob: any, defaultName?: string) => boolean;
-  }
-}

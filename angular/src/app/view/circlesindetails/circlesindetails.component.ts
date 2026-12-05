@@ -13,8 +13,8 @@ import { Loginservices } from '../../services/login.services';
 })
 export class CirclesindetailsComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createCircleModel') createCircleModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createCircleModel', { static: false }) createCircleModel: ModalDirective;
 
   circleName: string;
   circle: CirclesResponse = new CirclesResponse();

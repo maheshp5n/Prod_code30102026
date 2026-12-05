@@ -37,7 +37,7 @@ import { PreRegCaseService } from '../../services/preregcaseservice.services';
     CreateSiteModule,
     NgxSpinnerModule,
     CreatecaseModule,
-    PopoverModule.forRoot(),
+    PopoverModule,
     ActionhistoryModule
 
   ],

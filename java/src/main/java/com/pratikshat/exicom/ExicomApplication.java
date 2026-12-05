@@ -2,6 +2,8 @@ package com.pratikshat.exicom;
 
 
 
+import java.util.Collections;
+
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.boot.CommandLineRunner;
@@ -21,19 +23,14 @@ import org.springframework.web.socket.config.annotation.EnableWebSocket;
 import com.pratikshat.exicom.entity.EmployeeDetails;
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.entity.LoginUserRoles;
-
 import com.pratikshat.exicom.repository.AccountsOwnerDetailsRepository;
-
 import com.pratikshat.exicom.repository.LoginUserRepository;
-
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 @ServletComponentScan
 @SpringBootApplication
 @EnableCaching
 @EnableWebSocket
 @EnableScheduling
-@EnableSwagger2
 public class ExicomApplication extends SpringBootServletInitializer  implements CommandLineRunner {
 
 	@Autowired
@@ -52,13 +49,15 @@ public class ExicomApplication extends SpringBootServletInitializer  implements 
 	public static void main(String[] args) {
 		//SpringApplication.run(ExicomApplication.class, args);
 		SpringApplication exicomApp=new SpringApplication(ExicomApplication.class);
+		exicomApp.setDefaultProperties(Collections.singletonMap("server.error.include-message", "always"));
 		exicomApp.addListeners(new ApplicationPidFileWriter("pid"));
 		exicomApp.run(args);
 	}
 	
 	@Override
 	protected SpringApplicationBuilder configure(SpringApplicationBuilder builder) {
-		return builder.sources(ExicomApplication.class);
+		return builder.sources(ExicomApplication.class)
+				.properties(Collections.singletonMap("server.error.include-message", "always"));
 	}
 	
 	@Override

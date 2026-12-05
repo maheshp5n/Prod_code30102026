@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CreateNewServiceAppointmentsComponent } from './create-new-service-appointments.component';
 import { ModalModule } from 'ngx-bootstrap/modal';
-import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { BsDatepickerModule, DatepickerModule } from 'ngx-bootstrap/datepicker';
 import { PopoverModule } from 'ngx-bootstrap/popover';
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 import { Loginservices } from '../../services/login.services';
@@ -25,11 +25,12 @@ import { NgSelectModule } from '@ng-select/ng-select';
     FormsModule,
     ReactiveFormsModule,
     ModalModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
+    DatepickerModule,
     //DatetimePopupModule.forRoot(),
-    TimepickerModule.forRoot(),
-    PopoverModule.forRoot(),
+    TimepickerModule,
+    PopoverModule,
     CreateNewServiceApppointmentRouting,
     NgxSpinnerModule,
     CreateaccountModule,

@@ -11,7 +11,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.pratikshat.exicom.entity.BtSchUseOnlyDetails;
-//import com.pratikshat.exicom.model.response.BtSchOnlyResponse;
 import com.pratikshat.exicom.model.response.BtSchOnlyResponseCopy;
 
 @Repository

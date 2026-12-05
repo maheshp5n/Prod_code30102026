@@ -22,8 +22,8 @@ import { BtCreateAssetModule } from '../../batDirectiveView/bt-createasset/bt-cr
     BsDropdownModule,
     NgxSpinnerModule,
     ReactiveFormsModule,
-    BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    BsDatepickerModule,
+    TimepickerModule,
     OrderModule,
     BtCreateAssetModule
    

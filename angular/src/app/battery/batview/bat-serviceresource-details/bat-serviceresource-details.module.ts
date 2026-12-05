@@ -25,7 +25,7 @@ import { BtCreateNewServiceAppointmentsModule } from '../../batDirectiveView/bt-
     BatServiceresourceDetailsRouting,
     FormsModule,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     BtCreateserviceresourceModule,
     BsDropdownModule,
     RouterModule,

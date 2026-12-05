@@ -179,7 +179,7 @@
         <div class="row">
             <div class="col-sm-4" style="text-align:left">
        
-                Showing Page {{circleList.number+1}} &nbsp;of&nbsp;{{circleList.totalPages}}&nbsp;Total Count={{circleList.totalElements}}
+                Showing Page {{circleList?.number != null ? circleList.number + 1 : 0}} &nbsp;of&nbsp;{{circleList?.totalPages || 0}}&nbsp;Total Count={{circleList?.totalElements || 0}}
                </div>
                <div class="col-sm-4">
                 <div style="text-align: center" *ngIf="!(circleList.first && circleList.last) ">
@@ -190,7 +190,7 @@
                               </a>
                               <a [routerLink]="['/circles']" [routerLinkActive]="['active']" class="previous round btn-sm"
                                   [queryParams]="{sqId:dropdownSelected.sqId,name:dropdownSelected.name,filtreparam:dropdownSelected.filtreparam,sortname:dropdownSelected.sortname,sortorder:dropdownSelected.sortorder,page:circleList.number,size:dropdownSelected.size}">
-                                  {{circleList.number+1}}
+                                  {{circleList?.number != null ? circleList.number + 1 : 0}}
                               </a>
                               <a [routerLink]="['/circles']" [routerLinkActive]="['active']" class="previous round btn-sm"
                                   *ngIf="!circleList.last"

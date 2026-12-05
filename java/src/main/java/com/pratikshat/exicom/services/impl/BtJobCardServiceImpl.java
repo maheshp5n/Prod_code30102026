@@ -7,6 +7,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.pratikshat.exicom.config.MiscellaneousUtils;
 import com.pratikshat.exicom.entity.BtCustomerInventoryIn;
 import com.pratikshat.exicom.entity.BtJobCard;
@@ -37,16 +46,6 @@ import com.pratikshat.exicom.repository.BtServiceOrderRepository;
 import com.pratikshat.exicom.repository.ServiceRecourseRepository;
 import com.pratikshat.exicom.repository.UserProfileRepository;
 import com.pratikshat.exicom.services.BtJobCardService;
-
-import org.bouncycastle.asn1.ocsp.Request;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class BtJobCardServiceImpl implements BtJobCardService {

@@ -17,7 +17,7 @@ export class TemplateconfComponent implements OnInit {
     templateType:'MAIL',
     body:''
   };
-  @ViewChild('newtemplatewindow')newtemplatewindow:ModalDirective;
+  @ViewChild('newtemplatewindow',{static:false})newtemplatewindow:ModalDirective;
   constructor(private _sysservice:Sysconfigparamservice,private _ngx:NgxSpinnerService) { }
 
   ngOnInit() {

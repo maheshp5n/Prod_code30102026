@@ -19,8 +19,8 @@ ngClassDetails: string = 'active';
   req: SSARequest = new SSARequest()
   res: SSAResponse = new SSAResponse()
   ssares: SSAResponse = new SSAResponse()
-  @ViewChild('createSSAModel') createSSAModel: ModalDirective
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createSSAModel',{static:false}) createSSAModel: ModalDirective
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
   private cityName: string
   sapId: string = '';
   message: string;

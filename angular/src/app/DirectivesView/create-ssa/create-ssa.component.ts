@@ -28,7 +28,7 @@ heading:string;
  faPlus: string = "btn btn-primary fa fa-plus";
   popupNgClass: string = 'alert alert-danger center center-block';
   // @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
-  @ViewChild('createCircleModel') createCircleModel: ModalDirective;
+  @ViewChild('createCircleModel', { static: false }) createCircleModel: ModalDirective;
   @Input()
   set isEditMode(isEditMode: boolean) {
     this._isEditMode = isEditMode;

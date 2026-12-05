@@ -1,1 +1,825 @@
-// Here you can add other styles
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+html,
+body,
+.app {
+  background: #eef3fb !important;
+  color: #1f2937 !important;
+  font-family: 'Inter', sans-serif !important;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.card-title,
+.text-value {
+  font-family: 'Poppins', sans-serif !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.text-muted {
+  color: #94a3b8 !important;
+}
+
+/* 2. Glassmorphism Application Layout */
+.app-body {
+  margin-top: 55px !important;
+}
+
+.card-body {
+  padding: 1.5rem;
+  background: transparent !important;
+  /* Overrides inline white backgrounds */
+}
+
+/* Floating Sidebar */
+.sidebar {
+  background: #0f172a !important;
+  /* Solid dark slate */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right: none !important;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05) !important;
+  z-index: 1020 !important;
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  margin: 8px 16px !important;
+  border-radius: 12px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    transform: translateX(5px) !important;
+    color: #fff !important;
+  }
+
+  &.active {
+    background: rgba(79, 70, 229, 0.2) !important;
+    border-left: 4px solid #818cf8 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+}
+
+.sidebar .nav-title {
+  color: #818cf8 !important;
+  letter-spacing: 2px !important;
+  font-weight: 700 !important;
+  opacity: 0.8;
+}
+
+/* Floating Header */
+.app-header {
+  background: #ffffff !important;
+  /* Solid white */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  z-index: 1030 !important;
+}
+
+.app-header .navbar-toggler,
+.app-header .nav-link {
+  color: #475569 !important;
+  /* Dark slate for icons on white background */
+}
+
+/* 3. Main Area & Breadcrumbs */
+.main {
+  background: transparent !important;
+}
+
+.breadcrumb {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid #d8e2f0 !important;
+  border-radius: 12px !important;
+  margin: 20px 24px 0 24px !important;
+  padding: 12px 20px !important;
+}
+
+.breadcrumb-item,
+.breadcrumb-item a,
+.breadcrumb-item.active {
+  color: #1e293b !important;
+}
+
+.breadcrumb-item+.breadcrumb-item::before {
+  color: #64748b !important;
+}
+
+/* 4. Ultra-Modern Glass Cards */
+.card,
+.brand-card {
+  background: rgba(30, 41, 59, 0.4) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease !important;
+  overflow: hidden !important;
+  margin-bottom: 24px !important;
+  color: #f8fafc !important;
+
+  &:hover {
+    transform: translateY(-5px) scale(1.01) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+.card-header,
+.brand-card-header {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+.card-footer {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Override utility colors for cards to make them glassy gradients */
+.bg-primary, .bg-info, .bg-warning, .bg-danger,
+
+.bg-success {
+  background: rgba(255, 255, 255, 0.05) !important;
+  position: relative;
+  z-index: 1;
+}
+
+.bg-primary::before,
+.bg-info::before,
+.bg-warning::before,
+.bg-danger::before,
+.bg-success::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.bg-primary::before {
+  background: linear-gradient(135deg, #4f46e5, #818cf8);
+}
+
+.bg-info::before {
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+}
+
+.bg-warning::before {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+
+.bg-danger::before {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+}
+
+.bg-success::before {
+  background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+/* 5. Buttons and Inputs */
+.btn {
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  color: white !important;
+  border: none !important;
+
+  &:hover {
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.5) !important;
+    transform: translateY(-2px) !important;
+  }
+}
+
+.btn-transparent {
+  color: white !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: #0f172a !important;
+  border-radius: 12px !important;
+  padding: 0.75rem 1.25rem !important;
+  min-height: 42px;
+  line-height: 1.35 !important;
+
+  &::placeholder {
+    color: #64748b !important;
+  }
+
+  &:focus {
+    background: #ffffff !important;
+    border-color: #818cf8 !important;
+    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2) !important;
+    color: #0f172a !important;
+  }
+}
+
+select.form-control:not([multiple]):not([size]),
+select.form-control[size="1"] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  height: 42px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+select.form-control option {
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+.dropdown-menu {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.dropdown-item,
+.dropdown-menu a,
+.dropdown-menu li {
+  color: #1f2937 !important;
+}
+
+.dropdown-item:hover,
+.dropdown-menu a:hover {
+  background-color: #e0f2fe !important;
+  color: #0f172a !important;
+}
+
+.card .table-card-title,
+app-dashboardreport .table-card-title {
+  color: #f8fafc !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Dashboard specific fixes for dark theme */
+.callout small {
+  color: #cbd5e1 !important;
+}
+
+.progress {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+}
+
+/* Tables */
+table,
+.table {
+  color: #1f2937 !important;
+  width: 100%;
+}
+
+table thead,
+.table thead,
+table thead th,
+.table thead th {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(15, 23, 42, 0.8) !important;
+  color: #fff !important;
+  border-top: none !important;
+}
+
+table thead th *,
+.table thead th * {
+  color: #fff !important;
+}
+
+table td,
+.table td,
+table th,
+.table th {
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  border: 2px solid rgba(15, 23, 42, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+
+.card,
+.card div,
+.card span,
+.card p,
+.card label,
+.card td,
+.card th,
+.card li,
+.card b,
+.card strong,
+.card-body,
+.card-body div,
+.card-body span,
+.card-body p,
+.card-body label,
+.card-body td,
+.card-body th,
+.card-body b,
+.card-body strong,
+.card-body li {
+  color: #111827 !important;
+}
+
+/* Data values in detail tables */
+.card .table tbody td,
+.card .table-sm tbody td,
+.card-body .table tbody td,
+.card-body .table-sm tbody td,
+td.wrappable {
+  color: #111827 !important;
+  font-weight: 500 !important;
+  font-size: 0.93rem !important;
+  background: transparent !important;
+}
+
+/* Table body and rows - ensure transparent backgrounds */
+.card .table tbody,
+.card .table-sm tbody,
+.card .table tbody tr,
+.card .table-sm tbody tr,
+.card .table tbody td,
+.card .table-sm tbody td,
+.card-body .table tbody,
+.card-body .table-sm tbody,
+.card-body .table tbody tr,
+.card-body .table-sm tbody tr {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* The table itself - transparent */
+.card .table,
+.card .table-sm,
+.card-body .table,
+.card-body .table-sm {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Labels (small tags) */
+.card .table td small,
+.card .table-sm td small,
+.card-body .table td small,
+.card-body .table-sm td small,
+.card-body small,
+td.wrappable small {
+  color: #334155 !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important;
+}
+
+/* Section accordion/toggle buttons (Account Info, Billing Info etc.) */
+.card-body button.btn-default,
+.card-body button.btn-block.btn-default,
+button.btn-block.text-left,
+.card-body .btn.btn-sm.btn-default.btn-block {
+      background-color: rgb(1 2 82 / 20%) !important;
+    color: #070329 !important;
+    border: 1px solid rgb(0 7 78 / 35%) !important;
+    border-radius: 8px !important;
+    margin-bottom: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+}
+
+
+/* ----- Related tab card headers - "Contacts (0)", "Sites (0)" etc. ----- */
+.card-header a,
+.card-header td a,
+.card-header table td a {
+  color: #0b5ed7 !important;
+  font-weight: 600 !important;
+}
+
+.card-header td,
+.card-header table td,
+.card-header span,
+.card-header div,
+.card-header strong {
+  color: #1e293b !important;
+}
+
+.card-header small,
+.card-header .text-muted {
+  color: #475569 !important;
+}
+
+/* Keep explicit inline color:black readable dark on light cards */
+[style*="color: black"],
+[style*="color:black"],
+[style*="color: Black"],
+[style*="color:Black"] {
+  color: #111827 !important;
+}
+
+/* Light gray accordion/section buttons */
+[style*="background-color: rgb(243, 242, 242)"],
+[style*="background-color:rgb(243, 242, 242)"],
+[style*="background-color: rgb(243,242,242)"] {
+  background-color: #eef2ff !important;
+  color: #0f172a !important;
+}
+
+/* Override ALL inline light thead backgrounds */
+[style*="background-color:rgb(248, 245, 245)"],
+[style*="background-color: rgb(248, 245, 245)"],
+[style*="background-color:rgb(248,245,245)"] {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+}
+
+[style*="background-color:rgb(248, 245, 245)"] th,
+[style*="background-color: rgb(248, 245, 245)"] th,
+[style*="background-color:rgb(248,245,245)"] th {
+  color: #fff !important;
+}
+
+/* Card body top summary section (Phone, Billing, Owner) */
+.card-body>.row>div>small {
+  color: #0f172a !important;
+}
+
+.card-body>.row>div>div {
+  color: #111827 !important;
+}
+
+/* Links inside cards and tables */
+.card a,
+.card .table a,
+.card-body a,
+.card-body .table a,
+.card .table-sm a,
+.card-body .table-sm a,
+.card-header a {
+  color: #0b5ed7 !important;
+}
+
+/* Detail/Related tab menu */
+.menue a,
+ul.menue a {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.menue a.active,
+.menue a:hover,
+ul.menue a.active,
+ul.menue a:hover {
+  color: #111827 !important;
+}
+
+/* Table cell borders for detail tables */
+.card .table td,
+.card .table-sm td,
+.card .table th,
+.card .table-sm th {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Panel body (used in some detail pages) */
+.panel-body,
+.panel-body td,
+.panel-body th,
+.panel-body a,
+.panel-body span,
+.panel-body div {
+  color: #111827 !important;
+}
+
+/* Horizontal rules inside cards */
+.card hr,
+.card-body hr {
+  border-top-color: #e2e8f0 !important;
+}
+
+/* Angle/chevron icons */
+.card-body .fa-angle-down,
+.card-body .fa-angle-right,
+.card-body i[class*="fa-angle"] {
+  color: #0f172a !important;
+}
+
+/* Pagination links */
+a.previous,
+a.next,
+a.round {
+  color: #818cf8 !important;
+}
+
+/* ============================================================
+   MODAL FIXES - Keep modals with LIGHT background
+   These must come AFTER the card overrides to override them
+   ============================================================ */
+.modal-content {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.modal-content,
+.modal-content .card,
+.modal-content .card-body,
+.modal-content .card-header {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.modal-content .card {
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.modal-content .card-header {
+  background: #f9fafb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Override the global card text rules inside modals */
+.modal-content div,
+.modal-content span,
+.modal-content p,
+.modal-content label,
+.modal-content td,
+.modal-content th,
+.modal-content li,
+.modal-content a,
+.modal-content small,
+.modal-content strong,
+.modal-content h1,
+.modal-content h2,
+.modal-content h3,
+.modal-content h4,
+.modal-content h5,
+.modal-content h6 {
+  color: #1f2937 !important;
+}
+
+.modal-content .table,
+.modal-content .table td,
+.modal-content .table th {
+  color: #1f2937 !important;
+  background: #ffffff !important;
+}
+
+.modal-content .table thead,
+.modal-content .table thead th {
+  background: #f3f4f6 !important;
+  color: #1f2937 !important;
+}
+
+.modal-content .form-control {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.modal-content .btn-primary {
+  color: #ffffff !important;
+}
+
+.modal-content .btn-outline-info {
+  color: #0ea5e9 !important;
+}
+
+.modal-content .close,
+.modal-content .close span {
+  color: #6b7280 !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.modal-footer {
+  border-top: 1px solid #e5e7eb !important;
+}
+
+/* ============================================================
+   DETAIL PAGE READABILITY
+   Applies to all Details/Related pages that use menue tabs,
+   wrappable detail cells, and collapsible section headers.
+   ============================================================ */
+.menue a,
+ul.menue a {
+  color: #475569 !important;
+  cursor: pointer;
+  font-weight: 600 !important;
+}
+
+.menue a.active,
+.menue a:hover,
+ul.menue a.active,
+ul.menue a:hover {
+  color: #111827 !important;
+}
+
+.card-header table td,
+.card-header table td a,
+.card-header table span,
+.card-header table strong {
+  color: #0f172a !important;
+}
+
+.card .table tbody td,
+.card .table-sm tbody td,
+.card-body .table tbody td,
+.card-body .table-sm tbody td,
+.panel-body .table tbody td,
+td.wrappable {
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+.card .table td small,
+.card .table-sm td small,
+.card-body .table td small,
+.card-body .table-sm td small,
+.card-body small,
+.panel-body small,
+td.wrappable small {
+  color: #334155 !important;
+  font-weight: 500 !important;
+}
+
+.card-body>.row>div>small {
+  color: #334155 !important;
+}
+
+.card-body>.row>div>div {
+  color: #111827 !important;
+}
+
+.card a,
+.card .table a,
+.card-body a,
+.card-body .table a,
+.panel-body a {
+  color: #4338ca !important;
+  font-weight: 500;
+}
+
+.card-body button.btn-default,
+.card-body button.btn-block.btn-default,
+button.btn-block.text-left,
+.card-body .btn.btn-sm.btn-default.btn-block {
+  background-color: #eef2ff !important;
+  border: 1px solid #8b96c5 !important;
+  color: #0f172a !important;
+}
+
+.card-body button.btn-default i,
+.card-body button.btn-block.btn-default i,
+button.btn-block.text-left i,
+.card-body button.btn-default em,
+.card-body button.btn-block.btn-default em,
+button.btn-block.text-left em {
+  color: #0f172a !important;
+}
+
+/* Stronger global version of the account detail readability rules.
+   This wins over component-level detail page CSS loaded after global styles. */
+body.app .main .card ul.menue a,
+body.app .main .card .menue > li > a,
+body.app .main [classs="card"] ul.menue a,
+body.app .main [classs="card"] .menue > li > a {
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+
+body.app .main .card ul.menue a.active,
+body.app .main .card ul.menue a:hover,
+body.app .main .card .menue > li > a.active,
+body.app .main .card .menue > li > a:hover,
+body.app .main [classs="card"] ul.menue a.active,
+body.app .main [classs="card"] ul.menue a:hover {
+  color: #111827 !important;
+}
+
+body.app .main .card td.wrappable,
+body.app .main .card .table tbody td.wrappable,
+body.app .main .card .table-sm tbody td.wrappable,
+body.app .main .card .table tbody td,
+body.app .main .card .table-sm tbody td,
+body.app .main .card tbody td,
+body.app .main [classs="card"] tbody td,
+body.app .main .panel-body td,
+body.app .main .panel-body tbody td,
+body.app .main .tab-content tbody td {
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+body.app .main .card td.wrappable small,
+body.app .main .card .table td small,
+body.app .main .card .table-sm td small,
+body.app .main .card .card-body small,
+body.app .main .panel-body small,
+body.app .main .tab-content small {
+  color: #334155 !important;
+  font-weight: 500 !important;
+}
+
+body.app .main .card .card-body > .row > div > div,
+body.app .main .card .card-body > .row > div > span,
+body.app .main .card .card-body > .row > div > b,
+body.app .main .card .card-body > .row > div > strong,
+body.app .main .card .card-body span,
+body.app .main .card .card-body b,
+body.app .main .card .card-body strong,
+body.app .main .card .card-header table td,
+body.app .main .card .card-header table span,
+body.app .main .card .card-header table strong,
+body.app .main .panel-body div,
+body.app .main .panel-body span,
+body.app .main .panel-body b,
+body.app .main .panel-body strong,
+body.app .main .panel-body label {
+  color: #111827 !important;
+}
+
+body.app .main .card a,
+body.app .main .card .table a,
+body.app .main .card .card-body a,
+body.app .main .panel-body a,
+body.app .main .tab-content a {
+  color: #0b5ed7 !important;
+  font-weight: 500;
+}
+
+body.app .main .card .card-body button.btn-default,
+body.app .main .card .card-body button.btn-block.btn-default,
+body.app .main .card button.btn-block.text-left,
+body.app .main .card .card-body .btn.btn-sm.btn-default.btn-block {
+  background-color: #eef2ff !important;
+  border: 1px solid #8b96c5 !important;
+  color: #0f172a !important;
+}
+
+body.app .main .card .card-body button.btn-default i,
+body.app .main .card .card-body button.btn-block.btn-default i,
+body.app .main .card button.btn-block.text-left i,
+body.app .main .card .card-body button.btn-default em,
+body.app .main .card .card-body button.btn-block.btn-default em,
+body.app .main .card button.btn-block.text-left em {
+  color: #0f172a !important;
+}

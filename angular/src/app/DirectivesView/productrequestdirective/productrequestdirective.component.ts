@@ -14,7 +14,7 @@ import { DatepickerDateCustomClasses } from 'ngx-bootstrap/datepicker/models';
 export class ProductrequestdirectiveComponent implements OnInit {
   _location: LocationResponse = new LocationResponse();
   dateCustomClasses: DatepickerDateCustomClasses[];
-  today = new Date();
+  today = new Date(new Date().setHours(0, 0, 0, 0));
   @Input()
   public set loc(location: LocationResponse) {
     if (location) {
@@ -36,7 +36,7 @@ export class ProductrequestdirectiveComponent implements OnInit {
   @Output()
   onSave: EventEmitter<LPRequest> = new EventEmitter();
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
   public get loc() {
     return this._location;
   }

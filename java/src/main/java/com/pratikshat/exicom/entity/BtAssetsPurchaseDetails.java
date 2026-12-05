@@ -1,9 +1,10 @@
 package com.pratikshat.exicom.entity;
 
-import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import javax.persistence.*;
+import com.pratikshat.exicom.interceptor.ObjectAuditListener;
+
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.util.Date;

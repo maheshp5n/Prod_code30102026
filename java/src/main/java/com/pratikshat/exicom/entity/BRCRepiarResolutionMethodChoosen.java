@@ -2,16 +2,16 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepiarResolutionMethodChoosen implements java.io.Serializable,OldPresist<BRCRepiarResolutionMethodChoosen>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	BRCRepairInventoryReceiveRepairItem repariItem;
 	
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	BRCRepiarResolutionMethod resolutionMethods;
 	
 	public BRCRepiarResolutionMethodChoosen() {}
@@ -56,9 +56,9 @@ public class BRCRepiarResolutionMethodChoosen implements java.io.Serializable,Ol
 	}
 	
 
-	@javax.persistence.Transient transient BRCRepiarResolutionMethodChoosen old;
+	@jakarta.persistence.Transient transient BRCRepiarResolutionMethodChoosen old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepiarResolutionMethodChoosen)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

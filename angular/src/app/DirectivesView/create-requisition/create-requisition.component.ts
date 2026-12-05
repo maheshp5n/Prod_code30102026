@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, Input, Output, EventEmitter } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap/modal';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { AssetsResponse, AssetsRequest, RequisitionStatus, RequisitionProductType, RequisitionApprovalStatus, ProductsForList, RequisitionResponse, RequisitionRequest, Product, RequisitionProductDetailsResponse, RequisitionProductDetailsRequest, WarehouseForList, WarehousedetailsResponse, WarehousedetailsRequest } from '../../services/model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Loginservices } from '../../services/login.services';
@@ -14,10 +14,10 @@ import { AssetsService } from '../../services/assets.services';
 })
 export class CreateRequisitionComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('addProductListModel') addProductListModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
-  @ViewChild('createWarehouseModel') createWarehouseModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('addProductListModel', { static: false }) addProductListModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
+  @ViewChild('createWarehouseModel', { static: false }) createWarehouseModel: ModalDirective;
 
 
   _isEditMode: boolean
@@ -365,12 +365,12 @@ export class CreateRequisitionComponent implements OnInit {
   onProductCreated($event: Product) {
     this.productsForList.productPartCode = $event.partCode;
     this.productsForList.productDescription = $event.productDescription;
-    this._productList.unshift(this.productsForList);
+    this._productList = [this.productsForList, ...(this._productList || [])];
   }
   onWarehouseCreated($event: WarehousedetailsRequest) {
     this.warehouseForList.warehouseId = $event.warehouseId;
     this.warehouseForList.warehouseName = $event.warehouseName;
-    this.warehouseList.unshift(this.warehouseForList);
+    this.warehouseList = [this.warehouseForList, ...(this.warehouseList || [])];
   }
 
   popupClose() {

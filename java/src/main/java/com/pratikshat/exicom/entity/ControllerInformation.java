@@ -2,11 +2,11 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ControllerInformation implements java.io.Serializable,OldPresist<ControllerInformation>{
 	@Id
 	String controllerObjectName;
@@ -59,9 +59,9 @@ public class ControllerInformation implements java.io.Serializable,OldPresist<Co
 	}
 	
 
-	@javax.persistence.Transient transient ControllerInformation old;
+	@jakarta.persistence.Transient transient ControllerInformation old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ControllerInformation)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

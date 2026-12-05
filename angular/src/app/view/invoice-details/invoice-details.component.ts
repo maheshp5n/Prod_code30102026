@@ -10,7 +10,7 @@ import { vendorInvoiceResponse, VendorCommRequest, ToBeApprovedHistoryResponse, 
 import { ApprovalHistoryService } from '../../services/approvalHistory.service';
 import * as fileSaver from 'file-saver';
 import { WCCService } from '../../services/wcc.services';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 @Component({
   selector: 'app-invoice-details',
@@ -22,11 +22,11 @@ export class InvoiceDetailsComponent implements OnInit {
   ngClassDetails: string = 'active';
   ngClassReleated: string = '';
   vDetails: boolean = true;
-  @ViewChild('createInvoiceModel') createInvoiceModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('commercialModel') commercialModel: ModalDirective;
-  @ViewChild('SAPUpdateModel') SAPUpdateModel: ModalDirective;
-  @ViewChild('choosenFilesShow') choosenFilesShow: ModalDirective;
+  @ViewChild('createInvoiceModel', { static: false }) createInvoiceModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('commercialModel', { static: false }) commercialModel: ModalDirective;
+  @ViewChild('SAPUpdateModel', { static: false }) SAPUpdateModel: ModalDirective;
+  @ViewChild('choosenFilesShow', { static: false }) choosenFilesShow: ModalDirective;
   modelOpen = {
     invoiceModal: false,
     grnModal: false,
@@ -46,7 +46,7 @@ export class InvoiceDetailsComponent implements OnInit {
   last: boolean;
   edit: boolean = false;
   isModelOpen: boolean;
-  uploadForm: UntypedFormGroup;
+  uploadForm: FormGroup;
   // CREATE_ACCOUNT_HEADING: string = 'Create SSA';
   EDIT_ACCOUNT_HEADING: string = 'Edit Invoice';
   venInvoiceId: number;
@@ -81,7 +81,7 @@ export class InvoiceDetailsComponent implements OnInit {
   serviceappointmentList: Array<any> = [];
   actionHistoryObjectAndId: ActionHistoryObjectAndId = new ActionHistoryObjectAndId();
   
-  constructor(private formBuilder: UntypedFormBuilder,
+  constructor(private formBuilder: FormBuilder,
     private spinner: NgxSpinnerService,
     private _activatedRoute: ActivatedRoute,
     private loginservice: Loginservices,

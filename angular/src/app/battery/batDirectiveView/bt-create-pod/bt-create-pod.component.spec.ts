@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BtCreatePodComponent } from './bt-create-pod.component';
 
@@ -6,7 +6,7 @@ describe('BtCreatePodComponent', () => {
   let component: BtCreatePodComponent;
   let fixture: ComponentFixture<BtCreatePodComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BtCreatePodComponent ]
     })

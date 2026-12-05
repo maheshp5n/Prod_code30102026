@@ -12,10 +12,10 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./quete-template-tand-cdetails.component.scss']
 })
 export class QueteTemplateTandCDetailsComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('quotePDFTemplateModel') quotePDFTemplateModel: ModalDirective;
-  @ViewChild('submitApprovelModel') submitApprovelModel:ModalDirective
- @ViewChild('workOrderForQuoteModel') workOrderForQuoteModel:ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('quotePDFTemplateModel', { static: false }) quotePDFTemplateModel: ModalDirective;
+  @ViewChild('submitApprovelModel',{static:false}) submitApprovelModel:ModalDirective
+ @ViewChild('workOrderForQuoteModel',{static:false}) workOrderForQuoteModel:ModalDirective;
   public message: string = '';
   ngClassDetails: string = 'active';
   ngClassReleated: string = '';

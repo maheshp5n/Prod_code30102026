@@ -3,14 +3,14 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class CityDetails implements java.io.Serializable,OldPresist<CityDetails>{
 	@Id
 	String cityName;
@@ -147,9 +147,9 @@ public class CityDetails implements java.io.Serializable,OldPresist<CityDetails>
 	
 	
 
-	@javax.persistence.Transient transient CityDetails old;
+	@jakarta.persistence.Transient transient CityDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(CityDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

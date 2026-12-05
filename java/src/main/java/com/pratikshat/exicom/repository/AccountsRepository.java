@@ -1,6 +1,7 @@
 package com.pratikshat.exicom.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -73,4 +74,7 @@ public interface AccountsRepository extends JpaRepository<Accounts, String>,Acco
 	@Query("select new com.pratikshat.exicom.model.request.Contacts(ct) from ContactDetails ct left join ct.businessDomain bd where ct.account.sapCustomerNumber=:sapNumber AND ((ct.firstName like :conta or ct.middleName like :conta)  OR (ct.lastName like :conta or ct.mobile like :conta)) AND (bd.businessDomainId=1 or bd.businessDomainId=3)")
 	Page<Contacts> getBtAccountsContacts(@Param("sapNumber")String sapNumber,@Param("conta")String conta,Pageable page);	
 
+	
+	Optional<Accounts> findByName(String name);
+	
 }

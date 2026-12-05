@@ -37,7 +37,7 @@ export class BatLodgingdetailsComponent implements OnInit {
   _cFlag: string;
 
   // @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
-  @ViewChild('createLodgingModel') createLodgingModel: ModalDirective;
+  @ViewChild('createLodgingModel', { static: false }) createLodgingModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',

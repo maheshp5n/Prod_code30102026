@@ -19,8 +19,8 @@ import { BtwarehouseService } from '../../bat_services/btwarehouse.service';
 })
 export class BatWarehouseComponent implements OnInit {
 
-  @ViewChild('creatLocation') creatLocation: ModalDirective;
-  @ViewChild('changeOwner') changeOwner: ModalDirective;
+  @ViewChild('creatLocation', { static: false }) creatLocation: ModalDirective;
+  @ViewChild('changeOwner', { static: false }) changeOwner: ModalDirective;
   isModelOpen = false;
   lcres: LocationResponse = new LocationResponse();
   lcreq: LocationRequest = new LocationRequest();

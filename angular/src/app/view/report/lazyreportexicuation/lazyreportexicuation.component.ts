@@ -18,9 +18,9 @@ export class LazyreportexicuationComponent implements OnInit {
 
   }
 
-  @ViewChild('reportsWindows') reportsWindows: ModalDirective;
-  @ViewChild('reportTable') reportTable: ElementRef;
-  @ViewChild('reportParam') reportParam: ModalDirective;
+  @ViewChild('reportsWindows', { static: false }) reportsWindows: ModalDirective;
+  @ViewChild('reportTable', { static: false }) reportTable: ElementRef;
+  @ViewChild('reportParam', { static: false }) reportParam: ModalDirective;
 
   reports = [];
   params = [];

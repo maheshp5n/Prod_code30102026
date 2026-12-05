@@ -34,8 +34,8 @@ export class LodgingdetailsComponent implements OnInit {
   isLodgingOpen: boolean;
   _cFlag: string;
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createLodgingModel') createLodgingModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createLodgingModel', { static: false }) createLodgingModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',

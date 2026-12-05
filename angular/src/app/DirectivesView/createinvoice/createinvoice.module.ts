@@ -18,8 +18,8 @@ import { CommercialService } from '../../services/commercial.services';
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    RouterModule,NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,
 
   ],
   declarations: [CreateinvoiceComponent],

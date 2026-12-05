@@ -493,7 +493,7 @@ public interface BtProductTransferRepository
 			+ "	JOIN employee_details oemp ON oemp.email_id=trn.`owner_email_id` "
 			+ "JOIN `location` sloc ON sloc.location_id=trn.`source_location_location_id`   \r\n"
 			+ " JOIN location dloc ON dloc.location_id=trn.`destination_location_location_id` where trn.id=:productTransferId", nativeQuery = true)
-	public Map<String, Object> getById(@Param("productTransferId") Long productTransferId);
+	public Map<String, Object> fetchDetailsById(@Param("productTransferId") Long productTransferId);
 
 	@Query(value = "SELECT  \r\n" + "trn.`id` AS productTrnsferId,   \r\n"
 			+ "trn.`created_date` AS productTransferCreatedDate,  \r\n"

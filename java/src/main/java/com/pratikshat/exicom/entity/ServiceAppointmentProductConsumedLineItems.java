@@ -1,14 +1,14 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.FetchType;
+import jakarta.persistence.FetchType;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ServiceAppointmentProductConsumedLineItems implements java.io.Serializable,OldPresist<ServiceAppointmentProductConsumedLineItems>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long id;
-	@javax.persistence.ManyToOne(fetch=FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=FetchType.LAZY)
 	ServiceAppoinmentProductConsumed productConsumed;
 	String consumedLineItemSerialNumber;
 	String replacedLineItemSerialNumber;
@@ -108,9 +108,9 @@ public class ServiceAppointmentProductConsumedLineItems implements java.io.Seria
 
 
 
-	@javax.persistence.Transient transient ServiceAppointmentProductConsumedLineItems old;
+	@jakarta.persistence.Transient transient ServiceAppointmentProductConsumedLineItems old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ServiceAppointmentProductConsumedLineItems)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

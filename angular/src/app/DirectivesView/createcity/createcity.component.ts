@@ -23,7 +23,7 @@ export class CreatecityComponent implements OnInit {
   tabledata: Array<CityCatagory> = [];
   cityNameTamp:string;
   popupNgClass: string = 'alert alert-danger center center-block';
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
   @Input()
   set isEditMode(isEditMode: boolean) {
     this._isEditMode = isEditMode;

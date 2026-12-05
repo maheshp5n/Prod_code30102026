@@ -22,7 +22,7 @@ import { PagefilterService } from '../../../services/pagefilterservice';
     BsDropdownModule,
     NgxSpinnerModule,
     // ContactcreateModule,
-    BsDatepickerModule.forRoot()
+    BsDatepickerModule
   ],
   providers: [Loginservices, NgxSpinnerService,DatePipe,PagefilterService]
   

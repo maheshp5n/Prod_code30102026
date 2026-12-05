@@ -4,10 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
-import com.nimbusds.oauth2.sdk.Request;
 import com.pratikshat.exicom.config.MiscellaneousUtils;
 import com.pratikshat.exicom.entity.BtJobCardQc;
 import com.pratikshat.exicom.entity.LoginUser;

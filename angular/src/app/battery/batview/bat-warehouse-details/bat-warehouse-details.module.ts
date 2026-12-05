@@ -39,7 +39,7 @@ import { BtCreateProductReturnModule } from '../../batDirectiveView/bt-create-pr
     AlertModule,
     ProductreturnorderdirectiveModule,
     BtActionhistoryModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
     BtCreateProductReturnModule
   ],
   providers:[BtMslrequestService,NgxSpinnerService,BtwarehouseService,Loginservices,DatePipe]

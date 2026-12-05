@@ -1,7 +1,8 @@
 .table-card{
-    background-color: #f7f7f7;
+    background-color: #ffffff;
     height: 350px;
     padding: 10px 10px;
+    border-radius: 4px;
 }
 .table-card thead{
     background-color: #4d5f76;
@@ -12,20 +13,32 @@
 }
 .table-card tbody{
     font-family: RobotoCondensed;
-    color: #2f353a;
+    color: #1f2937;
     font-size: 12px;
     font-weight: 400;
 }
 .table-card tfoot{
     font-family: RobotoCondensed;
-    color: #000000;
+    color: #111827;
     font-size: 14px;
     font-weight: 700;
 
 }
 .table-card-title{
     font-family: RobotoCondensed;
-    color: #2f353a;
+    color: #f8fafc;
     font-size: 18px;
-    font-weight: 400;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.table-card .table,
+.table-card .table td,
+.table-card .table th {
+    color: #1f2937 !important;
+}
+
+.table-card thead th {
+    color: #ffffff !important;
 }

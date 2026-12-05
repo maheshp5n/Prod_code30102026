@@ -20,7 +20,7 @@ import { Loginservices } from '../../services/login.services';
     WorkorderRouting,
     FormsModule,
     BsDropdownModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateNewWorkOrderModule,
     NgxSpinnerModule,
     OrderModule

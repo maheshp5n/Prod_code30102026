@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BatMslrequestComponent } from './bat-mslrequest.component';
 
@@ -6,7 +6,7 @@ describe('BatMslrequestComponent', () => {
   let component: BatMslrequestComponent;
   let fixture: ComponentFixture<BatMslrequestComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ BatMslrequestComponent ]
     })

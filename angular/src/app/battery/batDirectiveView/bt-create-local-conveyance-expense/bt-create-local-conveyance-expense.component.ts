@@ -102,11 +102,11 @@ get BodamntToDisbursed():number{
   // Tour ends
   // @ViewChild('popupSuccessModel', { static: false })
   // popupSuccessModel: ModalDirective;
-  @ViewChild('createContactModel')
+  @ViewChild('createContactModel', { static: false })
   createContactModel: ModalDirective;
-  @ViewChild('timedisplay')
+  @ViewChild('timedisplay', { static: false })
   timedisplay: ModalDirective;
-  @ViewChild('borloddtailModel')
+  @ViewChild('borloddtailModel',{static:false})
   borloddtailModel:ModalDirective;
 
   public _isEditMode: boolean = false;

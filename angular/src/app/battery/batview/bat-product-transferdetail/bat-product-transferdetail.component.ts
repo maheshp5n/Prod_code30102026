@@ -21,10 +21,10 @@ export class BatProductTransferdetailComponent implements OnInit {
   logedInUser;
   btProductTransferDetails: BtProductTransferResponse = new BtProductTransferResponse();
 
-  @ViewChild('transferRecieve')
+  @ViewChild('transferRecieve', { static: false })
   transferRecieve: ModalDirective;
 
-  @ViewChild('ewayBillModal')
+  @ViewChild('ewayBillModal', { static: false })
   ewayBillModal!: ModalDirective;
 
   modalView = false;

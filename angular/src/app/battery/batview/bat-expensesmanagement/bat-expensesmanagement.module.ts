@@ -29,7 +29,7 @@ import { BtexpensemanagementService } from '../../bat_services/btexpensemanageme
     NgxSpinnerModule,
     PopupSuccessModule,
     BtCreateexpensesManagementModule,
-    TourdetailsModule,ExpenseDeleteModule, BsDatepickerModule.forRoot()
+    TourdetailsModule,ExpenseDeleteModule, BsDatepickerModule
    
   ],
   declarations: [BatExpensesmanagementComponent, SearchfiltPipe],

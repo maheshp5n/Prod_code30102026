@@ -2,15 +2,15 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class ExpenseManagementExpenseType implements java.io.Serializable,OldPresist<ExpenseManagementExpenseType>{
 
 	@Id
@@ -54,9 +54,9 @@ public class ExpenseManagementExpenseType implements java.io.Serializable,OldPre
 	
 	
 
-	@javax.persistence.Transient transient ExpenseManagementExpenseType old;
+	@jakarta.persistence.Transient transient ExpenseManagementExpenseType old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(ExpenseManagementExpenseType)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

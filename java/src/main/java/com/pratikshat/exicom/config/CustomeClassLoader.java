@@ -5,7 +5,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -30,9 +30,13 @@ public class CustomeClassLoader {
 		return this.clsLoader.loadClass(className);
 	}
 	public <T> T loadClass(String className) throws ClassNotFoundException, InstantiationException, IllegalAccessException {
-		
-		return (T)this.clsLoader.loadClass(className).newInstance();
-		
+		try {
+			return (T)this.clsLoader.loadClass(className).getDeclaredConstructor().newInstance();
+		} catch (NoSuchMethodException | java.lang.reflect.InvocationTargetException e) {
+			InstantiationException ie = new InstantiationException(e.getMessage());
+			ie.initCause(e);
+			throw ie;
+		}
 	}
 
 	public void reload(){

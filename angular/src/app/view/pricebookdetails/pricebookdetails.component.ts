@@ -13,10 +13,10 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./pricebookdetails.component.scss']
 })
 export class PricebookdetailsComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createpriceBookModel') createpriceBookModel: ModalDirective;
-  @ViewChild('productListModel') productListModel:ModalDirective;
-  @ViewChild('selectedItemModel') selectedItemModel:ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
+  @ViewChild('createpriceBookModel',{static:false}) createpriceBookModel: ModalDirective;
+  @ViewChild('productListModel',{static:false}) productListModel:ModalDirective;
+  @ViewChild('selectedItemModel',{static:false}) selectedItemModel:ModalDirective;
 id:number;
 ngClassDetails:string='active';
 ngClassReleated:string='';

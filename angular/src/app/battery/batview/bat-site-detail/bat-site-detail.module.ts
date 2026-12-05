@@ -37,7 +37,7 @@ import { BtActionhistoryModule } from '../../batDirectiveView/bt-action-history/
     BsDropdownModule,
     HttpClientModule,
     BTCreateCaseModule,
-    PopoverModule.forRoot(),
+    PopoverModule,
     BtActionhistoryModule,
     BTCreateCaseModule
    

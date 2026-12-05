@@ -26,7 +26,7 @@ import { Pm_asset_site_service } from "../../services/pm_asset_site.service";
     FormsModule,
     NgxSpinnerModule,
     CreatecaseModule,
-    OrderModule,ReactiveFormsModule,BsDatepickerModule.forRoot()
+    OrderModule,ReactiveFormsModule,BsDatepickerModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   declarations: [CaseComponent,SearchfiltPipe],

@@ -6,8 +6,8 @@ import {
   EventEmitter,
   Input
 } from "@angular/core";
-import { ModalDirective } from 'ngx-bootstrap/modal';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import {
   ProductLineItemsRequest,
   ProductsResponse,
@@ -25,7 +25,7 @@ import { ProductsService } from "../../services/products.services";
   styleUrls: ["./create-new-productLineItems.component.css"]
 })
 export class CreateNewProductLineItemsComponent implements OnInit {
-  @ViewChild("popupSuccessModel")
+  @ViewChild("popupSuccessModel", { static: false })
   popupSuccessModel: ModalDirective;
 
   constructor(

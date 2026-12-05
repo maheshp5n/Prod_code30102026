@@ -2,8 +2,8 @@ package com.pratikshat.exicom.utils;
 
 import java.util.List;
 
-import javax.persistence.NoResultException;
-import javax.persistence.Query;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.Query;
 
 import com.pratikshat.exicom.entity.BoardingExpense;
 import com.pratikshat.exicom.entity.ExpenseManagement;
@@ -15,9 +15,9 @@ import com.pratikshat.exicom.exception.BadRequestException;
 public class ExpenseApprovedAmountCalculation {
 	private long objectId;
 	private String userEmaiid;
-	private javax.persistence.EntityManager entityManager;
+	private jakarta.persistence.EntityManager entityManager;
 	
-	public ExpenseApprovedAmountCalculation(long objectId,String userEmaiid,javax.persistence.EntityManager entityManager) {
+	public ExpenseApprovedAmountCalculation(long objectId,String userEmaiid,jakarta.persistence.EntityManager entityManager) {
 	
 		this.objectId = objectId;
 		this.userEmaiid = userEmaiid;

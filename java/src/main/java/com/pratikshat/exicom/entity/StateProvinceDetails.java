@@ -2,15 +2,15 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class StateProvinceDetails implements java.io.Serializable,OldPresist<StateProvinceDetails>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -100,9 +100,9 @@ public class StateProvinceDetails implements java.io.Serializable,OldPresist<Sta
 		return String.valueOf(stateId);
 	 }
 
-	@javax.persistence.Transient transient StateProvinceDetails old;
+	@jakarta.persistence.Transient transient StateProvinceDetails old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(StateProvinceDetails)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

@@ -11,7 +11,7 @@ import { ZoneService } from '../../services/zone.service';
   styleUrls: ['./zonecreate.component.css']
 })
 export class ZonecreateComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   zoneId;
   // flag: boolean;

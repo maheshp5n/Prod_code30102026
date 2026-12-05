@@ -20,7 +20,7 @@ import { AssetsService } from '../../services/assets.services';
     FormsModule,
     RepairEngineerdetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     CreateManageinventoryModule,
     AssignToEngModule,
     ReceiveFromEngModule,

@@ -40,6 +40,7 @@
                     <option value="SERVICE APPOINTMENT">SERVICE APPOINTMENT</option>
                     <option value="VENDOR INVOICE DETAILS">VENDOR INVOICE DETAILS</option>
                     <option value="WCC DETAILS">WCC DETAILS</option>
+                    <option value="WCC CUSTOMER">WCC CUSTOMER</option>
                 </select>
                 <!-- <input type="text" placeholder="Type" [(ngModel)]="advanceSearch.type_name" class="form-control"> -->
             </div>
@@ -59,7 +60,7 @@
             <div class="col-md-3">
                 <!-- <input  class="form-control" placeholder="Date From (YYYY-MM-DD)"  [(ngModel)]="advanceSearch.date_from"> -->
                 <input type="text" class="form-control" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" 
-                placeholder="Date from"[(ngModel)]="advanceSearch.date_from" onkeydown="return false"
+                placeholder="Date from" [(ngModel)]="advanceSearch.date_from" onkeydown="return false"
                 [maxDate]="today">
               <span class="fa fa-calendar errspan"></span>
             </div>
@@ -128,8 +129,7 @@
                             {{item.assignedDate|date:'dd-MM-yyyy HH:mm:ss'}}
                         </td>
                         <td>
-                            {{item.initiator.firstName}} {{item.initiator.middleName}} {{item.initiator.lastName}}
-                        </td>
+                            {{item?.initiator?.firstName}} {{item?.initiator?.middleName}} {{item?.initiator?.lastName}}                        </td>
                         <td style="text-align: center;">
                            
                             <button *ngIf="!item.status"  class="btn btn-sm btn-info" (click)="onShow(item.id)">Approve/Reject</button>

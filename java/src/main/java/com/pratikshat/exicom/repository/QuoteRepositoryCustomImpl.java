@@ -21,11 +21,11 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -441,9 +441,9 @@ public class QuoteRepositoryCustomImpl implements QuoteRepositoryCustom {
 												.setParameter(2,quote.getId())
 												.setParameter(3,false)
 												.getSingleResult();
-									}catch(javax.persistence.NoResultException ex) {
+									}catch(jakarta.persistence.NoResultException ex) {
 										throw new BadRequestException("You are not authorised");
-									}catch(javax.persistence.NonUniqueResultException ex) {
+									}catch(jakarta.persistence.NonUniqueResultException ex) {
 										throw new BadRequestException("You are not authorised");
 									}
 									if(_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -680,9 +680,9 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 						.setParameter(2,quoteExist.getId())
 						.setParameter(3,false)
 						.getSingleResult();
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("You are not authorised");
-			}catch(javax.persistence.NonUniqueResultException ex) {
+			}catch(jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("You are not authorised");
 			}
 			if(!_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -1003,9 +1003,9 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 						.setParameter(2,quoteExist.getId())
 						.setParameter(3,false)
 						.getSingleResult();
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("You are not authorised");
-			}catch(javax.persistence.NonUniqueResultException ex) {
+			}catch(jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("You are not authorised");
 			}
 			if(!_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -1234,9 +1234,9 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 						.setParameter(2,quoteExist.getId())
 						.setParameter(3,false)
 						.getSingleResult();
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("You are not authorised");
-			}catch(javax.persistence.NonUniqueResultException ex) {
+			}catch(jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("You are not authorised");
 			}
 			if(!_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -1476,9 +1476,9 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 						.setParameter(2,quoteExist.getId())
 						.setParameter(3,false)
 						.getSingleResult();
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("You are not authorised");
-			}catch(javax.persistence.NonUniqueResultException ex) {
+			}catch(jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("You are not authorised");
 			}
 			if(!_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -1633,9 +1633,9 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 						.setParameter(2,quote.getId())
 						.setParameter(3,false)
 						.getSingleResult();
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("You are not authorised");
-			}catch(javax.persistence.NonUniqueResultException ex) {
+			}catch(jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("You are not authorised");
 			}
 			if(!_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -1794,9 +1794,9 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 						.setParameter(2,quote.getId())
 						.setParameter(3,false)
 						.getSingleResult();
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("You are not authorised");
-			}catch(javax.persistence.NonUniqueResultException ex) {
+			}catch(jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("You are not authorised");
 			}
 			if(!_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -2054,9 +2054,9 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 						.setParameter(2,quote.getId())
 						.setParameter(3,false)
 						.getSingleResult();
-			}catch(javax.persistence.NoResultException ex) {
+			}catch(jakarta.persistence.NoResultException ex) {
 				throw new BadRequestException("You are not authorised");
-			}catch(javax.persistence.NonUniqueResultException ex) {
+			}catch(jakarta.persistence.NonUniqueResultException ex) {
 				throw new BadRequestException("You are not authorised");
 			}
 			if(!_toBeApproved.getAssignedTo().getEmailId().equalsIgnoreCase(user.getUsername())){
@@ -2214,7 +2214,7 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 		return quoteItem;
 	}
 
-	private String getApproverEmail(String role, String userMailId, javax.persistence.EntityManager _em) {
+	private String getApproverEmail(String role, String userMailId, jakarta.persistence.EntityManager _em) {
 		com.pratikshat.exicom.entity.EmployeeDetails emp = null;
 		emp = _em
 				.createQuery("select mng from EmployeeDetails emp join emp.manager mng where emp.emailId=?1",
@@ -2247,7 +2247,7 @@ private Quote updateQuoteWithOwner(Quote quote, QuoteRequest quoteRequest, Login
 	}
 
 	public void createServiceAppointment(long objectId, String userEmaiid,
-			javax.persistence.EntityManager entityManager) throws Exception {
+			jakarta.persistence.EntityManager entityManager) throws Exception {
 
 		CaseDetails _caseDetails = null;
 		try {

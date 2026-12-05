@@ -16,8 +16,8 @@ import { TypeaheadConfig, TypeaheadMatch } from 'ngx-bootstrap/typeahead';
 })
 export class AssignToEngComponent implements OnInit {
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createServiceResourceModel') createServiceResourceModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createServiceResourceModel', { static: false }) createServiceResourceModel: ModalDirective;
 
   @Output()
   onAssignToEngCreated: EventEmitter<BRCRepairInventoryReceiveItemRequest> = new EventEmitter<BRCRepairInventoryReceiveItemRequest>();

@@ -21,13 +21,13 @@ import { Loginservices } from '../../services/login.services';
   styleUrls: ['./create-manageinventory.component.scss']
 })
 export class CreateManageinventoryComponent implements OnInit {
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createCaseModel') createCaseModel: ModalDirective;
-  @ViewChild('createAssetModel') createAssetModel: ModalDirective;
-  @ViewChild('createSiteModel') createSiteModel: ModalDirective;
-  @ViewChild('createContactModel') createContactModel: ModalDirective;
-  @ViewChild('createProductModel') createProductModel: ModalDirective;
-  @ViewChild('createLegalENtityModel') createLegalENtityModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createCaseModel', { static: false }) createCaseModel: ModalDirective;
+  @ViewChild('createAssetModel', { static: false }) createAssetModel: ModalDirective;
+  @ViewChild('createSiteModel', { static: false }) createSiteModel: ModalDirective;
+  @ViewChild('createContactModel', { static: false }) createContactModel: ModalDirective;
+  @ViewChild('createProductModel', { static: false }) createProductModel: ModalDirective;
+  @ViewChild('createLegalENtityModel', { static: false }) createLegalENtityModel: ModalDirective;
 
   _isEditMode: boolean
   message: string;
@@ -152,17 +152,19 @@ export class CreateManageinventoryComponent implements OnInit {
       this.spinner.hide();
       // this.productList = data;
       // const pro=new ProductsForList();
-      this.productList = data;
-      data.forEach(e=>{
+      const nextProducts = [...(data || [])];
+      (data || []).forEach(e=>{
         let pro=new ProductsForList();
         pro.productPartCode=e.productPartCode;
         pro.productDescription=e.productDescription;
         pro.bothvalues=e.productPartCode+' '+e.productDescription;
-        this.productList.push(pro);
+        nextProducts.push(pro);
       })
+      this.productList = nextProducts;
     }, err => {
       this.spinner.hide();
-      this.message=err.error.message;
+      this.popupNgClass = 'alert alert-danger center center-block';
+      this.message = err?.error?.message || err?.message || 'Failed to load products';
       this.popupSuccessModel.show();
     })
   }

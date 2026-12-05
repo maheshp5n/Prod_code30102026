@@ -19,7 +19,7 @@ import { CreatePreRegisCase } from '../../DirectivesView/case-create-pre-regis/c
     FormsModule,
     AssetsdetailsRouting,
     NgxSpinnerModule,
-    ModalModule.forRoot(),
+    ModalModule,
     BsDropdownModule,
     CreateassetModule,
     CreatecaseModule,

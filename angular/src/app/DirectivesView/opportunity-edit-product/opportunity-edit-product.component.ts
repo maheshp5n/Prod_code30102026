@@ -10,9 +10,9 @@ import { Component, OnInit, Output, EventEmitter, Input, ViewChild } from '@angu
   styleUrls: ['./opportunity-edit-product.component.css']
 })
 export class OpportunityEditProductComponent implements OnInit {
-  @ViewChild('editSelectedProducts') editSelectedProducts: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('editAllProducts') editAllProducts: ModalDirective;
+  @ViewChild('editSelectedProducts', { static: false }) editSelectedProducts: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('editAllProducts', { static: false }) editAllProducts: ModalDirective;
 
   constructor(private spinner: NgxSpinnerService
     , private _opportunityService: OpportunityService) {

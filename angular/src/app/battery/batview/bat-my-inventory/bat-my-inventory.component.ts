@@ -20,8 +20,8 @@ export class BatMyInventoryComponent implements OnInit {
     partcodechangeModal: false,
     partstatuschange: false
   };
-  @ViewChild('partcodechangeModal') partcodechangeModal: ModalDirective;
-  @ViewChild('partstatuschange') partstatuschange: ModalDirective;
+  @ViewChild('partcodechangeModal', { static: false }) partcodechangeModal: ModalDirective;
+  @ViewChild('partstatuschange', { static: false }) partstatuschange: ModalDirective;
   tableHeader: Array<TableHeaderDetails> = [{
     id: 1,
     titleName: 'Warehouse',

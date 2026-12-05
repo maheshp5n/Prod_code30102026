@@ -32,7 +32,7 @@ export class OtherChargesdetailsComponent implements OnInit {
   otherChargesExpenseResponse: OtherChargesExpenseResponse = new OtherChargesExpenseResponse();
   _cFlag: string;
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',

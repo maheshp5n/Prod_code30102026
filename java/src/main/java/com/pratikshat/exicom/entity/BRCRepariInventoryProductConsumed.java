@@ -2,17 +2,17 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class BRCRepariInventoryProductConsumed implements java.io.Serializable,OldPresist<BRCRepariInventoryProductConsumed>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long consumedId;
 	java.util.Date consumeddate;
 	java.util.Date materialIssueDate;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	com.pratikshat.exicom.entity.Products product;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	com.pratikshat.exicom.entity.BRCRepairInventoryReceive receiveDetails;
 	float quantity;
 	java.util.Date faultySubmissionDate;
@@ -110,9 +110,9 @@ public class BRCRepariInventoryProductConsumed implements java.io.Serializable,O
 	}
 	
 
-	@javax.persistence.Transient transient BRCRepariInventoryProductConsumed old;
+	@jakarta.persistence.Transient transient BRCRepariInventoryProductConsumed old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BRCRepariInventoryProductConsumed)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

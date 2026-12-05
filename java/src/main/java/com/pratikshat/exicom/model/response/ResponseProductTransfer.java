@@ -4,7 +4,7 @@ import com.pratikshat.exicom.entity.ProductTransferEwaybill;
 
 public class ResponseProductTransfer {
 	
-ProductTransferEwaybill ewaybill;
+	ProductTransferEwaybill ewaybill;
 	
 	int number;
 
@@ -24,5 +24,6 @@ ProductTransferEwaybill ewaybill;
 		this.number = number;
 	}
 
+	
 
 }

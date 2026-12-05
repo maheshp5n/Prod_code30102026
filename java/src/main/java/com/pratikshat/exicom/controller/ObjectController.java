@@ -10,10 +10,10 @@ import java.util.Map;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
-import javax.persistence.Column;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -32,8 +32,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
-
 
 import com.pratikshat.exicom.annotation.CurrentUser;
 import com.pratikshat.exicom.entity.LoginUser;
@@ -81,7 +79,7 @@ public class ObjectController {
 		System.out.println(objectDbLabels);
 		
 		ClassPathScanningCandidateComponentProvider scannerProvider=new ClassPathScanningCandidateComponentProvider(false);
-		scannerProvider.addIncludeFilter(new AnnotationTypeFilter(javax.persistence.Entity.class));
+		scannerProvider.addIncludeFilter(new AnnotationTypeFilter(jakarta.persistence.Entity.class));
 		
 		for(BeanDefinition bd:scannerProvider.findCandidateComponents("com.pratikshat.exicom.entity")) {
 			
@@ -131,7 +129,7 @@ public class ObjectController {
 						Class returnType=fld.getType();
 						for(Field _idfld:returnType.getDeclaredFields()) {
 							
-							if(_idfld.isAnnotationPresent(javax.persistence.Id.class)) {
+							if(_idfld.isAnnotationPresent(jakarta.persistence.Id.class)) {
 								//System.out.println("Id Found "+_idfld.getName()+" Returning Object "+returnType.getName());
 								fldDbName= fildDef.get((fld.getName().toLowerCase()+_idfld.getName().toLowerCase()));
 							}

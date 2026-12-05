@@ -115,8 +115,8 @@ export class BatServiceOrderReturnComponent implements OnInit {
 
   soReturnOrder: Page<any> = new Page<any>();
 
-  @ViewChild('soReturn') soReturn: ModalDirective;
-  @ViewChild('soReturnReceive') soReturnReceive: ModalDirective;
+  @ViewChild('soReturn', { static: false }) soReturn: ModalDirective;
+  @ViewChild('soReturnReceive', { static: false }) soReturnReceive: ModalDirective;
 
   constructor(private _btsoreturnService: BtServiceOrderReturnService,
     private _global: GlobalserviceService,

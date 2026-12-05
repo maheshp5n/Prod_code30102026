@@ -27,7 +27,7 @@ import { BtEwaybillModule } from '../../batDirectiveView/bt-ewaybill/bt-ewaybill
     ModalModule,
     BsDropdownModule,
     GlobalSearchPipeModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
     BtProductTransferReceiveModule,
     BtEwaybillModule
   ],

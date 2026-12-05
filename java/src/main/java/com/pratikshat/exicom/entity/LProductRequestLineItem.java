@@ -2,18 +2,18 @@ package com.pratikshat.exicom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class LProductRequestLineItem implements java.io.Serializable,OldPresist<LProductRequestLineItem>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	long locationProductRequestLineItemId;
 	String locationProductRequestLineItemManualId;//ID initials will start with PRLI-
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	Products product;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	LProductRequest locationProductRequest;
 	float quantity;
 	float quantityReceived;
@@ -24,9 +24,9 @@ public class LProductRequestLineItem implements java.io.Serializable,OldPresist<
 	
 	String description;
 	
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	EmployeeDetails createdBy;
-	@javax.persistence.ManyToOne(fetch=javax.persistence.FetchType.LAZY)
+	@jakarta.persistence.ManyToOne(fetch=jakarta.persistence.FetchType.LAZY)
 	
 	EmployeeDetails modifiedBy;
 	java.util.Date createdDate;
@@ -213,9 +213,9 @@ public class LProductRequestLineItem implements java.io.Serializable,OldPresist<
 
 
 
-	@javax.persistence.Transient transient LProductRequestLineItem old;
+	@jakarta.persistence.Transient transient LProductRequestLineItem old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(LProductRequestLineItem)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

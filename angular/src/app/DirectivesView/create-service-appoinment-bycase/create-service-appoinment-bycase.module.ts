@@ -14,7 +14,7 @@ import { CreateServiceAppoinmentBycaseComponent } from './create-service-appoinm
     CommonModule,
     FormsModule,
     ModalModule,
-    BsDatepickerModule.forRoot(),
+    BsDatepickerModule,
     NgxSpinnerModule,    
     NgSelectModule
   ],

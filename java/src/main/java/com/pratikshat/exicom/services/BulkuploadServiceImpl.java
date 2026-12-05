@@ -119,7 +119,7 @@ public class BulkuploadServiceImpl implements BulkuploadService {
 	@Override
 	public Map<String, Object> getDocumentDetails(Long id) {
 
-		return dbBulkUploadFileRepo.getById(id);
+		return dbBulkUploadFileRepo.fetchDetailsById(id);
 	}
 
 	private String getRole(LoginUser user) {

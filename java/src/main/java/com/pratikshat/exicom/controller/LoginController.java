@@ -9,10 +9,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
@@ -21,6 +21,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.session.SessionInformation;
 import org.springframework.security.core.session.SessionRegistry;
@@ -36,6 +37,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.pratikshat.exicom.annotation.CurrentUser;
 import com.pratikshat.exicom.config.MiscellaneousUtils;
@@ -58,7 +60,6 @@ import com.pratikshat.exicom.repository.ContactDetailsRepository;
 import com.pratikshat.exicom.repository.ForgoPassRepository;
 import com.pratikshat.exicom.repository.GlobalSearchIndexRepository;
 import com.pratikshat.exicom.repository.LoginUserRepository;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("api/login")
@@ -118,8 +119,8 @@ public class LoginController {
 //		}
 //		
 		UsernamePasswordAuthenticationToken authToken=new UsernamePasswordAuthenticationToken(user.getUserEmailId(), user.getUserPassword());
-		authManager.authenticate(authToken);
-		SecurityContextHolder.getContext().setAuthentication(authToken);
+		Authentication authenticated=authManager.authenticate(authToken);
+		SecurityContextHolder.getContext().setAuthentication(authenticated);
 
 		EmployeeDetails emp=dbDev.findByEmailId(user.getUserEmailId());
 		if (emp == null) {
@@ -212,8 +213,8 @@ public class LoginController {
 //		}
 
 		UsernamePasswordAuthenticationToken authToken=new UsernamePasswordAuthenticationToken(user.getUserEmailId(), user.getUserPassword());
-		authManager.authenticate(authToken);
-		SecurityContextHolder.getContext().setAuthentication(authToken);
+		Authentication authenticated=authManager.authenticate(authToken);
+		SecurityContextHolder.getContext().setAuthentication(authenticated);
 		EmployeeDetails emp=dbDev.findByEmailId(user.getUserEmailId());
 		if (emp == null) {
 			response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "User  not found");
@@ -267,8 +268,8 @@ public class LoginController {
 		authorityList.add("SCH_SCO");
 		if(dbLoginUser.getCountOfUserName(user.getUserEmailId(), authorityList)>0) {
 			UsernamePasswordAuthenticationToken authToken=new UsernamePasswordAuthenticationToken(user.getUserEmailId(), user.getUserPassword());
-			authManager.authenticate(authToken);
-			SecurityContextHolder.getContext().setAuthentication(authToken);
+			Authentication authenticated=authManager.authenticate(authToken);
+			SecurityContextHolder.getContext().setAuthentication(authenticated);
 			EmployeeDetails emp=dbDev.findByEmailId(user.getUserEmailId());
 			if(emp!=null) {
 				emp.setFcmToken(user.getFcmToken());

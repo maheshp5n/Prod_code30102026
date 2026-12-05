@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -119,7 +119,7 @@ public class BtServiceAppointmentProductConsumedServiceImpl implements BtService
 					.getProductConsumptionTypeBtId(request.get("productConsumption").toString());
 			ServiceRecource _serviceResource = null;
 			try {
-				javax.persistence.Query serviceResourceQuery = em.createQuery(
+				jakarta.persistence.Query serviceResourceQuery = em.createQuery(
 						"select sr from BtServiceAppointment srp join srp.serviceResource sr join sr.location lco where srp.serviceAppointmentId=?1",
 						com.pratikshat.exicom.entity.ServiceRecource.class);
 				serviceResourceQuery.setParameter(1, Long.parseLong(request.get("serviceAppointmentId").toString()));

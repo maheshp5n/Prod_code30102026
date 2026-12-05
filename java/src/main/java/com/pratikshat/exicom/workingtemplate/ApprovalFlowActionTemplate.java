@@ -1,6 +1,6 @@
 package com.pratikshat.exicom.workingtemplate;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import com.pratikshat.exicom.config.ApprovalWorkFlowAction;
 import com.pratikshat.exicom.entity.BtApprovalStapes;

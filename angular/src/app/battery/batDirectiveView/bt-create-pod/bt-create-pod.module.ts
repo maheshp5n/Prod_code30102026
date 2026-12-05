@@ -18,8 +18,8 @@ import { PdfViewerModule } from 'ng2-pdf-viewer';
     FormsModule,
     ModalModule,
     NgxSpinnerModule,
-    RouterModule,NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    RouterModule,NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,
     TooltipModule,ReactiveFormsModule,PdfViewerModule
 
   ],

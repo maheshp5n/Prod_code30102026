@@ -59,7 +59,9 @@ export class WabsocketService {
 
     }, () => {
       if (this.conncte) {
-        this.initWebSocket();
+        setTimeout(() => {
+          this.initWebSocket();
+        }, 5000);
       }
     });
 

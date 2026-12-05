@@ -3,18 +3,19 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.persistence.PostLoad;
-import javax.persistence.Transient;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.Transient;
 import org.apache.commons.lang.SerializationUtils;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
@@ -56,7 +57,7 @@ public class BtFsrOdcKitting  extends Auditable<EmployeeDetails> implements Seri
 	private Date dateOfSiteVisit;
 
 	
-	@Column(length = 20000)
+	@Column(columnDefinition = "TEXT")
 	private String anyPhysicalDamage;
 	private String otherIssue;
 	

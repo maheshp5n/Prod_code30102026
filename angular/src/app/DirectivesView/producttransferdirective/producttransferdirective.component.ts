@@ -23,7 +23,7 @@ export class ProducttransferdirectiveComponent implements OnInit {
   }
   @Output() onTransferDone:EventEmitter<LPTransferRequest> =new EventEmitter<LPTransferRequest>();
   @Output() onCancel:EventEmitter<string>=new EventEmitter<string>();
-  @ViewChild('alertModal')alertModal:ModalDirective;
+  @ViewChild('alertModal',{static:false})alertModal:ModalDirective;
 
   locationProductRequestItemResponse:Array<LocationProductRequestItemResponse>=[];
   _lpTransferRequest:LPTransferRequest =new LPTransferRequest();

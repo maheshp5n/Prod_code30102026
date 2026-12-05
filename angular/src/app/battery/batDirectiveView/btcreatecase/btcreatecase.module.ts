@@ -23,8 +23,8 @@ import { BtCreatecontactsModule } from '../bt-createcontacts/bt-createcontacts.m
     CommonModule,
     FormsModule,
     ModalModule, TypeaheadModule,
-    NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),ReactiveFormsModule,
+    NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,ReactiveFormsModule,
     RouterModule,NgSelectModule,BtCreateSitemodule,BtCreateAssetModule,BtCreatecontactsModule
 
   ],

@@ -1,9 +1,9 @@
 package com.pratikshat.exicom.repository;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -83,7 +83,7 @@ public class BtLocationProductItemCustomeRepositoryImpl implements BtLocationPro
 	public BtLocationProductItem getProductItemByLocationAndProduct(Location location,long productId) throws BadRequestException{
 		BtLocationProductItem items = null;
 		try {
-			javax.persistence.Query locationProductItemQuery=em.createQuery("select litem from BtLocationProductItem litem join litem.product pr join litem.location loc where loc=?1 and pr.id=?2",BtLocationProductItem.class);
+			jakarta.persistence.Query locationProductItemQuery=em.createQuery("select litem from BtLocationProductItem litem join litem.product pr join litem.location loc where loc=?1 and pr.id=?2",BtLocationProductItem.class);
 			locationProductItemQuery.setParameter(1,location);
 			locationProductItemQuery.setParameter(2,productId);
 			items=(BtLocationProductItem)locationProductItemQuery.getSingleResult();

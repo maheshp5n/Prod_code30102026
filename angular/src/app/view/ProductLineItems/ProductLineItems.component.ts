@@ -45,8 +45,8 @@ export class ProductLineItemsComponent implements OnInit {
   i: number;
   popupNgClass: string = "alert alert-danger center center-block";
 
-  @ViewChild('createProductLineItemsModel') createProductLineItemsModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createProductLineItemsModel', { static: false }) createProductLineItemsModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   constructor(private spinner: NgxSpinnerService, private productLineItemsService: ProductLineItemsService) {
   }

@@ -14,7 +14,7 @@ export class ProductReturnLineItemDetailComponent implements OnInit {
   lineItemId:any
   lpReturnLineItemResponse:LpReturnLineItemResponse=new LpReturnLineItemResponse();
  
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('popupSuccessModel',{static:false}) popupSuccessModel: ModalDirective;
  
  ngClassDetails:string='active';
   ngClassReleated:string='';

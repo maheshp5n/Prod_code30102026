@@ -1,13 +1,13 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class TaxAndVisitCharges implements java.io.Serializable,OldPresist<TaxAndVisitCharges>{
 
 	@Id
@@ -81,9 +81,9 @@ public class TaxAndVisitCharges implements java.io.Serializable,OldPresist<TaxAn
 	
 	
 
-	@javax.persistence.Transient transient TaxAndVisitCharges old;
+	@jakarta.persistence.Transient transient TaxAndVisitCharges old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(TaxAndVisitCharges)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

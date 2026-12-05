@@ -1,13 +1,13 @@
 package com.pratikshat.exicom.entity;
 
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class WarehouseRecentVisit implements java.io.Serializable,OldPresist<WarehouseRecentVisit>{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -70,9 +70,9 @@ public class WarehouseRecentVisit implements java.io.Serializable,OldPresist<War
 		this.visitDate = visitDate;
 	}
 
-	@javax.persistence.Transient transient WarehouseRecentVisit old;
+	@jakarta.persistence.Transient transient WarehouseRecentVisit old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(WarehouseRecentVisit)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

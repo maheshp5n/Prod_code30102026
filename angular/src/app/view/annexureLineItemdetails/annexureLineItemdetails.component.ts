@@ -20,8 +20,8 @@ export class AnnexureLineItemdetailsComponent implements OnInit {
     });
   }
 
-  @ViewChild('createAnnexureLineItemModel') createAnnexureLineItemModel: ModalDirective;
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
+  @ViewChild('createAnnexureLineItemModel', { static: false }) createAnnexureLineItemModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
 
   @Output()
   onAccountCreated: EventEmitter<ServiceResourseResponse> = new EventEmitter<ServiceResourseResponse>();

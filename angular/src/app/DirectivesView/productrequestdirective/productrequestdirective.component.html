@@ -29,9 +29,9 @@
         <div class="row">
             <div class="col-6">
                 <label>Expected Date</label>
-                <input type="text" bsDatepicker [dateCustomClasses]="dateCustomClasses"onkeydown="return false"
+                <input type="text" bsDatepicker [dateCustomClasses]="dateCustomClasses"
                     [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD'}" class="form-control"
-                    [(ngModel)]="_lprequest.needByDateTime" [minDate]="today" autocomplete="off">
+                    [(ngModel)]="_lprequest.needByDateTime" [minDate]="today" placeholder="YYYY-MM-DD" autocomplete="off">
                     <span class="fa fa-calendar errspan"></span>
             </div>
             <div class="col-6">

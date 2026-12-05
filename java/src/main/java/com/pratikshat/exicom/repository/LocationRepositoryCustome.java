@@ -4,12 +4,9 @@ import java.text.ParseException;
 import java.util.List;
 import java.util.Map;
 
-
-
 import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
-
 import com.pratikshat.exicom.model.response.LocationResponse;
 
 public interface LocationRepositoryCustome {

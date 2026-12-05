@@ -17,8 +17,8 @@ import { BtCreateBoadingLodginDaComponent } from './bt-create-boading-lodgin-da.
     CommonModule,
     FormsModule,
     ModalModule,
-    NgxSpinnerModule, BsDatepickerModule.forRoot(),
-    TimepickerModule.forRoot(),
+    NgxSpinnerModule, BsDatepickerModule,
+    TimepickerModule,
     RouterModule
 
   ],

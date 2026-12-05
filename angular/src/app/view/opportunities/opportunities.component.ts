@@ -145,9 +145,9 @@ export class OpportunitiesComponent implements OnInit {
     return this.loginService.isUserValidFor(object, right);
   }
 
-  @ViewChild('popupSuccessModel')
+  @ViewChild('popupSuccessModel', { static: false })
   popupSuccessModel: ModalDirective;
-  @ViewChild('createNewOpportunity')
+  @ViewChild('createNewOpportunity', { static: false })
   createNewOpportunity: ModalDirective;
 
   isOpportunityOpen: boolean;

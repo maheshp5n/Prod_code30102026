@@ -9,8 +9,8 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -39,7 +39,7 @@ public class WorkflowExecuter {
 	@Autowired
 	CustomeClassLoader loader;
 	
-	public void executeWorkflow(javax.persistence.EntityManager em,Object entity,String dmlCommand,String onEvent,LoginUser user) throws BadRequestException,UnauthoriseException {
+	public void executeWorkflow(jakarta.persistence.EntityManager em,Object entity,String dmlCommand,String onEvent,LoginUser user) throws BadRequestException,UnauthoriseException {
 		java.util.List<com.pratikshat.exicom.entity.WorkFlowEntity> workflowQuery=new java.util.ArrayList<com.pratikshat.exicom.entity.WorkFlowEntity>();
 		try {
 			String objectName=entity.getClass().getName();

@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.NoResultException;
-import javax.persistence.NonUniqueResultException;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
 
 
 
@@ -20,14 +20,13 @@ import com.pratikshat.exicom.entity.LoginUser;
 import com.pratikshat.exicom.exception.BadRequestException;
 import com.pratikshat.exicom.exception.UnauthoriseException;
 import com.pratikshat.exicom.interceptor.WorkflowExecuter;
-
 import com.pratikshat.exicom.repository.custom.BtProductTransferRepositoryCustom;
 
 
 public class BtProductTransferRepositoryCustomImpl implements BtProductTransferRepositoryCustom{
 
-	@javax.persistence.PersistenceContext
-	javax.persistence.EntityManager em;
+	@jakarta.persistence.PersistenceContext
+	jakarta.persistence.EntityManager em;
 	
 	@Autowired
 	WorkflowExecuter workflow;
@@ -268,6 +267,5 @@ public class BtProductTransferRepositoryCustomImpl implements BtProductTransferR
 
         return jdbc.queryForList(query,param.toArray());
     }
-
 
 }

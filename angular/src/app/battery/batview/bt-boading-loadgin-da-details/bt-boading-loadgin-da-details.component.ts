@@ -30,7 +30,7 @@ export class BtBoadingLoadginDaDetailsComponent implements OnInit {
   responseEntity:Array<Bat_BoardingLoadingDetailsResponse>
   message:string="";
   loginData;
-  @ViewChild('createBoardingModel') createBoardingModel:ModalDirective
+  @ViewChild('createBoardingModel',{static:false}) createBoardingModel:ModalDirective
  
   sapId:string='';
   addressDisplay={

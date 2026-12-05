@@ -1,6 +1,6 @@
 package com.pratikshat.exicom.repository;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import org.springframework.stereotype.Repository;
 

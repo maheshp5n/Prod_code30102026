@@ -1,12 +1,12 @@
 package com.pratikshat.exicom.entity;
 
-import javax.persistence.ManyToOne;
+import jakarta.persistence.ManyToOne;
 
-@javax.persistence.Entity
-@javax.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
+@jakarta.persistence.Entity
+@jakarta.persistence.EntityListeners(com.pratikshat.exicom.interceptor.ObjectAuditListener.class)
 public class UserProfile implements java.io.Serializable,OldPresist<UserProfile>{
-	@javax.persistence.Id
-	@javax.persistence.GeneratedValue(strategy = javax.persistence.GenerationType.IDENTITY)
+	@jakarta.persistence.Id
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	private long id;
 	String profileName;
 	String profileDescription;
@@ -51,9 +51,9 @@ public class UserProfile implements java.io.Serializable,OldPresist<UserProfile>
 	}
 	
 
-	@javax.persistence.Transient transient UserProfile old;
+	@jakarta.persistence.Transient transient UserProfile old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(UserProfile)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

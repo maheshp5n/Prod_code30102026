@@ -3,20 +3,20 @@ package com.pratikshat.exicom.entity;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.pratikshat.exicom.interceptor.ObjectAuditListener;
 
 @Entity
-@javax.persistence.EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
+@jakarta.persistence.EntityListeners({AuditingEntityListener.class,ObjectAuditListener.class})
 public class BtLodgingExpense extends Auditable<EmployeeDetails> implements Serializable,OldPresist<BtLodgingExpense> {
 
 	@Id
@@ -380,9 +380,9 @@ public class BtLodgingExpense extends Auditable<EmployeeDetails> implements Seri
 		this.amountToDisbursed = amountToDisbursed;
 	}
 
-	@javax.persistence.Transient transient BtLodgingExpense old;
+	@jakarta.persistence.Transient transient BtLodgingExpense old;
 	@Override
-	@javax.persistence.PostLoad
+	@jakarta.persistence.PostLoad
 	public void old() {
 		old=(BtLodgingExpense)org.apache.commons.lang.SerializationUtils.clone(this);
 	}

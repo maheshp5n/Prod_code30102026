@@ -34,8 +34,8 @@ export class LocalConveyancedetailsComponent implements OnInit {
   isLocalConveyanceOpen: boolean;
   _cFlag: string;
 
-  @ViewChild('popupSuccessModel') popupSuccessModel: ModalDirective;
-  @ViewChild('createLocalConveyanceModel') createLocalConveyanceModel: ModalDirective;
+  @ViewChild('popupSuccessModel', { static: false }) popupSuccessModel: ModalDirective;
+  @ViewChild('createLocalConveyanceModel', { static: false }) createLocalConveyanceModel: ModalDirective;
 
   addressDisplay = {
     angleIcon: 'fa fa-angle-down',
