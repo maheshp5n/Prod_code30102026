@@ -50,4 +50,4 @@ jobs:
           app-name: 'p5n-crm'
           slot-name: 'Production'
           package: '*.war'
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_9549D13E2CF4416585E2798D80006647 }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_6CE8C82833DE47E9B06CC3579123C725 }}
