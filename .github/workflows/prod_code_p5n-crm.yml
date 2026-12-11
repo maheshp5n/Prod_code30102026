@@ -91,6 +91,7 @@ jobs:
           cp "$JAR_FILE" app.jar
 
           echo "Prepared executable JAR: $JAR_FILE"
+          
 
       # 10. Upload artifact for deployment
       - name: Upload artifact for deployment job
