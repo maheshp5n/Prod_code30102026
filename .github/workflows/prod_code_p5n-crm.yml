@@ -51,7 +51,7 @@ jobs:
       # 5. Build Angular application
       - name: Build Angular application
         working-directory: ./angular
-        run: npm run build
+        run: node --max-old-space-size=4096 ./node_modules/@angular/cli/bin/ng build --configuration production
 
       # 6. Copy Angular build into Spring Boot static folder
       - name: Copy Angular build to Java static folder
