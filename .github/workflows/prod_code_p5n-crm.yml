@@ -53,13 +53,19 @@ jobs:
         working-directory: ./angular
         run: node --max-old-space-size=4096 ./node_modules/@angular/cli/bin/ng build --configuration production
 
-       # 6. Copy Angular build into Spring Boot static folder
+      # 6. Copy Angular build into Spring Boot static folder
       - name: Copy Angular build to static
         shell: bash
         run: |
+          if [ ! -d angular/dist/ci ]; then
+            echo "angular/dist/ci not found. index.html files available:"
+            find . -name index.html -not -path "*/node_modules/*"
+            exit 1
+          fi
           INDEX=$(find angular/dist/ci -name index.html -type f -print -quit)
           if [ -z "$INDEX" ]; then
-            echo "ERROR: index.html not found in Angular build"
+            echo "ERROR: index.html not found. Build output:"
+            ls -R angular/dist/ci | head -n 50
             exit 1
           fi
           mkdir -p java/src/main/resources/static
