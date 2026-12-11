@@ -1,7 +1,5 @@
 
-# Docs: https://github.com/Azure/webapps-deploy
-
-name: Build and deploy WAR app to Azure Web App - p5n-crm
+name: Build and deploy JAR app to Azure Web App - p5n-crm
 
 on:
   push:
@@ -16,31 +14,102 @@ jobs:
       contents: read
 
     steps:
+      # 1. Checkout repository
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # 2. Verify project structure
+      - name: Verify project structure
+        run: |
+          pwd
+          ls -la
+          ls -la angular/
+          ls -la java/
+          find . -name pom.xml
+
+      # 3. Setup Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: angular/package-lock.json
+
+      # 4. Install Angular dependencies
+      - name: Install Angular dependencies
+        working-directory: ./angular
+        run: npm ci
+
+      # 5. Build Angular application
+      - name: Build Angular application
+        working-directory: ./angular
+        run: npx ng build --configuration production
+
+      # 6. Copy Angular build into Spring Boot static folder
+      - name: Copy Angular build to Java static folder
+        shell: bash
+        run: |
+          INDEX_FILE=$(find angular/dist -type f -name index.html -print -quit)
+
+          if [ -z "$INDEX_FILE" ]; then
+            echo "ERROR: Angular index.html not found"
+            exit 1
+          fi
+
+          ANGULAR_OUTPUT_DIR=$(dirname "$INDEX_FILE")
+
+          echo "Angular output: $ANGULAR_OUTPUT_DIR"
+
+          mkdir -p java/src/main/resources/static
+
+          cp -a "$ANGULAR_OUTPUT_DIR"/. \
+            java/src/main/resources/static/
+
+          echo "Angular build copied successfully"
+
+      # 7. Setup Java 21
       - name: Set up Java version
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'microsoft'
+          cache: maven
+          cache-dependency-path: java/pom.xml
 
-      - name: Verify project structure
-        run: |
-          pwd
-          ls -la
-          ls -la java/
-          find . -name pom.xml
-
+      # 8. Build Spring Boot using Maven
       - name: Build with Maven
         working-directory: ./java
         run: mvn clean install
 
+      # 9. Prepare executable JAR
+      - name: Prepare executable JAR
+        shell: bash
+        run: |
+          JAR_FILE=$(find java/target \
+            -maxdepth 1 \
+            -type f \
+            -name '*.jar' \
+            ! -name '*.original' \
+            ! -name '*-plain.jar' \
+            ! -name '*-sources.jar' \
+            ! -name '*-javadoc.jar' \
+            -print -quit)
+
+          if [ -z "$JAR_FILE" ]; then
+            echo "ERROR: Executable JAR not found"
+            exit 1
+          fi
+
+          cp "$JAR_FILE" app.jar
+
+          echo "Prepared executable JAR: $JAR_FILE"
+
+      # 10. Upload artifact for deployment
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: java-app
-          path: java/target/*.jar
+          path: app.jar
           if-no-files-found: error
 
   deploy:
@@ -48,16 +117,18 @@ jobs:
     needs: build
 
     steps:
+      # 11. Download JAR artifact
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
           name: java-app
 
+      # 12. Deploy to Azure
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'p5n-crm'
           slot-name: 'Production'
-          package: '*.jar'
+          package: 'app.jar'
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_6CE8C82833DE47E9B06CC3579123C725 }}
