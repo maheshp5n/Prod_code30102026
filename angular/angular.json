@@ -33,7 +33,7 @@
               "includePaths": ["./node_modules"]
             },
             "scripts": [
-              "node_modules/chart.js/dist/Chart.min.js"
+              "node_modules/chart.js/dist/chart.min.js"
             ],
             "aot": true,
             "vendorChunk": true,
