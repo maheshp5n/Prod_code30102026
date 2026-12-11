@@ -40,6 +40,14 @@ jobs:
         working-directory: ./angular
         run: npm ci --legacy-peer-deps
 
+      - name: Check Angular environment
+        working-directory: ./angular
+        run: |
+          node -v
+          npm -v
+          npx ng version
+          npm ls @angular/cli
+
       # 5. Build Angular application
       - name: Build Angular application
         working-directory: ./angular
