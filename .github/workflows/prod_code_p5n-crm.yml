@@ -43,7 +43,7 @@ jobs:
       # 5. Build Angular application
       - name: Build Angular application
         working-directory: ./angular
-        run: npx ng build --configuration production
+        run: npm run build
 
       # 6. Copy Angular build into Spring Boot static folder
       - name: Copy Angular build to Java static folder
