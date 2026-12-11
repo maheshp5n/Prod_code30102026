@@ -1,7 +1,7 @@
 <ngx-spinner size="medium" color="#fff" type="line-scale-party">
     <p style="font-size: 20px; color: rgb(255, 255, 255)">Loading...</p>
 </ngx-spinner>
-<div class="card">
+<div class="card user-list-card">
     <div class="card-header">
         <div class="row">
             <div class="col-md-4">
@@ -88,8 +88,27 @@
 
     </div>
     <div class="card-body" style="padding: 0px;">
-        <div class="wrap">
-            <table class="head">
+        <div class="wrap user-table-wrap">
+            <table class="head user-table">
+                <colgroup>
+                    <col style="width: 65px;">
+                    <col style="width: 220px;">
+                    <col style="width: 130px;">
+                    <col style="width: 120px;">
+                    <col style="width: 130px;">
+                    <col style="width: 190px;">
+                    <col style="width: 145px;">
+                    <col style="width: 130px;">
+                    <col style="width: 130px;">
+                    <col style="width: 90px;">
+                    <col style="width: 90px;">
+                    <col style="width: 95px;">
+                    <col style="width: 190px;">
+                    <col style="width: 145px;">
+                    <col style="width: 165px;">
+                    <col style="width: 165px;">
+                    <col style="width: 320px;">
+                </colgroup>
                 <thead>
                     <tr>
                         <th title="S.No.">S.No.</th>
@@ -104,11 +123,7 @@
                         <th title="Action" >Action</th>
                     </tr>
                 </thead>
-            </table>
-         <div class="inner_table" *ngIf="pageUers.content.length>0">
-            <table >
-              
-                <tbody *ngIf="pageUers.content">
+                <tbody *ngIf="pageUers.content && pageUers.content.length>0">
                     <tr *ngFor="let u of pageUers.content ;let i=index;">
                         <td >
                             {{(selectedDropdown.page*selectedDropdown.size)+(i+1)}}.
@@ -185,7 +200,6 @@
                     </tr>
                 </tbody>
             </table>
-         </div>
          <div *ngIf="pageUers.content.length==0">
             <div class="row">
               <div class="col-md-4"> </div>
