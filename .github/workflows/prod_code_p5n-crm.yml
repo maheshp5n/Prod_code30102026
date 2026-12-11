@@ -53,27 +53,7 @@ jobs:
         working-directory: ./angular
         run: node --max-old-space-size=4096 ./node_modules/@angular/cli/bin/ng build --configuration production
 
-      # 6. Copy Angular build into Spring Boot static folder
-      - name: Copy Angular build to Java static folder
-        shell: bash
-        run: |
-          INDEX_FILE=$(find angular/dist -type f -name index.html -print -quit)
-
-          if [ -z "$INDEX_FILE" ]; then
-            echo "ERROR: Angular index.html not found"
-            exit 1
-          fi
-
-          ANGULAR_OUTPUT_DIR=$(dirname "$INDEX_FILE")
-
-          echo "Angular output: $ANGULAR_OUTPUT_DIR"
-
-          mkdir -p java/src/main/resources/static
-
-          cp -a "$ANGULAR_OUTPUT_DIR"/. \
-            java/src/main/resources/static/
-
-          echo "Angular build copied successfully"
+      
 
       # 7. Setup Java 21
       - name: Set up Java version
