@@ -38,7 +38,7 @@ jobs:
       # 4. Install Angular dependencies
       - name: Install Angular dependencies
         working-directory: ./angular
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
       # 5. Build Angular application
       - name: Build Angular application
