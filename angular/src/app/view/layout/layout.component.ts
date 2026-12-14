@@ -12,6 +12,28 @@ import { SearchService, GlobalSearchIndex } from '../../services/search.service'
 import { Loginservices } from '../../services/login.services';
 import { GlobalserviceService } from '../../globalservice.service';
 import { DOCUMENT } from '@angular/common';
+export interface LoggedInUserProfile {
+  firstName?: string | null;
+  middleName?: string | null;
+  lastName?: string | null;
+  emailId?: string | null;
+  nav?: any[];
+}
+
+export function formatUserDisplayName(user: LoggedInUserProfile | null | undefined): string {
+  if (!user) {
+    return 'User';
+  }
+  const nameParts = [user.firstName, user.middleName, user.lastName]
+    .map((part) => (typeof part === 'string' ? part.trim() : ''))
+    .filter((part) => part.length > 0);
+  if (nameParts.length > 0) {
+    return nameParts.join(' ');
+  }
+  const email = typeof user.emailId === 'string' ? user.emailId.trim() : '';
+  return email.length > 0 ? email : 'User';
+}
+
 @Component({
   selector: 'app-layout',
   templateUrl: './layout.component.html',
@@ -30,7 +52,9 @@ export class LayoutComponent implements OnInit, OnDestroy {
   @ViewChild('customerInventoryBulk', { static: false }) customerInventoryBulk: ModalDirective;
   @ViewChild('adsearchResult', { static: false }) adsearchResult: ModalDirective
   numberOfNotification: number = 0;
-  loginData: any;
+  loginData: (Login & LoggedInUserProfile) | null = null;
+  displayUserName = 'User';
+  displayUserTitle = 'User';
   interval;
   globalSearch: Array<GlobalSearchIndex> = [];
   isRunning: boolean = false;
@@ -171,7 +195,13 @@ export class LayoutComponent implements OnInit, OnDestroy {
   }
 
   getLoggedInUser() {
-    this.loginData = this.loginservice.getLoggedInUser();
+    this.loginData = this.loginservice.getLoggedInUser() as (Login & LoggedInUserProfile) | null;
+    this.displayUserName = formatUserDisplayName(this.loginData);
+    const email = typeof this.loginData?.emailId === 'string' ? this.loginData.emailId.trim() : '';
+    this.displayUserTitle =
+      email && email !== this.displayUserName
+        ? `${this.displayUserName} (${email})`
+        : this.displayUserName;
   }
 
   doLogout() {
@@ -239,7 +269,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
   }
   getMasterTab() {
     let nav = [];
-    let item = JSON.parse(localStorage.getItem('login')).nav;
+    const loggedInUser = this.loginservice.getLoggedInUser() as LoggedInUserProfile | null;
+    let item = Array.isArray(loggedInUser?.nav) ? loggedInUser.nav : [];
     // Name mapping: rename DCT → Telecom, ESS → EV Vehicle
     const nameMap = {
       'DCT': 'Telecom',
@@ -264,7 +295,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
 
   getChilds(name: string) {
     let nav = [];
-    let item = JSON.parse(localStorage.getItem('login')).nav;
+    const loggedInUser = this.loginservice.getLoggedInUser() as LoggedInUserProfile | null;
+    let item = Array.isArray(loggedInUser?.nav) ? loggedInUser.nav : [];
     for (let i = 0; i < item.length; i++) {
       if (item[i].parentName == name) {
         nav.push(item[i]);

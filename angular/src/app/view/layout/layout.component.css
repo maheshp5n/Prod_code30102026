@@ -140,4 +140,10 @@ background:linear-gradient(to right, #fff, #eee);
   display: block;
 }
 
+.user-profile-name {
+  white-space: normal;
+  word-break: break-word;
+  cursor: default;
+}
+
 /* popup */

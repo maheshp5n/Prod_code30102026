@@ -14,8 +14,16 @@ export class Loginservices {
         return this._http.post<any>('api/login/force', userdetails);
     }
 
-    public getLoggedInUser(): Login {
-        return JSON.parse(localStorage.getItem('login'));
+    public getLoggedInUser(): Login | null {
+        const raw = localStorage.getItem('login');
+        if (!raw) {
+            return null;
+        }
+        try {
+            return JSON.parse(raw) as Login;
+        } catch {
+            return null;
+        }
     }
 
     public getAuthorities(): Observable<Array<userRole>> {

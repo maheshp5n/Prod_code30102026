@@ -3,8 +3,8 @@
 </ngx-spinner>
 <div classs="card">
   <div class="card-header">
-    <div class="row">
-      <div class="col-md-4">
+    <div class="row align-items-start">
+      <div class="col-lg-3 col-md-4 mb-2 mb-md-0">
         <table style="width: 100%;">
           <tr>
             <td rowspan="2" style="width: 35px;">
@@ -42,40 +42,32 @@
           </tr>
         </table>
       </div>
-      <div class="col-md-4">
-        <!-- <input type="text" [(ngModel)]="searchitem" class="form-control form-control-sm"
-        autocomplete="off" style="font-family:Arial, FontAwesome" placeholder="&#xF002; Search this list"
-          style="width: 60%;float: left;"> -->
-        <!-- <button type="button" class="btn btn-sm btn-primary" style="float: right;"
-          (click)="advancesearch.show=!advancesearch.show"><em class="fa fa-search"></em> Advance Search</button> -->
-      </div>
-      <div class="col-md-4 text-right">
+      <div class="col-lg-9 col-md-8 text-right">
 
-        <div class="btn-group" *ngIf="_cFlag!='f'">
+        <div class="case-action-buttons" *ngIf="_cFlag!='f'">
     
           <button type="button" *ngIf="rights('CaseDetails','create')" (click)="createShowModal()"
           class="btn btn-sm btn-outline-info"><i class="fa fa-plus"></i>&nbsp;New Case </button>
-         &nbsp;&nbsp;
           <input type="file" name="profile" (change)="onFileSelect($event)" id="getFile" style="display:none"
           accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
         <button  *ngIf="rights('CaseDetails','create')" class="btn btn-sm btn-outline-info" onclick="document.getElementById('getFile').click()"
-          type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp;Bulk Upload</button>&nbsp;&nbsp;
+          type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp;Bulk Upload</button>
        
          <!-- pod upload -->
               <input type="file" name="profile" (change)="onFileSelect($event)" id="podgetFile" style="display:none"
               accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
               <button  *ngIf="rights('CaseDetails','edit')" class="btn btn-sm btn-outline-info" onclick="document.getElementById('podgetFile').click()"
-              type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp; POD Bulk Upload</button>&nbsp;&nbsp;
+              type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp; POD Bulk Upload</button>
   
           <input type="file" name="profile" (change)="onFileSelect($event)" id="caseRejectgetFile" style="display:none"
           accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
           <button  *ngIf="rights('CaseDetails','create') || rights('CaseDetails','edit')" class="btn btn-sm btn-outline-info" onclick="document.getElementById('caseRejectgetFile').click()"
-          type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp; Case Reject Bulk Upload</button>&nbsp;&nbsp;
+          type='submit'><i class="fa fa-upload"></i>&nbsp;&nbsp; Case Reject Bulk Upload</button>
           <!-- pmassetsitebulkupload -->
           <input type="file" name="profile" (change)="onFileSelect($event)" id="pmassetsite" style="display:none"
           accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
           <button   class="btn btn-sm btn-outline-info" onclick="document.getElementById('pmassetsite').click()"
-          type='submit' *ngIf="rights('PmSiteAssets','create')" ><i class="fa fa-upload"></i>&nbsp;&nbsp;Bulk Upload Site data</button>&nbsp;&nbsp;
+          type='submit' *ngIf="rights('PmSiteAssets','create')" ><i class="fa fa-upload"></i>&nbsp;&nbsp;Bulk Upload Site data</button>
 
    
        

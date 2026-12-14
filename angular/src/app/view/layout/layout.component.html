@@ -39,10 +39,10 @@
     <li class="nav-item dropdown" dropdown placement="bottom right">
       <a class="nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false"
         dropdownToggle (click)="false">
-        <img src="assets/img/avatars/6.jpg" class="img-avatar" alt="raushan@pratikshat.com" />
+        <img src="assets/img/avatars/6.jpg" class="img-avatar" [alt]="displayUserName" [title]="displayUserTitle" />
       </a>
       <div class="dropdown-menu dropdown-menu-right" *dropdownMenu aria-labelledby="simple-dropdown">
-        <div class="dropdown-item text-center"><strong>Admin</strong>
+        <div class="dropdown-item text-center user-profile-name"><strong>{{ displayUserName }}</strong>
         </div>
         <div class="dropdown-header text-center"><strong>Vertical</strong></div>
         <a class="dropdown-item" style="cursor: pointer;" (click)="getNavigation(2)"><i class="fa fa-shield"></i>
